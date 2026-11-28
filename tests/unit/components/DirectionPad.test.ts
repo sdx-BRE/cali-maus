@@ -14,10 +14,15 @@ async function press(wrapper: VueWrapper, direction: string, pointerId = 1): Pro
 }
 
 describe('directionPad', () => {
-  it('renders 8 labelled buttons with diagonals on', () => {
+  it('renders 4 labelled buttons for the basic directions', () => {
     const wrapper = mount(DirectionPad)
-    expect(wrapper.findAll('button')).toHaveLength(8)
-    expect(wrapper.get('[data-direction="forward"]').attributes('aria-label')).toBe('Vorwärts')
+    const labels = wrapper.findAll('button').map(button => [button.attributes('data-direction'), button.attributes('aria-label')])
+    expect(labels).toEqual([
+      ['forward', 'Vorwärts'],
+      ['left', 'Links'],
+      ['right', 'Rechts'],
+      ['back', 'Rückwärts'],
+    ])
   })
 
   it('holds a direction on pointerdown and releases on pointerup', async () => {
@@ -28,12 +33,6 @@ describe('directionPad', () => {
     await wrapper.get('[data-direction="forward"]').trigger('pointerup', { pointerId: 1 })
     expect(lastValue(wrapper)).toBe(DIRECTION.stop)
     expect(wrapper.get('[data-direction="forward"]').classes()).not.toContain('held')
-  })
-
-  it('holds a diagonal button as combined bits', async () => {
-    const wrapper = mount(DirectionPad)
-    await press(wrapper, 'forwardLeft')
-    expect(lastValue(wrapper)).toBe(DIRECTION.forwardLeft)
   })
 
   it('releases on pointercancel and lostpointercapture', async () => {
@@ -54,16 +53,12 @@ describe('directionPad', () => {
     expect(lastValue(wrapper)).toBe(DIRECTION.back)
   })
 
-  it('combines two pointers on different buttons', async () => {
+  it('lets the newest of two held buttons drive', async () => {
     const wrapper = mount(DirectionPad)
     await press(wrapper, 'forward', 1)
     await press(wrapper, 'right', 2)
-    expect(lastValue(wrapper)).toBe(DIRECTION.forwardRight)
-  })
-
-  it('hides the 4 diagonal buttons with diagonals off', () => {
-    const wrapper = mount(DirectionPad, { props: { diagonals: false } })
-    expect(wrapper.findAll('button')).toHaveLength(4)
-    expect(wrapper.find('[data-direction="forwardLeft"]').exists()).toBe(false)
+    expect(lastValue(wrapper)).toBe(DIRECTION.right)
+    await wrapper.get('[data-direction="right"]').trigger('pointerup', { pointerId: 2 })
+    expect(lastValue(wrapper)).toBe(DIRECTION.forward)
   })
 })
