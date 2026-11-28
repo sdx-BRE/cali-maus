@@ -87,7 +87,7 @@
       Schreibmodus
       <select
         class="write-mode-select"
-        :value="mouse.settings.value.writeMode"
+        :value="shownWriteMode"
         @change="onWriteMode"
       >
         <option
@@ -153,6 +153,7 @@ import type { SettingsStorageError } from '@/settings/controller-settings'
 import { computed, shallowRef } from 'vue'
 import { formatLogTime } from '@/ble/byte-log'
 import { formatHex, parseHex } from '@/ble/hex'
+import { supportedWriteMode } from '@/ble/mouse-connection'
 import { EXTRA_BYTE_MAX, EXTRA_BYTE_MIN } from '@/ble/mouse-protocol'
 import { useMouse } from '@/composables/useMouse'
 import { isExtraByte, isIntervalMs, isWriteMode } from '@/settings/controller-settings-guards'
@@ -168,6 +169,10 @@ const properties = computed(() => mouse.characteristicProperties.value)
 // Without known properties nothing is disabled, so the setting stays usable before connecting.
 const withResponseSupported = computed(() => !properties.value.exist || properties.value.value.write)
 const withoutResponseSupported = computed(() => !properties.value.exist || properties.value.value.writeWithoutResponse)
+// The mode that is really written, so a disabled mode never shows as selected.
+const shownWriteMode = computed(() => properties.value.exist
+  ? supportedWriteMode(mouse.settings.value.writeMode, properties.value.value)
+  : mouse.settings.value.writeMode)
 
 function yesNo(flag: boolean): string {
   return flag ? 'ja' : 'nein'

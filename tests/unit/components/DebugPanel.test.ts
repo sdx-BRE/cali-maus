@@ -17,9 +17,9 @@ function memoryStorage(failWrites = false): SettingsStorage {
   }
 }
 
-function workingDevice(written: Uint8Array[]) {
+function workingDevice(written: Uint8Array[], properties: MouseCharacteristic['properties'] = { write: true, writeWithoutResponse: false, notify: true }) {
   const characteristic: MouseCharacteristic = {
-    properties: { write: true, writeWithoutResponse: false, notify: true },
+    properties,
     writeValueWithResponse: async (value) => {
       written.push(Uint8Array.from(value as Uint8Array))
     },
@@ -133,6 +133,17 @@ describe('debugPanel', () => {
     const options = wrapper.findAll('option')
     expect(options[0]?.attributes('disabled')).toBeUndefined()
     expect(options[1]?.attributes('disabled')).toBeDefined()
+  })
+
+  it('shows the write mode that is really used when the setting is unsupported', async () => {
+    const properties = { write: false, writeWithoutResponse: true, notify: false }
+    resetMouseForTesting(some({ bluetooth: some({ requestDevice: async () => workingDevice([], properties) }), storage: some(memoryStorage()) }))
+    await useMouse().connect()
+    await flushPromises()
+    const wrapper = mount(DebugPanel)
+
+    expect(useMouse().settings.value.writeMode).toBe('with-response')
+    expect((wrapper.get('.write-mode-select').element as HTMLSelectElement).value).toBe('without-response')
   })
 
   it('changes the write mode', async () => {
