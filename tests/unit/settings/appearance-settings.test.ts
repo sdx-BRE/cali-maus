@@ -39,8 +39,8 @@ const throwingStorage: SettingsStorage = {
 const defaults = appearanceSettingsDefaults()
 
 describe('appearance settings defaults', () => {
-  it('are mode system and palette katzenminze', () => {
-    expect(defaults).toEqual({ mode: 'system', palette: 'katzenminze' })
+  it('are mode system, palette katzenminze and pad layout cross', () => {
+    expect(defaults).toEqual({ mode: 'system', palette: 'katzenminze', padLayout: 'cross' })
   })
 
   it('returns a fresh object on every call', () => {
@@ -73,7 +73,7 @@ describe('loadAppearanceSettings', () => {
   })
 
   it('reads a valid stored object', () => {
-    const stored = { mode: 'dark', palette: 'siam' }
+    const stored = { mode: 'dark', palette: 'siam', padLayout: 'paw' }
     expect(loadAppearanceSettings(some(memoryStorage(JSON.stringify(stored))))).toEqual(stored)
   })
 
@@ -83,6 +83,16 @@ describe('loadAppearanceSettings', () => {
       ...defaults,
       palette: 'tigerkatze',
     })
+  })
+
+  it('falls back to cross for a missing padLayout and keeps the other fields', () => {
+    const stored = { mode: 'dark', palette: 'siam' }
+    expect(loadAppearanceSettings(some(memoryStorage(JSON.stringify(stored))))).toEqual({ ...stored, padLayout: 'cross' })
+  })
+
+  it('falls back to cross for an invalid padLayout and keeps the other fields', () => {
+    const stored = { mode: 'dark', palette: 'siam', padLayout: 'grid' }
+    expect(loadAppearanceSettings(some(memoryStorage(JSON.stringify(stored))))).toEqual({ ...stored, padLayout: 'cross' })
   })
 
   it('falls back when a field is missing', () => {
@@ -97,10 +107,10 @@ describe('loadAppearanceSettings', () => {
 describe('saveAppearanceSettings', () => {
   it('stores the settings as JSON under the key and loads them back', () => {
     const storage = memoryStorage()
-    const result = saveAppearanceSettings({ mode: 'dark', palette: 'wollknaeuel' }, some(storage))
+    const result = saveAppearanceSettings({ mode: 'dark', palette: 'wollknaeuel', padLayout: 'paw' }, some(storage))
     expect(result.ok).toBe(true)
-    expect(JSON.parse(storage.items.get(APPEARANCE_SETTINGS_KEY) ?? '')).toEqual({ mode: 'dark', palette: 'wollknaeuel' })
-    expect(loadAppearanceSettings(some(storage))).toEqual({ mode: 'dark', palette: 'wollknaeuel' })
+    expect(JSON.parse(storage.items.get(APPEARANCE_SETTINGS_KEY) ?? '')).toEqual({ mode: 'dark', palette: 'wollknaeuel', padLayout: 'paw' })
+    expect(loadAppearanceSettings(some(storage))).toEqual({ mode: 'dark', palette: 'wollknaeuel', padLayout: 'paw' })
   })
 
   it('returns unavailable when there is no storage', () => {

@@ -59,14 +59,14 @@ afterEach(() => {
 describe('useAppearance', () => {
   it('starts with the defaults and applies them to the document', () => {
     const { appearance } = setup()
-    expect(appearance.settings.value).toEqual({ mode: 'system', palette: 'katzenminze' })
+    expect(appearance.settings.value).toEqual({ mode: 'system', palette: 'katzenminze', padLayout: 'cross' })
     expect(root.classList.contains('dark')).toBe(false)
     expect(root.dataset.palette).toBe('katzenminze')
   })
 
   it('reads the stored settings', () => {
-    const { appearance } = setup({ [APPEARANCE_SETTINGS_KEY]: JSON.stringify({ mode: 'dark', palette: 'siam' }) })
-    expect(appearance.settings.value).toEqual({ mode: 'dark', palette: 'siam' })
+    const { appearance } = setup({ [APPEARANCE_SETTINGS_KEY]: JSON.stringify({ mode: 'dark', palette: 'siam', padLayout: 'cross' }) })
+    expect(appearance.settings.value).toEqual({ mode: 'dark', palette: 'siam', padLayout: 'cross' })
     expect(root.classList.contains('dark')).toBe(true)
     expect(root.dataset.palette).toBe('siam')
   })
@@ -139,14 +139,14 @@ describe('useAppearance', () => {
     appearance.setMode('dark')
     appearance.setPalette('tigerkatze')
     expect(root.dataset.palette).toBe('tigerkatze')
-    expect(appearance.settings.value).toEqual({ mode: 'dark', palette: 'tigerkatze' })
+    expect(appearance.settings.value).toEqual({ mode: 'dark', palette: 'tigerkatze', padLayout: 'cross' })
   })
 
   it('saves each change and answers ok', () => {
     const { appearance, storage } = setup()
     expect(appearance.setMode('dark').ok).toBe(true)
     expect(appearance.setPalette('wollknaeuel').ok).toBe(true)
-    expect(loadAppearanceSettings(some(storage))).toEqual({ mode: 'dark', palette: 'wollknaeuel' })
+    expect(loadAppearanceSettings(some(storage))).toEqual({ mode: 'dark', palette: 'wollknaeuel', padLayout: 'cross' })
   })
 
   it('applies the change and answers the error when storage is unavailable', () => {

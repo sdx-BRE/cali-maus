@@ -2,11 +2,11 @@ import type { Guard, Option, Result } from '@cat-racer/shared'
 import type { AppearanceSettings } from './appearance-settings-types'
 import type { SettingsStorage, SettingsStorageError } from './controller-settings'
 import { err, isRecord, none, ok, safeParseJson, wrapOption, wrapSafe } from '@cat-racer/shared'
-import { isAppearanceMode, isPaletteId } from './appearance-settings-guards'
+import { isAppearanceMode, isPadLayout, isPaletteId } from './appearance-settings-guards'
 import { defaultSettingsStorage } from './controller-settings'
 
-export type { AppearanceMode, AppearanceSettings, PaletteId } from './appearance-settings-types'
-export { APPEARANCE_MODES, PALETTE_IDS } from './appearance-settings-types'
+export type { AppearanceMode, AppearanceSettings, PadLayout, PaletteId } from './appearance-settings-types'
+export { APPEARANCE_MODES, PAD_LAYOUTS, PALETTE_IDS } from './appearance-settings-types'
 
 export const APPEARANCE_SETTINGS_KEY = 'cat-racer.appearance'
 
@@ -14,6 +14,7 @@ export function appearanceSettingsDefaults(): AppearanceSettings {
   return {
     mode: 'system',
     palette: 'katzenminze',
+    padLayout: 'cross',
   }
 }
 
@@ -27,6 +28,7 @@ function settingsFromRecord(record: Record<string, unknown>): AppearanceSettings
   return {
     mode: pickField(record.mode, isAppearanceMode, defaults.mode),
     palette: pickField(record.palette, isPaletteId, defaults.palette),
+    padLayout: pickField(record.padLayout, isPadLayout, defaults.padLayout),
   }
 }
 
