@@ -7,9 +7,10 @@ import { buildUnlockFrame } from './mouse-protocol'
 import { reconnectDelayMs } from './reconnect-delay'
 import { createWriteQueue } from './write-queue'
 
-export const MOUSE_SERVICE = 0xAE00
-export const MOUSE_WRITE_CHARACTERISTIC = 0xAE01
-export const MOUSE_NOTIFY_CHARACTERISTIC = 0xAE02
+// Full 128-bit strings: Bluefy on iOS rejects 16-bit numbers in `requestDevice` with a bare `2` before the chooser opens.
+export const MOUSE_SERVICE = '0000ae00-0000-1000-8000-00805f9b34fb'
+export const MOUSE_WRITE_CHARACTERISTIC = '0000ae01-0000-1000-8000-00805f9b34fb'
+export const MOUSE_NOTIFY_CHARACTERISTIC = '0000ae02-0000-1000-8000-00805f9b34fb'
 export const MOUSE_DEVICE_NAME = 'pets'
 
 export type ConnectionState = 'idle' | 'connecting' | 'connected' | 'reconnecting'
@@ -42,14 +43,14 @@ export interface MouseCharacteristic extends WritableCharacteristic, NotifyChara
 }
 
 export interface MouseService {
-  getCharacteristic: (uuid: number) => Promise<MouseCharacteristic>
+  getCharacteristic: (uuid: string) => Promise<MouseCharacteristic>
 }
 
 export interface MouseGatt {
   connected: boolean
   connect: () => Promise<MouseGatt>
   disconnect: () => void
-  getPrimaryService: (uuid: number) => Promise<MouseService>
+  getPrimaryService: (uuid: string) => Promise<MouseService>
 }
 
 export interface MouseDevice {
