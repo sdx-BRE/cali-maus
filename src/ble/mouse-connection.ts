@@ -104,7 +104,11 @@ function errorMessage(error: unknown): string {
 }
 
 async function step<T>(name: string, run: () => Promise<T>): AsyncResult<T, ConnectError> {
-  return safeAsync(run, (cause): ConnectError => ({ kind: 'failed', step: name, message: errorMessage(cause) }))
+  return safeAsync(
+    run,
+    (cause): ConnectError => ({ kind: 'failed', step: name, message: errorMessage(cause) }),
+    { method: 'mouse-connection', message: `${name} failed`, kind: 'error' },
+  )
 }
 
 export function createMouseConnection(options: MouseConnectionOptions): MouseConnection {
