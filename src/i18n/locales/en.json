@@ -26,8 +26,7 @@
     "title": "Controller",
     "lostConnection": "Connection lost – reconnecting …",
     "cancel": "Cancel",
-    "speed": "Speed",
-    "debug": "Debug"
+    "speed": "Speed"
   },
   "pad": {
     "label": "Direction pad",
