@@ -10,6 +10,7 @@ export type LocaleMessages = typeof en
 export type LocaleError
   = | { kind: 'unknown', code: string }
     | { kind: 'load', cause: unknown }
+    | { kind: 'superseded', code: string }
 
 export interface LocaleOptions {
   storage?: Option<SettingsStorage>
@@ -107,10 +108,17 @@ async function loadMessages(code: string): AsyncResult<void, LocaleError> {
   return ok()
 }
 
+// Counts the activations; a load that finishes after a newer one started must not switch the locale back.
+let latestActivation = 0
+
 async function activate(code: string): AsyncResult<void, LocaleError> {
+  latestActivation += 1
+  const activation = latestActivation
   const loaded = await loadMessages(code)
   if (!loaded.ok)
     return loaded
+  if (activation !== latestActivation)
+    return err({ kind: 'superseded', code })
   i18n.global.locale.value = code
   document.documentElement.lang = code
   return ok()
