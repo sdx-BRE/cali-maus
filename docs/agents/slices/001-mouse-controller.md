@@ -78,7 +78,7 @@ Builds on the tooling port, merged into `main` at `5317a02`: `@antfu/eslint-conf
   MR .: https://github.com/sdx-BRE/cat-racer/pull/4
 - [x] 13. `.`: connect page with unsupported-browser hint, "Verbinden", connecting state and error text (files: `src/pages/ConnectView.vue`) — done when: its component test passes for supported, unsupported and failed connect
 - [x] 14. `.`: connection page with device name, state, "Trennen" and "Neu verbinden" (files: `src/pages/ConnectionView.vue`) — done when: its component test passes for both buttons
-- [ ] 15. `.`: drive loop: send on change, repeat every `intervalMs`, stop on release, blur, hidden tab, unmount and disconnect (files: `src/composables/useDriveLoop.ts`) — done when: unit tests with fake timers pass for each stop trigger and interval 0
+- [x] 15. `.`: drive loop: send on change, repeat every `intervalMs`, stop on release, blur, hidden tab, unmount and disconnect (files: `src/composables/useDriveLoop.ts`) — done when: unit tests with fake timers pass for each stop trigger and interval 0
 - [ ] 16. `.`: 8-way direction pad with pointer capture and hidden diagonals (files: `src/components/DirectionPad.vue`) — done when: its component test passes for hold, release, pointercancel and diagonals off
 - [ ] 17. `.`: keyboard input for arrows and WASD, ignoring repeat and text inputs (files: `src/composables/useKeyboardDrive.ts`) — done when: unit tests pass for single keys, combinations, repeat and focus in an input
 - [ ] 18. `.`: debug panel: log list, raw hex send, parameters, characteristic properties, reset, clear (files: `src/components/DebugPanel.vue`) — done when: its component test passes for raw send, invalid hex and reset
