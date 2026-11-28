@@ -36,17 +36,14 @@ describe('drive frame', () => {
     expect(Array.from(buildDriveFrame({ direction: DIRECTION.back, speed: 20, extraByte: 7 }))).toEqual([0x5A, 0x02, 0x14, 0x07, 0x1D, 0xA5])
   })
 
-  it('has the expected direction bit for each of the 8 directions', () => {
+  it('has the expected direction bit for each of the 4 directions and stop', () => {
     expect(DIRECTION.forward).toBe(1)
     expect(DIRECTION.back).toBe(2)
     expect(DIRECTION.left).toBe(4)
     expect(DIRECTION.right).toBe(8)
-    expect(DIRECTION.forwardLeft).toBe(5)
-    expect(DIRECTION.forwardRight).toBe(9)
-    expect(DIRECTION.backLeft).toBe(6)
-    expect(DIRECTION.backRight).toBe(10)
-    const directions = [DIRECTION.forward, DIRECTION.forwardRight, DIRECTION.right, DIRECTION.backRight, DIRECTION.back, DIRECTION.backLeft, DIRECTION.left, DIRECTION.forwardLeft]
-    expect(directions.map(direction => buildDriveFrame({ direction })[1])).toEqual([1, 9, 8, 10, 2, 6, 4, 5])
+    expect(Object.keys(DIRECTION)).toEqual(['stop', 'forward', 'back', 'left', 'right'])
+    const directions = [DIRECTION.stop, DIRECTION.forward, DIRECTION.back, DIRECTION.left, DIRECTION.right]
+    expect(directions.map(direction => buildDriveFrame({ direction })[1])).toEqual([0, 1, 2, 4, 8])
   })
 
   it('clamps speed to 0 to 32 and rounds it', () => {

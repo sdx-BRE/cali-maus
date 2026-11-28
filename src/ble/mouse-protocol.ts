@@ -20,10 +20,6 @@ export const DIRECTION = {
   back: BACK,
   left: LEFT,
   right: RIGHT,
-  forwardLeft: FORWARD | LEFT,
-  forwardRight: FORWARD | RIGHT,
-  backLeft: BACK | LEFT,
-  backRight: BACK | RIGHT,
 } as const
 
 export const UNLOCK_PAYLOAD: readonly number[] = [0x5F, 0x06, 0xDB, 0xB9, 0x2E, 0x28]
