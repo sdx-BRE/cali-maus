@@ -1,0 +1,20 @@
+{
+  "name": "@cat-racer/shared",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.4",
+    "@vitest/coverage-v8": "5.0.5",
+    "typescript": "~6.0.0",
+    "vitest": "5.0.5"
+  }
+}

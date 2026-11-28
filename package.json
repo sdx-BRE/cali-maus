@@ -11,9 +11,12 @@
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
-    "type-check": "vue-tsc --build",
-    "lint": "eslint src vite.config.ts eslint.config.ts",
-    "lint:types": "ESLINT_TYPE_AWARE=1 eslint src vite.config.ts eslint.config.ts"
+    "type-check": "vue-tsc --build && pnpm --filter @cat-racer/shared typecheck",
+    "lint": "eslint src packages vite.config.ts eslint.config.ts",
+    "lint:types": "ESLINT_TYPE_AWARE=1 eslint src packages vite.config.ts eslint.config.ts",
+    "test": "pnpm --filter @cat-racer/shared test",
+    "test:coverage": "pnpm --filter @cat-racer/shared test:coverage",
+    "check:js": "pnpm lint && pnpm lint:types && pnpm type-check && pnpm test:coverage"
   },
   "dependencies": {
     "vue": "^3.5.42",
@@ -21,6 +24,7 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "9.5.1",
+    "@cat-racer/shared": "workspace:*",
     "@tsconfig/node24": "^24.0.5",
     "@types/node": "^24.13.4",
     "@vitejs/plugin-vue": "^6.0.8",
