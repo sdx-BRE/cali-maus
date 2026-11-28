@@ -50,6 +50,11 @@ describe('guardTarget', () => {
     expect(guardTarget('controller', 'connecting')).toEqual(none())
     expect(guardTarget('connection', 'connected')).toEqual(none())
   })
+
+  it('lets info open in every connection state', () => {
+    for (const state of ['idle', 'connecting', 'connected', 'reconnecting'] as const)
+      expect(guardTarget('info', state)).toEqual(none())
+  })
 })
 
 describe('router', () => {
@@ -57,11 +62,12 @@ describe('router', () => {
     resetMouseForTesting(some({ bluetooth: some(connectableBluetooth()) }))
   })
 
-  it('has the three named routes', () => {
+  it('has the four named routes', () => {
     expect(router.getRoutes().map(route => [route.name, route.path])).toEqual([
       ['connect', '/'],
       ['controller', '/controller'],
       ['connection', '/connection'],
+      ['info', '/info'],
     ])
   })
 
