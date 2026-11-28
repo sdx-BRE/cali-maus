@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.app.json",
-  "include": ["env.d.ts", "src/**/*", "src/**/*.vue", "packages/*/src/**/*", "packages/*/tests/**/*"],
+  "include": ["env.d.ts", "src/**/*", "src/**/*.vue", "tests/**/*", "packages/*/src/**/*", "packages/*/tests/**/*"],
   "exclude": []
 }
