@@ -1,16 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { effectScope, ref } from 'vue'
+import { effectScope } from 'vue'
 import { DIRECTION } from '@/ble/mouse-protocol'
 import { useKeyboardDrive } from '@/composables/useKeyboardDrive'
 
 const scopes: ReturnType<typeof effectScope>[] = []
 
-function setup(diagonals = true) {
-  const diagonalsRef = ref(diagonals)
+function setup() {
   const scope = effectScope()
   scopes.push(scope)
-  const drive = scope.run(() => useKeyboardDrive({ diagonals: () => diagonalsRef.value }))!
-  return { drive, diagonalsRef, scope }
+  const drive = scope.run(() => useKeyboardDrive())!
+  return { drive, scope }
 }
 
 function press(key: string, options: KeyboardEventInit = {}, target: EventTarget = globalThis.window): void {
@@ -56,35 +55,41 @@ describe('useKeyboardDrive', () => {
     expect(drive.direction.value).toBe(DIRECTION.stop)
   })
 
-  it('combines two held keys into a diagonal', () => {
-    const { drive } = setup(true)
+  it('drives only the most recently pressed of two held keys', () => {
+    const { drive } = setup()
     press('ArrowUp')
     press('ArrowLeft')
-    expect(drive.direction.value).toBe(DIRECTION.forwardLeft)
+    expect(drive.direction.value).toBe(DIRECTION.left)
   })
 
-  it('keeps the other key when one of two is released', () => {
-    const { drive } = setup(true)
+  it('drives the newest key in the other order too', () => {
+    const { drive } = setup()
+    press('ArrowLeft')
+    press('ArrowUp')
+    expect(drive.direction.value).toBe(DIRECTION.forward)
+  })
+
+  it('falls back to the older key when the newest is released', () => {
+    const { drive } = setup()
+    press('w')
+    press('d')
+    release('d')
+    expect(drive.direction.value).toBe(DIRECTION.forward)
+  })
+
+  it('keeps the other key when the older of two is released', () => {
+    const { drive } = setup()
     press('w')
     press('d')
     release('w')
     expect(drive.direction.value).toBe(DIRECTION.right)
   })
 
-  it('cancels opposite keys held together', () => {
-    const { drive } = setup(true)
+  it('drives the newest of two opposite keys', () => {
+    const { drive } = setup()
     press('w')
     press('s')
-    expect(drive.direction.value).toBe(DIRECTION.stop)
-  })
-
-  it('drives only the latest basic key when diagonals are off', () => {
-    const { drive, diagonalsRef } = setup(false)
-    press('ArrowUp')
-    press('ArrowLeft')
-    expect(drive.direction.value).toBe(DIRECTION.left)
-    diagonalsRef.value = true
-    expect(drive.direction.value).toBe(DIRECTION.forwardLeft)
+    expect(drive.direction.value).toBe(DIRECTION.back)
   })
 
   it('ignores auto-repeat keydown events', () => {
