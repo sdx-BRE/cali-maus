@@ -104,15 +104,6 @@
         </option>
       </select>
     </label>
-    <label>
-      <input
-        class="diagonals-input"
-        type="checkbox"
-        :checked="mouse.settings.value.diagonals"
-        @change="onDiagonals"
-      >
-      Diagonalen
-    </label>
 
     <h3>Eigenschaften 0xAE01</h3>
     <p
@@ -212,10 +203,6 @@ function onWriteMode(event: Event): void {
   const value = inputOf(event).value
   if (isWriteMode(value))
     showStorage(mouse.updateSettings({ writeMode: value }))
-}
-
-function onDiagonals(event: Event): void {
-  showStorage(mouse.updateSettings({ diagonals: (event.target as HTMLInputElement).checked }))
 }
 
 function onReset(): void {
