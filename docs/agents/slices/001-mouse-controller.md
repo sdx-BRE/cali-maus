@@ -58,7 +58,7 @@ Builds on the tooling port, merged into `main` at `5317a02`: `@antfu/eslint-conf
 ## Tasks
 ### Section A: protocol-and-settings — the app test setup, then the pure protocol, hex, settings and direction rules with their tests
   MR .: https://github.com/sdx-BRE/cat-racer/pull/1
-- [ ] 1. `.`: app test runner: dev deps, root `vitest.config.ts`, `tests/unit/` with a first test of `src/App.vue`, root `test`/`test:coverage` over app and shared, lint and type-check include `tests/` (files: `package.json`, `pnpm-lock.yaml`, `vitest.config.ts`, `tsconfig.vitest.json` or the tsconfig the repo uses, `tests/unit/App.test.ts`) — done when: `pnpm test:coverage` runs app and shared tests green and `pnpm check:js` passes
+- [x] 1. `.`: app test runner: dev deps, root `vitest.config.ts`, `tests/unit/` with a first test of `src/App.vue`, root `test`/`test:coverage` over app and shared, lint and type-check include `tests/` (files: `package.json`, `pnpm-lock.yaml`, `vitest.config.ts`, `tsconfig.vitest.json` or the tsconfig the repo uses, `tests/unit/App.test.ts`) — done when: `pnpm test:coverage` runs app and shared tests green and `pnpm check:js` passes
 - [ ] 2. `.`: frame builder, drive, stop and unlock frames and direction bit constants (files: `src/ble/mouse-protocol.ts`) — done when: its unit tests pass, including the unlock-bytes test and a stop frame with a correct checksum
 - [ ] 3. `.`: hex formatting and parsing of byte text (files: `src/ble/hex.ts`) — done when: unit tests pass for both input forms, odd length and non-hex input
 - [ ] 4. `.`: guard for stored controller settings (files: the settings guards file under `src/settings/`) — done when: unit tests pass for valid, partial and invalid objects
