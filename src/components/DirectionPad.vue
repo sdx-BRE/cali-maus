@@ -2,7 +2,7 @@
   <div
     class="direction-pad mx-auto grid w-full max-w-sm grid-cols-[repeat(3,minmax(88px,1fr))] grid-rows-[repeat(3,minmax(88px,1fr))] gap-3 select-none touch-none"
     role="group"
-    aria-label="Richtungspad"
+    :aria-label="t('pad.label')"
   >
     <button
       v-for="button in BUTTONS"
@@ -12,7 +12,7 @@
       :class="isHeld(button.direction) ? 'held scale-95 border-b-2 border-accent bg-accent text-accent-ink' : 'border-b-[6px] border-line bg-surface text-ink'"
       :data-direction="button.direction"
       :style="{ gridRow: button.row, gridColumn: button.column }"
-      :aria-label="button.label"
+      :aria-label="t(`pad.${button.direction}`)"
       @pointerdown="onPointerDown($event, button.direction)"
       @pointerup="onRelease($event)"
       @pointercancel="onRelease($event)"
@@ -81,11 +81,11 @@
 <script setup lang="ts">
 import type { HeldDirection } from '@/controller/direction'
 import { shallowRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { resolveDirection } from '@/controller/direction'
 
 interface PadButton {
   direction: HeldDirection
-  label: string
   angle: number
   row: number
   column: number
@@ -93,11 +93,13 @@ interface PadButton {
 
 // The 3×3 grid holds only the 4 basic directions; corners and centre stay empty.
 const BUTTONS: readonly PadButton[] = [
-  { direction: 'forward', label: 'Vorwärts', angle: 0, row: 1, column: 2 },
-  { direction: 'left', label: 'Links', angle: 270, row: 2, column: 1 },
-  { direction: 'right', label: 'Rechts', angle: 90, row: 2, column: 3 },
-  { direction: 'back', label: 'Rückwärts', angle: 180, row: 3, column: 2 },
+  { direction: 'forward', angle: 0, row: 1, column: 2 },
+  { direction: 'left', angle: 270, row: 2, column: 1 },
+  { direction: 'right', angle: 90, row: 2, column: 3 },
+  { direction: 'back', angle: 180, row: 3, column: 2 },
 ]
+
+const { t } = useI18n()
 
 // Direction bits of the buttons held on the pad (0 = nothing held).
 const model = defineModel<number>({ default: 0 })

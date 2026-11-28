@@ -1,8 +1,10 @@
 import type { VueWrapper } from '@vue/test-utils'
+import { none } from '@cat-racer/shared'
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { DIRECTION } from '@/ble/mouse-protocol'
 import DirectionPad from '@/components/DirectionPad.vue'
+import { setLocale } from '@/i18n'
 
 function lastValue(wrapper: VueWrapper): unknown {
   const events = wrapper.emitted('update:modelValue') ?? []
@@ -14,6 +16,18 @@ async function press(wrapper: VueWrapper, direction: string, pointerId = 1): Pro
 }
 
 describe('directionPad', () => {
+  afterEach(async () => {
+    await setLocale('de', { storage: none() })
+  })
+
+  it('labels the pad and its buttons in English after switching locale', async () => {
+    await setLocale('en', { storage: none() })
+    const wrapper = mount(DirectionPad)
+    expect(wrapper.get('.direction-pad').attributes('aria-label')).toBe('Direction pad')
+    const labels = wrapper.findAll('button').map(button => button.attributes('aria-label'))
+    expect(labels).toEqual(['Forward', 'Left', 'Right', 'Back'])
+  })
+
   it('renders 4 labelled buttons for the basic directions', () => {
     const wrapper = mount(DirectionPad)
     const labels = wrapper.findAll('button').map(button => [button.attributes('data-direction'), button.attributes('aria-label')])
