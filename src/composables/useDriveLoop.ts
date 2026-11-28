@@ -1,3 +1,5 @@
+import type { Option } from '@cat-racer/shared'
+import { none, some } from '@cat-racer/shared'
 import { onScopeDispose, watch } from 'vue'
 import { buildDriveFrame, buildStopFrame } from '@/ble/mouse-protocol'
 import { useMouse } from '@/composables/useMouse'
@@ -11,7 +13,7 @@ export interface DriveLoopInput {
 // Call it inside a component setup or an effect scope: leaving that scope stops the loop.
 export function useDriveLoop(input: DriveLoopInput): void {
   const mouse = useMouse()
-  let timer: ReturnType<typeof setInterval> | undefined
+  let timer: Option<ReturnType<typeof setInterval>> = none()
   let driving = false
   // After blur, hidden tab or lost connection the held direction stays ignored until it changes.
   let suspended = false
@@ -19,9 +21,9 @@ export function useDriveLoop(input: DriveLoopInput): void {
   const connected = (): boolean => mouse.state.value === 'connected'
 
   function clearTimer(): void {
-    if (timer !== undefined)
-      clearInterval(timer)
-    timer = undefined
+    if (timer.exist)
+      clearInterval(timer.value)
+    timer = none()
   }
 
   function sendDrive(): void {
@@ -50,7 +52,7 @@ export function useDriveLoop(input: DriveLoopInput): void {
     sendDrive()
     const { intervalMs } = mouse.settings.value
     if (intervalMs > 0)
-      timer = setInterval(sendDrive, intervalMs)
+      timer = some(setInterval(sendDrive, intervalMs))
   }
 
   function halt(): void {

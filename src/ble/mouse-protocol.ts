@@ -31,7 +31,7 @@ export interface DriveCommand {
 }
 
 function clampInteger(value: number | undefined, min: number, max: number, fallback: number): number {
-  if (value === undefined || !Number.isFinite(value))
+  if (typeof value !== 'number' || !Number.isFinite(value))
     return fallback
   return Math.min(max, Math.max(min, Math.round(value)))
 }
