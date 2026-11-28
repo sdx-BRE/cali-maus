@@ -1,0 +1,71 @@
+import type { MouseBluetooth, MouseCharacteristic, MouseGatt } from '@/ble/mouse-connection'
+import { some } from '@cat-racer/shared'
+import { flushPromises, mount } from '@vue/test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { createMemoryHistory } from 'vue-router'
+import App from '@/App.vue'
+import { resetMouseForTesting, useMouse } from '@/composables/useMouse'
+import { createAppRouter } from '@/router'
+
+function connectableBluetooth(): MouseBluetooth {
+  const characteristic: MouseCharacteristic = {
+    properties: { write: true, writeWithoutResponse: false, notify: true },
+    writeValueWithResponse: async () => {},
+    writeValueWithoutResponse: async () => {},
+    startNotifications: async () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }
+  const gatt: MouseGatt = {
+    connected: false,
+    connect: async () => {
+      gatt.connected = true
+      return gatt
+    },
+    disconnect: () => {
+      gatt.connected = false
+    },
+    getPrimaryService: async () => ({ getCharacteristic: async () => characteristic }),
+  }
+  const device = { name: 'pets', gatt, addEventListener: () => {}, removeEventListener: () => {} }
+  return { requestDevice: async () => device }
+}
+
+async function mountApp() {
+  const router = createAppRouter(createMemoryHistory())
+  await router.push('/')
+  await router.isReady()
+  const wrapper = mount(App, { global: { plugins: [router] } })
+  await flushPromises()
+  return { router, wrapper }
+}
+
+describe('app', () => {
+  beforeEach(() => {
+    resetMouseForTesting(some({ bluetooth: some(connectableBluetooth()) }))
+  })
+
+  it('shows the connect page while idle', async () => {
+    const { router } = await mountApp()
+
+    expect(router.currentRoute.value.name).toBe('connect')
+  })
+
+  it('moves to the controller when the connection becomes connected', async () => {
+    const { router } = await mountApp()
+
+    await useMouse().connect()
+
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('controller'))
+  })
+
+  it('moves back to connect when the connection becomes idle', async () => {
+    const { router } = await mountApp()
+    await useMouse().connect()
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('controller'))
+
+    useMouse().disconnect()
+
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('connect'))
+  })
+})
