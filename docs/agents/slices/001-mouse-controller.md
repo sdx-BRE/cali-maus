@@ -11,7 +11,7 @@ A Vue SPA, started with `pnpm dev`, that connects to the "MORE FOR Mouse Racer" 
 
 Ticket: none
 
-Depends on the tooling port on `chore/tooling-integration` (session "ESLint und JS/TS Toolings Integration"): ESLint rules, Result/Option/guard utils, test runner, `.claude/rules`. The build of this slice starts only after that branch is merged into `main`; every task follows the rules, utils, test folder and check commands it brings.
+Depends on the tooling port on `chore/tooling-integration` (head `6b7a591`): `@antfu/eslint-config` as the only linter/formatter, Result/Option/Guard from `@cat-racer/shared` (`packages/shared`), `.claude/rules/{typescript,vue,result-option}.md`, `docs/agents/conventions/*.md`, checks `pnpm lint`, `pnpm lint:types`, `pnpm type-check`, `pnpm test:coverage` (`pnpm check:js` runs all four). The build of this slice starts only after that branch is merged into `main` and `feat/mouse-controller` is rebased onto it.
 
 ## Repos
 
@@ -50,32 +50,35 @@ Depends on the tooling port on `chore/tooling-integration` (session "ESLint und 
 - Controller settings (one object): `speed`, `intervalMs`, `extraByte`, `writeMode`, `diagonals`, `debug`. Stored as JSON under the `localStorage` key `cat-racer.controller-settings`; read through a guard, every missing or invalid field falls back to its default; "Zurücksetzen" restores all defaults.
 - Byte log keeps the last 200 entries; "Leeren" clears it; times shown as `HH:MM:SS.mmm`, bytes as upper-case hex separated by spaces.
 - Raw command input accepts hex bytes separated by spaces or not (`5a 01 0c`, `5A010C`); invalid text shows an error and sends nothing. It is sent as is (no framing) through the FIFO part of the queue.
-- Dependencies: dev `@types/web-bluetooth@0.0.22` (added to `compilerOptions.types` of `tsconfig.app.json`); dev `@vue/test-utils@2.6.0` and `happy-dom@21.0.4` for component tests, only when the tooling port did not add them.
+- Dependencies: dev `@types/web-bluetooth@0.0.22` (added to `compilerOptions.types` of `tsconfig.app.json`); dev `vitest@5.0.5`, `@vitest/coverage-v8@5.0.5`, `happy-dom@21.0.4`, `@vue/test-utils@2.6.0` for the app tests.
+- App tests: new top-level folder `tests/unit/` mirroring `src/` (`tests/unit/ble/hex.test.ts` tests `src/ble/hex.ts`); root `vitest.config.ts` merges `vite.config.ts`, environment `happy-dom`, v8 coverage over `src/**` with 95 % lines, only `src/main.ts` excluded. Root `pnpm test` and `pnpm test:coverage` run the app tests and the `@cat-racer/shared` tests; `tests/` is linted and type-checked like `src/`.
 - Every component gets a component test; logic lives in tested `.ts` files.
+- Code uses `Result`/`Option` from `@cat-racer/shared` and never throws (`.claude/rules/result-option.md`); Web Bluetooth calls that reject are wrapped with its helpers; guards live in `*-guards.ts` files.
 
 ## Tasks
-### Section A: protocol-and-settings — the pure protocol, hex, settings and direction rules with their tests
-- [ ] 1. `.`: frame builder, drive, stop and unlock frames and direction bit constants (files: `src/ble/mouse-protocol.ts`) — done when: its unit tests pass, including the unlock-bytes test and a stop frame with a correct checksum
-- [ ] 2. `.`: hex formatting and parsing of byte text (files: `src/ble/hex.ts`) — done when: unit tests pass for both input forms, odd length and non-hex input
-- [ ] 3. `.`: guard for stored controller settings (files: the settings guards file under `src/settings/`) — done when: unit tests pass for valid, partial and invalid objects
-- [ ] 4. `.`: controller settings type, defaults, load with per-field fallback, save and reset (files: `src/settings/controller-settings.ts`) — done when: unit tests pass for missing, corrupt and valid `localStorage` content
-- [ ] 5. `.`: held inputs to direction bits: combining, opposite cancel, diagonals off keeps the latest (files: `src/controller/direction.ts`) — done when: unit tests pass for all 8 directions, cancel and diagonals-off cases
+### Section A: protocol-and-settings — the app test setup, then the pure protocol, hex, settings and direction rules with their tests
+- [ ] 1. `.`: app test runner: dev deps, root `vitest.config.ts`, `tests/unit/` with a first test of `src/App.vue`, root `test`/`test:coverage` over app and shared, lint and type-check include `tests/` (files: `package.json`, `pnpm-lock.yaml`, `vitest.config.ts`, `tsconfig.vitest.json` or the tsconfig the repo uses, `tests/unit/App.test.ts`) — done when: `pnpm test:coverage` runs app and shared tests green and `pnpm check:js` passes
+- [ ] 2. `.`: frame builder, drive, stop and unlock frames and direction bit constants (files: `src/ble/mouse-protocol.ts`) — done when: its unit tests pass, including the unlock-bytes test and a stop frame with a correct checksum
+- [ ] 3. `.`: hex formatting and parsing of byte text (files: `src/ble/hex.ts`) — done when: unit tests pass for both input forms, odd length and non-hex input
+- [ ] 4. `.`: guard for stored controller settings (files: the settings guards file under `src/settings/`) — done when: unit tests pass for valid, partial and invalid objects
+- [ ] 5. `.`: controller settings type, defaults, load with per-field fallback, save and reset (files: `src/settings/controller-settings.ts`) — done when: unit tests pass for missing, corrupt and valid `localStorage` content
+- [ ] 6. `.`: held inputs to direction bits: combining, opposite cancel, diagonals off keeps the latest (files: `src/controller/direction.ts`) — done when: unit tests pass for all 8 directions, cancel and diagonals-off cases
 
 ### Section B: bluetooth-connection — connection, write queue, log and reconnect, tested against a fake device
-- [ ] 6. `.`: add `@types/web-bluetooth@0.0.22` and register it in `tsconfig.app.json` (files: `package.json`, `pnpm-lock.yaml`, `tsconfig.app.json`) — done when: `pnpm type-check` passes with a `navigator.bluetooth` reference in the code
-- [ ] 7. `.`: byte log with 200-entry limit and clear (files: `src/ble/byte-log.ts`) — done when: unit tests pass for append, limit and clear
-- [ ] 8. `.`: reconnect delay schedule 1, 2, 4, 8, then 10 s (files: `src/ble/reconnect-delay.ts`) — done when: unit tests pass for attempts 1 to 7
-- [ ] 9. `.`: write queue with one write in flight, replaceable drive slot, FIFO for unlock/raw, write mode, logging with duration (files: `src/ble/write-queue.ts`) — done when: unit tests with a fake characteristic pass for coalescing, order, failure and both write modes
-- [ ] 10. `.`: mouse connection: connect, notifications, unlock, states, disconnect, reconnect same device, auto-reconnect on loss (files: `src/ble/mouse-connection.ts`) — done when: unit tests with a fake Bluetooth device and fake timers pass for connect, user disconnect, loss with reconnect and cancel
-- [ ] 11. `.`: app-wide access to the one mouse connection, log and settings as reactive state (files: `src/composables/useMouse.ts`) — done when: unit tests pass that two callers share one connection and see state changes
+- [ ] 7. `.`: add `@types/web-bluetooth@0.0.22` and register it in `tsconfig.app.json` (files: `package.json`, `pnpm-lock.yaml`, `tsconfig.app.json`) — done when: `pnpm type-check` passes with a `navigator.bluetooth` reference in the code
+- [ ] 8. `.`: byte log with 200-entry limit and clear (files: `src/ble/byte-log.ts`) — done when: unit tests pass for append, limit and clear
+- [ ] 9. `.`: reconnect delay schedule 1, 2, 4, 8, then 10 s (files: `src/ble/reconnect-delay.ts`) — done when: unit tests pass for attempts 1 to 7
+- [ ] 10. `.`: write queue with one write in flight, replaceable drive slot, FIFO for unlock/raw, write mode, logging with duration (files: `src/ble/write-queue.ts`) — done when: unit tests with a fake characteristic pass for coalescing, order, failure and both write modes
+- [ ] 11. `.`: mouse connection: connect, notifications, unlock, states, disconnect, reconnect same device, auto-reconnect on loss (files: `src/ble/mouse-connection.ts`) — done when: unit tests with a fake Bluetooth device and fake timers pass for connect, user disconnect, loss with reconnect and cancel
+- [ ] 12. `.`: app-wide access to the one mouse connection, log and settings as reactive state (files: `src/composables/useMouse.ts`) — done when: unit tests pass that two callers share one connection and see state changes
 
 ### Section C: screens — connect, controller with pad, keyboard and debug, connection page, routing
-- [ ] 12. `.`: connect page with unsupported-browser hint, "Verbinden", connecting state and error text; adds `@vue/test-utils@2.6.0` and `happy-dom@21.0.4` when missing (files: `src/pages/ConnectView.vue`) — done when: its component test passes for supported, unsupported and failed connect
-- [ ] 13. `.`: connection page with device name, state, "Trennen" and "Neu verbinden" (files: `src/pages/ConnectionView.vue`) — done when: its component test passes for both buttons
-- [ ] 14. `.`: drive loop: send on change, repeat every `intervalMs`, stop on release, blur, hidden tab, unmount and disconnect (files: `src/composables/useDriveLoop.ts`) — done when: unit tests with fake timers pass for each stop trigger and interval 0
-- [ ] 15. `.`: 8-way direction pad with pointer capture and hidden diagonals (files: `src/components/DirectionPad.vue`) — done when: its component test passes for hold, release, pointercancel and diagonals off
-- [ ] 16. `.`: keyboard input for arrows and WASD, ignoring repeat and text inputs (files: `src/composables/useKeyboardDrive.ts`) — done when: unit tests pass for single keys, combinations, repeat and focus in an input
-- [ ] 17. `.`: debug panel: log list, raw hex send, parameters, characteristic properties, reset, clear (files: `src/components/DebugPanel.vue`) — done when: its component test passes for raw send, invalid hex and reset
-- [ ] 18. `.`: controller page: pad, keyboard, speed slider, debug switch, reconnect banner with "Abbrechen", link to the connection page (files: `src/pages/ControllerView.vue`) — done when: its component test passes for the banner and the debug switch
-- [ ] 19. `.`: routes, guard and `RouterView` in `App.vue` (files: `src/router/index.ts`, `src/App.vue`) — done when: unit tests of the guard pass and `pnpm dev` shows the connect page at `/`; review point: the user connects and drives the real mouse in Chrome on the MacBook
-- [ ] 20. `.`: README section "Mouse testen": how to start, connect, and use debug mode to answer the open device questions (delay source, single command duration, extra byte, diagonals, `0xAE02` content, write without response) (files: `README.md`) — done when: the section lists each question with the debug steps that answer it; review point
+- [ ] 13. `.`: connect page with unsupported-browser hint, "Verbinden", connecting state and error text (files: `src/pages/ConnectView.vue`) — done when: its component test passes for supported, unsupported and failed connect
+- [ ] 14. `.`: connection page with device name, state, "Trennen" and "Neu verbinden" (files: `src/pages/ConnectionView.vue`) — done when: its component test passes for both buttons
+- [ ] 15. `.`: drive loop: send on change, repeat every `intervalMs`, stop on release, blur, hidden tab, unmount and disconnect (files: `src/composables/useDriveLoop.ts`) — done when: unit tests with fake timers pass for each stop trigger and interval 0
+- [ ] 16. `.`: 8-way direction pad with pointer capture and hidden diagonals (files: `src/components/DirectionPad.vue`) — done when: its component test passes for hold, release, pointercancel and diagonals off
+- [ ] 17. `.`: keyboard input for arrows and WASD, ignoring repeat and text inputs (files: `src/composables/useKeyboardDrive.ts`) — done when: unit tests pass for single keys, combinations, repeat and focus in an input
+- [ ] 18. `.`: debug panel: log list, raw hex send, parameters, characteristic properties, reset, clear (files: `src/components/DebugPanel.vue`) — done when: its component test passes for raw send, invalid hex and reset
+- [ ] 19. `.`: controller page: pad, keyboard, speed slider, debug switch, reconnect banner with "Abbrechen", link to the connection page (files: `src/pages/ControllerView.vue`) — done when: its component test passes for the banner and the debug switch
+- [ ] 20. `.`: routes, guard and `RouterView` in `App.vue` (files: `src/router/index.ts`, `src/App.vue`) — done when: unit tests of the guard pass and `pnpm dev` shows the connect page at `/`; review point: the user connects and drives the real mouse in Chrome on the MacBook
+- [ ] 21. `.`: README section "Mouse testen": how to start, connect, and use debug mode to answer the open device questions (delay source, single command duration, extra byte, diagonals, `0xAE02` content, write without response) (files: `README.md`) — done when: the section lists each question with the debug steps that answer it; review point
