@@ -1,7 +1,7 @@
 import type { Option } from '@cat-racer/shared'
 import type { Ref } from 'vue'
 import type { HeldDirection } from '@/controller/direction'
-import { none, some } from '@cat-racer/shared'
+import { none, some, wrapOption } from '@cat-racer/shared'
 import { computed, onScopeDispose, ref } from 'vue'
 import { pressDirection, releaseDirection, resolveDirection } from '@/controller/direction'
 
@@ -36,11 +36,15 @@ function isTextEntry(target: EventTarget | null): boolean {
   return target.isContentEditable || target.tagName === 'INPUT' || target.tagName === 'TEXTAREA'
 }
 
-// Arrow keys on a focused slider adjust it and must not drive the cat (covers custom role="slider" widgets).
-function isSlider(target: EventTarget | null): boolean {
+// Widgets that use arrow keys (or typing) themselves. Reka's custom widgets do not stop propagation,
+// so their keys would also reach the window and drive the cat. Matches the target or an ancestor.
+const widgetSelector = ['[role="radio"]', '[role="option"]', '[role="listbox"]', '[role="combobox"]', '[role="switch"]', '[role="slider"]', '[role="dialog"]'].join(',')
+
+// Keys on a focused widget or inside a dialog belong to that widget, not to the cat.
+function ownsKeys(target: EventTarget | null): boolean {
   if (!(target instanceof globalThis.HTMLElement))
     return false
-  return target.getAttribute('role') === 'slider'
+  return target.tagName === 'SELECT' || wrapOption(target.closest(widgetSelector)).exist
 }
 
 // Tracks held arrow and WASD keys on the window; the most recently pressed held key drives.
@@ -50,7 +54,7 @@ export function useKeyboardDrive(): KeyboardDrive {
   const direction = computed(() => resolveDirection(held.value))
 
   function onKeyDown(event: KeyboardEvent): void {
-    if (event.repeat || isTextEntry(event.target) || isSlider(event.target))
+    if (event.repeat || isTextEntry(event.target) || ownsKeys(event.target))
       return
     const key = directionForKey(event.key)
     if (key.exist)
