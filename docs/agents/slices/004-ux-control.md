@@ -62,6 +62,7 @@ MR .: https://github.com/sdx-BRE/cat-racer/pull/20
 - [x] 8. `.`: debug switch in the settings sheet bound to `useMouse` settings (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: a test toggles `.debug-input` in the sheet and sees `useMouse().settings.value.debug` flip both ways
 
 ### Section C: pad-at-the-bottom — compact pad, paw cluster, ticker and the new controller layout
+MR .: https://github.com/sdx-BRE/cat-racer/pull/21
 - [ ] 9. `.`: `DirectionPad` `layout` prop with the compact cross (fixed 88 px cells, 6 px gaps) and `data-layout` (files: `src/components/DirectionPad.vue`, `tests/unit/components/DirectionPad.test.ts`) — done when: existing pad behaviour tests pass and a test sees `data-layout="cross"` by default
 - [ ] 10. `.`: paw cluster layout of `DirectionPad` (files: `src/components/DirectionPad.vue`, `tests/unit/components/DirectionPad.test.ts`) — done when: with `layout="paw"` the four `.pad-button`s keep their directions and multi-touch behaviour in tests, the centre pad is `aria-hidden` and not a button; review point
 - [ ] 11. `.`: `LogTicker` component (files: `src/components/LogTicker.vue`, `tests/unit/components/LogTicker.test.ts`) — done when: tests show the newest entry, the empty text, and the `open` emit on click
