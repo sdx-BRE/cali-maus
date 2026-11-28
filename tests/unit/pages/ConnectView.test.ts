@@ -67,7 +67,7 @@ describe('connectView', () => {
 
   it('shows the connecting state while the connection is being made', async () => {
     let release: (device: ReturnType<typeof workingDevice>) => void = () => {}
-    use(fakeBluetooth(() => new Promise((resolve) => {
+    use(fakeBluetooth(async () => new Promise((resolve) => {
       release = resolve
     })))
     const wrapper = mount(ConnectView)
