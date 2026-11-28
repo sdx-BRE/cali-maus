@@ -120,6 +120,13 @@ chore: initialize workspace
 - Never add a lint exclude, an `eslint-disable` comment or an inline coverage ignore, or lower a threshold to get green without asking the user.
 - Report which checks ran and which did not as confirmed evidence (see Evidence), with the command and its result.
 
+## JS quality checks
+
+- Run `pnpm check:js` from the repo root; it runs `pnpm lint`, `pnpm lint:types` (type-aware ESLint), `pnpm type-check` (vue-tsc for the app, tsc for `packages/shared`) and `pnpm test:coverage` (line coverage minimum 95% in `packages/shared`). It must pass before you report a JS change done and before every commit that touches `src` or `packages` (inside a slice: the task and section commands of the `slice-checks-cat-racer` skill).
+- ESLint (`@antfu/eslint-config`, `eslint.config.ts`) is the only linter and formatter. `pnpm lint` and `pnpm lint:types` do not fix; fix with `pnpm exec eslint --fix <files>`.
+- Conventions: `docs/agents/conventions/` (`javascript.md`, `result-and-option.md`, `vue.md`); the matching rules are in `.claude/rules/`.
+- Never add a coverage exclude or an inline coverage ignore, lower the 95% minimum, or add an `eslint-disable` comment to get green without asking the user.
+
 ## Stacked branches and pull requests
 
 - A stack is a chain of branches where each one is based on the one below it. Keep it linear: update a branch on its parent only by rebase (`gh stack rebase`, or `git rebase --onto <parent> <old-parent-tip> <branch>`). Never merge a parent into a child to make a PR mergeable.
