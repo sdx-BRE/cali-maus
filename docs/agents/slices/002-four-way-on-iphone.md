@@ -1,7 +1,7 @@
 ---
 date: 2026-11-28
 ticket: none
-slice: open
+slice: done
 ---
 
 # Four-way on iPhone
