@@ -25,6 +25,14 @@ describe('directionPad', () => {
     ])
   })
 
+  it('shows a decorative paw in the centre that is hidden from assistive tech and not a button', () => {
+    const wrapper = mount(DirectionPad)
+    const paw = wrapper.get('.pad-paw')
+    expect(paw.attributes('aria-hidden')).toBe('true')
+    expect(paw.element.tagName).not.toBe('BUTTON')
+    expect(wrapper.findAll('button')).toHaveLength(4)
+  })
+
   it('holds a direction on pointerdown and releases on pointerup', async () => {
     const wrapper = mount(DirectionPad)
     await press(wrapper, 'forward')

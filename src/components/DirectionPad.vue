@@ -1,6 +1,6 @@
 <template>
   <div
-    class="direction-pad"
+    class="direction-pad mx-auto grid w-full max-w-sm grid-cols-[repeat(3,minmax(88px,1fr))] grid-rows-[repeat(3,minmax(88px,1fr))] gap-3 select-none touch-none"
     role="group"
     aria-label="Richtungspad"
   >
@@ -8,8 +8,8 @@
       v-for="button in BUTTONS"
       :key="button.direction"
       type="button"
-      class="pad-button"
-      :class="{ held: isHeld(button.direction) }"
+      class="pad-button flex min-h-22 min-w-22 touch-none items-center justify-center rounded-[50%_50%_46%_46%/56%_56%_44%_44%] border transition-transform duration-100 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+      :class="isHeld(button.direction) ? 'held scale-95 border-b-2 border-accent bg-accent text-accent-ink' : 'border-b-[6px] border-line bg-surface text-ink'"
       :data-direction="button.direction"
       :style="{ gridRow: button.row, gridColumn: button.column }"
       :aria-label="button.label"
@@ -19,8 +19,62 @@
       @lostpointercapture="onRelease($event)"
       @contextmenu.prevent
     >
-      {{ button.symbol }}
+      <svg
+        class="size-9 pointer-events-none"
+        :style="{ transform: `rotate(${button.angle}deg)` }"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
     </button>
+    <div
+      class="pad-paw pointer-events-none flex items-center justify-center text-line"
+      style="grid-row: 2; grid-column: 2"
+      aria-hidden="true"
+    >
+      <svg
+        class="size-16"
+        viewBox="0 0 64 64"
+        fill="currentColor"
+      >
+        <ellipse
+          cx="32"
+          cy="42"
+          rx="15"
+          ry="12"
+        />
+        <ellipse
+          cx="12"
+          cy="28"
+          rx="6"
+          ry="8"
+        />
+        <ellipse
+          cx="24"
+          cy="16"
+          rx="6"
+          ry="8"
+        />
+        <ellipse
+          cx="40"
+          cy="16"
+          rx="6"
+          ry="8"
+        />
+        <ellipse
+          cx="52"
+          cy="28"
+          rx="6"
+          ry="8"
+        />
+      </svg>
+    </div>
   </div>
 </template>
 
@@ -32,17 +86,17 @@ import { resolveDirection } from '@/controller/direction'
 interface PadButton {
   direction: HeldDirection
   label: string
-  symbol: string
+  angle: number
   row: number
   column: number
 }
 
 // The 3×3 grid holds only the 4 basic directions; corners and centre stay empty.
 const BUTTONS: readonly PadButton[] = [
-  { direction: 'forward', label: 'Vorwärts', symbol: '↑', row: 1, column: 2 },
-  { direction: 'left', label: 'Links', symbol: '←', row: 2, column: 1 },
-  { direction: 'right', label: 'Rechts', symbol: '→', row: 2, column: 3 },
-  { direction: 'back', label: 'Rückwärts', symbol: '↓', row: 3, column: 2 },
+  { direction: 'forward', label: 'Vorwärts', angle: 0, row: 1, column: 2 },
+  { direction: 'left', label: 'Links', angle: 270, row: 2, column: 1 },
+  { direction: 'right', label: 'Rechts', angle: 90, row: 2, column: 3 },
+  { direction: 'back', label: 'Rückwärts', angle: 180, row: 3, column: 2 },
 ]
 
 // Direction bits of the buttons held on the pad (0 = nothing held).
@@ -79,31 +133,3 @@ function onRelease(event: PointerEvent): void {
   update(next)
 }
 </script>
-
-<style scoped>
-.direction-pad {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(72px, 1fr));
-  grid-template-rows: repeat(3, minmax(72px, 1fr));
-  gap: 8px;
-  max-width: 360px;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-
-.pad-button {
-  min-width: 72px;
-  min-height: 72px;
-  font-size: 2rem;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.pad-button.held {
-  background: #444;
-  color: #fff;
-}
-</style>
