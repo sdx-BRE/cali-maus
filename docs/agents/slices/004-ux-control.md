@@ -51,7 +51,7 @@ Out of scope: BLE protocol, drive loop, keyboard drive, routes, connect and conn
 MR .: https://github.com/sdx-BRE/cat-racer/pull/19
 - [x] 1. `.`: glossary entries for Pad-Layout and Log-Ticker (files: `docs/agents/glossary.md`) — done when: both lines exist in the `**<word>**: <meaning>` format, naming code `padLayout` and `LogTicker`
 - [x] 2. `.`: `padLayout` field in the appearance settings: `PAD_LAYOUTS`, `PadLayout`, `isPadLayout`, the field in `AppearanceSettings` and `isAppearanceSettings`, default and per-field fallback in the loader (files: `src/settings/appearance-settings-types.ts`, `src/settings/appearance-settings-guards.ts`, `src/settings/appearance-settings.ts`, `tests/unit/settings/appearance-settings-guards.test.ts`, `tests/unit/settings/appearance-settings.test.ts`) — done when: tests cover a valid stored `paw`, a missing field and an invalid value falling back to `cross` with the other fields kept, and they pass
-- [ ] 3. `.`: `setPadLayout` in `useAppearance` (files: `src/composables/useAppearance.ts`, `tests/unit/composables/useAppearance.test.ts`) — done when: a test sets `paw`, reads it back from `settings` and from storage, and passes
+- [x] 3. `.`: `setPadLayout` in `useAppearance` (files: `src/composables/useAppearance.ts`, `tests/unit/composables/useAppearance.test.ts`) — done when: a test sets `paw`, reads it back from `settings` and from storage, and passes
 - [ ] 4. `.`: the new i18n keys in English and German (files: `src/i18n/locales/en.json`, `src/i18n/locales/de.json`) — done when: `tests/unit/i18n/index.test.ts` passes (same keys in every locale)
 
 ### Section B: bottom-sheet — settings in a bottom sheet with pad layout and debug
