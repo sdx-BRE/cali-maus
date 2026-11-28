@@ -55,6 +55,7 @@ MR .: https://github.com/sdx-BRE/cat-racer/pull/19
 - [x] 4. `.`: the new i18n keys in English and German (files: `src/i18n/locales/en.json`, `src/i18n/locales/de.json`) — done when: `tests/unit/i18n/index.test.ts` passes (same keys in every locale)
 
 ### Section B: bottom-sheet — settings in a bottom sheet with pad layout and debug
+MR .: https://github.com/sdx-BRE/cat-racer/pull/20
 - [ ] 5. `.`: `BottomSheet` component on Reka Drawer (files: `src/components/BottomSheet.vue`, `tests/unit/components/BottomSheet.test.ts`) — done when: tests for open/close through `v-model:open`, title rendering, slot content and the close button pass; review point (look and swipe on the phone)
 - [ ] 6. `.`: `SettingsDialog` content inside `BottomSheet` instead of Reka Dialog, palette and language unchanged (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: the existing palette and language tests pass against the sheet and `AppHeader` tests still pass
 - [ ] 7. `.`: pad layout tiles (Reka RadioGroup, cross and paw with a small inline SVG each) in the settings sheet calling `setPadLayout` (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: a test selects `paw` and sees `useAppearance().settings.value.padLayout === 'paw'`; review point
