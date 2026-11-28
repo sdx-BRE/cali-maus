@@ -1,5 +1,5 @@
 import type { SettingsStorage } from '@/settings/controller-settings'
-import { none, some } from '@cat-racer/shared'
+import { isRecord, none, some } from '@cat-racer/shared'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   availableLocales,
@@ -47,9 +47,7 @@ function throwingStorage(): SettingsStorage {
 function keysOf(value: Record<string, unknown>, prefix = ''): string[] {
   return Object.entries(value).flatMap(([key, entry]) => {
     const path = prefix === '' ? key : `${prefix}.${key}`
-    return typeof entry === 'object' && entry !== null
-      ? keysOf(entry as Record<string, unknown>, path)
-      : [path]
+    return isRecord(entry) ? keysOf(entry, path) : [path]
   })
 }
 
