@@ -149,6 +149,14 @@ describe('useAppearance', () => {
     expect(loadAppearanceSettings(some(storage))).toEqual({ mode: 'dark', palette: 'wollknaeuel', padLayout: 'cross' })
   })
 
+  it('sets the pad layout, reads it back and saves it', () => {
+    const { appearance, storage } = setup()
+    expect(appearance.setPadLayout('paw').ok).toBe(true)
+    expect(appearance.settings.value.padLayout).toBe('paw')
+    expect(loadAppearanceSettings(some(storage)).padLayout).toBe('paw')
+    expect(storage.getItem(APPEARANCE_SETTINGS_KEY)).toContain('"padLayout":"paw"')
+  })
+
   it('applies the change and answers the error when storage is unavailable', () => {
     resetAppearanceForTesting(some({ storage: none(), systemScheme: none() }))
     const appearance = useAppearance()
