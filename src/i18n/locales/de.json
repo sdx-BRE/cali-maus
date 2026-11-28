@@ -78,7 +78,17 @@
     "title": "Einstellungen",
     "palette": "Farben",
     "language": "Sprache",
+    "padLayout": "Pad-Layout",
+    "debug": "Debug-Modus",
     "close": "Schließen"
+  },
+  "padLayout": {
+    "cross": "Kreuz",
+    "paw": "Pfote"
+  },
+  "ticker": {
+    "empty": "Noch keine Bytes",
+    "open": "Debug-Log öffnen"
   },
   "palette": {
     "katzenminze": "Katzenminze",

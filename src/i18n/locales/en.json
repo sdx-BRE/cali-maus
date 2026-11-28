@@ -78,7 +78,17 @@
     "title": "Settings",
     "palette": "Colours",
     "language": "Language",
+    "padLayout": "Pad layout",
+    "debug": "Debug mode",
     "close": "Close"
+  },
+  "padLayout": {
+    "cross": "Cross",
+    "paw": "Paw"
+  },
+  "ticker": {
+    "empty": "No bytes yet",
+    "open": "Open debug log"
   },
   "palette": {
     "katzenminze": "Catnip",
