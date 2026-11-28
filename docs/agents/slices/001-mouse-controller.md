@@ -11,7 +11,7 @@ A Vue SPA, started with `pnpm dev`, that connects to the "MORE FOR Mouse Racer" 
 
 Ticket: none
 
-Depends on the tooling port on `chore/tooling-integration` (head `6b7a591`): `@antfu/eslint-config` as the only linter/formatter, Result/Option/Guard from `@cat-racer/shared` (`packages/shared`), `.claude/rules/{typescript,vue,result-option}.md`, `docs/agents/conventions/*.md`, checks `pnpm lint`, `pnpm lint:types`, `pnpm type-check`, `pnpm test:coverage` (`pnpm check:js` runs all four). The build of this slice starts only after that branch is merged into `main` and `feat/mouse-controller` is rebased onto it.
+Builds on the tooling port, merged into `main` at `5317a02`: `@antfu/eslint-config` as the only linter/formatter, Result/Option/Guard from `@cat-racer/shared` (`packages/shared`), `.claude/rules/{typescript,vue,result-option}.md`, `docs/agents/conventions/*.md`, checks `pnpm lint`, `pnpm lint:types`, `pnpm type-check`, `pnpm test:coverage` (`pnpm check:js` runs all four).
 
 ## Repos
 
