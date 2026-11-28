@@ -124,7 +124,7 @@ describe('initLocale when the chosen locale fails to load', () => {
       const fresh = await import('@/i18n')
       const result = await fresh.initLocale({ storage: none(), languages: ['de'] })
       expect(result.ok).toBe(false)
-      expect(result.ok ? undefined : result.error.kind).toBe('load')
+      expect(result).toMatchObject({ ok: false, error: { kind: 'load' } })
       expect(fresh.currentLocale()).toBe('en')
       expect(document.documentElement.lang).toBe('en')
     }
