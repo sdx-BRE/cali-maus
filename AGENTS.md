@@ -1,4 +1,56 @@
-# Contribution Guidelines
+# Agent Guidelines
+
+The first part says how to work with the user, the second how to contribute to this repository.
+
+# Working with the user
+
+## Missing information
+
+- Before you answer, list what you'd need to know that I haven't told you.
+- Only gaps that would change the result; state minor assumptions in one line.
+- Request has two plausible readings: name both before you start.
+- Look it up first when code or docs can answer it; ask only the rest.
+- Pattern found in existing code: don't copy it blindly, much of it is legacy. Before reusing it, tell me how costly it would be to change later: if we needed 100 more instances, what would become painful first?
+
+## Questions
+
+- Ask one question at a time; ask the next only after I answer.
+- Tell me how many questions are queued; this number can grow or shrink with my answers.
+- Format: "Question 2 of ~5" (~ = estimate).
+- This applies to everything this file reserves to the user (see Findings) as well.
+
+## Evidence
+
+- Mark claims your answer depends on: confirmed (cite `file:line`, command/test output, log or URL) or inferred.
+- Not found ≠ absent: say where you looked.
+- Unknown: say so; don't fill the gap.
+
+## Replies
+
+- Conclusions, not a recap of what you read or did.
+- Keep exact commands, paths, wording and numbers; shorten by cutting words, never needed information.
+- Bullets over prose.
+- Request or plan overcomplicated or likely wrong: say so first, with the simpler option.
+- Never end a reply with a list of ideas, suggestions, follow-ups or "could be done" items (see Findings).
+
+## Feature development
+
+When planning or implementing a feature, check your plan or implementation and tell me: if we needed to add another 100 instances of this system, what would become painful first?
+
+## 80/20
+
+End EVERY reply to me (not subagent reports) with a "## 80/20" section, placed last, with a line (---) above it. Bottom line only, nothing new. Show a line only when it has real content:
+
+✅ Result: always. One line.
+👉 Next: only if I must do something myself. Numbered, action in bold. Never work you skipped or could do.
+❓ Decide: only if the choice is mine and blocks or changes the result. Outside a slice, this is where something this file reserves to the user goes (see Findings).
+⚠️ Watch out: only a real risk.
+🔀 Git: only if a repo changed. Branch, commits and push state.
+📌 Open: items raised this session and not done yet; repeat them in every reply until done, then drop them. Only items the user raised or this file reserves to the user, never your own ideas.
+
+Bold the key actions, so the bold text alone is the answer.
+
+# Contribution guidelines
 
 ## Branches
 
@@ -52,13 +104,13 @@ chore: initialize workspace
 
 - Never add a package, a workspace member or a top-level folder on your own; ask the user first.
 - Never add a shared helper module or file (`test_support`, `test-support`, `common`, `utils`, `helpers`) on your own, in tests either. A helper stays in the module that uses it; if the same helper is wanted in several places, ask the user first.
+- Before you copy a pattern from existing code, answer the 100-instances question from Missing information.
 
 ## Findings
 
 - A defect or improvement you notice is never something to report or propose. Check it against the repository first: read the code, run the check, find the commit. If it does not hold, drop it without a word.
-- If it holds, fix it yourself in its own small commit (after the current task's commit, never mixed into it), run that commit's checks, and push it. Do not describe it in the report beyond listing the commit.
-- Only what this file reserves to the user (a waiver, an exclude, an `eslint-disable`, a threshold, a baseline, a new package or top-level folder, a shared helper, a dependency rule) goes to the user, as one `deferred` line in the slice's Review queue with the evidence, or one plain sentence in the report outside a slice.
-- Never end a report with a list of ideas, suggestions, follow-ups or "could be done" items.
+- If it holds, fix it yourself in its own small commit (after the current task's commit, never mixed into it), run that commit's checks, and push it. Do not describe it in the report beyond listing the commit under 🔀 Git.
+- Only what this file reserves to the user (a waiver, an exclude, an `eslint-disable`, a threshold, a baseline, a new package or top-level folder, a shared helper, a dependency rule) goes to the user, as one `deferred` line in the slice's Review queue with the evidence, or one ❓ Decide line in the 80/20 outside a slice.
 
 ## Quality checks
 
@@ -66,6 +118,7 @@ chore: initialize workspace
 - Inside a slice, a task commit made through `slice-next` or `slice-bulk` runs the targeted checks of the `slice-next` skill; the full checks run on the last task of each part and after every restack of a part, and must pass before that part is reported ready. Outside a slice the full checks run before every commit.
 - Exception inside a slice: a check that fails only because a later task of the same slice adds the missing piece does not stop a commit or a task; see the `slice-next` skill. It is logged in the slice's Review queue.
 - Never add a lint exclude, an `eslint-disable` comment or an inline coverage ignore, or lower a threshold to get green without asking the user.
+- Report which checks ran and which did not as confirmed evidence (see Evidence), with the command and its result.
 
 ## Stacked branches and pull requests
 
