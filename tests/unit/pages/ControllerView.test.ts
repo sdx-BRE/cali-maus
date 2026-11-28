@@ -126,7 +126,7 @@ describe('controllerView', () => {
     expect(router.currentRoute.value.name).toBe('connect')
   })
 
-  it('does not drive a diagonal from pad and key held together, the newest source wins', async () => {
+  it('never combines pad and key held together, the newest source wins', async () => {
     const { wrapper, device } = await mountController()
 
     await wrapper.get('[data-direction="forward"]').trigger('pointerdown', { pointerId: 1 })
