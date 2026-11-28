@@ -5,7 +5,7 @@
     aria-label="Richtungspad"
   >
     <button
-      v-for="button in visibleButtons"
+      v-for="button in BUTTONS"
       :key="button.direction"
       type="button"
       class="pad-button"
@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import type { HeldDirection } from '@/controller/direction'
-import { computed, shallowRef } from 'vue'
+import { shallowRef } from 'vue'
 import { resolveDirection } from '@/controller/direction'
 
 interface PadButton {
@@ -35,20 +35,14 @@ interface PadButton {
   symbol: string
   row: number
   column: number
-  diagonal: boolean
 }
 
-const { diagonals = true } = defineProps<{ diagonals?: boolean }>()
-
+// The 3×3 grid holds only the 4 basic directions; corners and centre stay empty.
 const BUTTONS: readonly PadButton[] = [
-  { direction: 'forwardLeft', label: 'Vorwärts links', symbol: '↖', row: 1, column: 1, diagonal: true },
-  { direction: 'forward', label: 'Vorwärts', symbol: '↑', row: 1, column: 2, diagonal: false },
-  { direction: 'forwardRight', label: 'Vorwärts rechts', symbol: '↗', row: 1, column: 3, diagonal: true },
-  { direction: 'left', label: 'Links', symbol: '←', row: 2, column: 1, diagonal: false },
-  { direction: 'right', label: 'Rechts', symbol: '→', row: 2, column: 3, diagonal: false },
-  { direction: 'backLeft', label: 'Rückwärts links', symbol: '↙', row: 3, column: 1, diagonal: true },
-  { direction: 'back', label: 'Rückwärts', symbol: '↓', row: 3, column: 2, diagonal: false },
-  { direction: 'backRight', label: 'Rückwärts rechts', symbol: '↘', row: 3, column: 3, diagonal: true },
+  { direction: 'forward', label: 'Vorwärts', symbol: '↑', row: 1, column: 2 },
+  { direction: 'left', label: 'Links', symbol: '←', row: 2, column: 1 },
+  { direction: 'right', label: 'Rechts', symbol: '→', row: 2, column: 3 },
+  { direction: 'back', label: 'Rückwärts', symbol: '↓', row: 3, column: 2 },
 ]
 
 // Direction bits of the buttons held on the pad (0 = nothing held).
@@ -56,8 +50,6 @@ const model = defineModel<number>({ default: 0 })
 
 // Held button per pointer, oldest press first.
 const pressed = shallowRef<ReadonlyMap<number, HeldDirection>>(new Map())
-
-const visibleButtons = computed(() => BUTTONS.filter(button => diagonals || !button.diagonal))
 
 function heldDirections(map: ReadonlyMap<number, HeldDirection>): HeldDirection[] {
   return [...map.values()]
@@ -69,7 +61,7 @@ function isHeld(direction: HeldDirection): boolean {
 
 function update(next: ReadonlyMap<number, HeldDirection>): void {
   pressed.value = next
-  model.value = resolveDirection(heldDirections(next), diagonals)
+  model.value = resolveDirection(heldDirections(next))
 }
 
 function onPointerDown(event: PointerEvent, direction: HeldDirection): void {

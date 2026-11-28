@@ -20,7 +20,6 @@ export function controllerSettingsDefaults(): ControllerSettings {
     intervalMs: 100,
     extraByte: EXTRA_BYTE_DEFAULT,
     writeMode: 'with-response',
-    diagonals: true,
     debug: false,
   }
 }
@@ -43,7 +42,6 @@ function settingsFromRecord(record: Record<string, unknown>): ControllerSettings
     intervalMs: pickField(record.intervalMs, isIntervalMs, defaults.intervalMs),
     extraByte: pickField(record.extraByte, isExtraByte, defaults.extraByte),
     writeMode: pickField(record.writeMode, isWriteMode, defaults.writeMode),
-    diagonals: pickField(record.diagonals, isBoolean, defaults.diagonals),
     debug: pickField(record.debug, isBoolean, defaults.debug),
   }
 }
