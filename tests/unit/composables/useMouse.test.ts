@@ -154,8 +154,8 @@ describe('useMouse', () => {
         requestDevice: async (options) => {
           const device = await fake.bluetooth.requestDevice(options)
           const gatt = device.gatt as MouseGatt
-          const service = await gatt.getPrimaryService(0)
-          const characteristic = await service.getCharacteristic(0)
+          const service = await gatt.getPrimaryService('')
+          const characteristic = await service.getCharacteristic('')
           characteristic.writeValueWithResponse = async () => {
             modes.push('with-response')
           }

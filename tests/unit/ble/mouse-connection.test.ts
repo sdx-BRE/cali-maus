@@ -1,7 +1,7 @@
 import type { MouseCharacteristic, MouseDevice, MouseGatt } from '@/ble/mouse-connection'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createByteLog } from '@/ble/byte-log'
-import { createMouseConnection, supportedWriteMode } from '@/ble/mouse-connection'
+import { createMouseConnection, MOUSE_NOTIFY_CHARACTERISTIC, supportedWriteMode } from '@/ble/mouse-connection'
 import { buildUnlockFrame } from '@/ble/mouse-protocol'
 
 type Listener = () => void
@@ -43,6 +43,7 @@ function createFake(options: FakeOptions = {}) {
     dropOnWrite: false,
   }
   const counts = { connect: 0, disconnect: 0, startNotifications: 0, requestDevice: 0 }
+  const requests: RequestDeviceOptions[] = []
 
   const notifyCharacteristic: MouseCharacteristic = {
     properties: { write: false, writeWithoutResponse: false, notify },
@@ -103,8 +104,8 @@ function createFake(options: FakeOptions = {}) {
         throw new Error('no service')
       }
       return {
-        getCharacteristic: async (uuid: number) => {
-          if (uuid === 0xAE02) {
+        getCharacteristic: async (uuid: string) => {
+          if (uuid === MOUSE_NOTIFY_CHARACTERISTIC) {
             if (options.withoutNotifyCharacteristic === true) {
               throw new Error('no notify characteristic')
             }
@@ -129,14 +130,16 @@ function createFake(options: FakeOptions = {}) {
     writeMethods,
     behavior,
     counts,
+    requests,
     gatt,
     device,
     deviceListeners,
     valueListeners,
     notifyCharacteristic,
     bluetooth: {
-      requestDevice: async () => {
+      requestDevice: async (request: RequestDeviceOptions) => {
         counts.requestDevice += 1
+        requests.push(request)
         if (behavior.chooserGate !== undefined) {
           await behavior.chooserGate.promise
         }
@@ -195,6 +198,15 @@ describe('createMouseConnection', () => {
         exist: true,
         value: { write: true, writeWithoutResponse: false, notify: true },
       })
+    })
+
+    it('asks the chooser for `pets` with the service as a full 128-bit UUID string, as Bluefy needs', async () => {
+      const { fake, connection } = setup()
+      await connection.connect()
+      expect(fake.requests).toEqual([{
+        filters: [{ name: 'pets' }],
+        optionalServices: ['0000ae00-0000-1000-8000-00805f9b34fb'],
+      }])
     })
 
     it('writes without response when 0xAE01 does not support the configured with-response mode', async () => {
