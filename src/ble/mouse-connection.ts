@@ -103,8 +103,22 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
 }
 
+// The configured mode when 0xAE01 supports it, else the mode it does support. Without either the configured mode stays.
+export function supportedWriteMode(requested: WriteMode, properties: CharacteristicProperties): WriteMode {
+  const supports = (mode: WriteMode): boolean => mode === 'with-response' ? properties.write : properties.writeWithoutResponse
+  if (supports(requested)) {
+    return requested
+  }
+  const other: WriteMode = requested === 'with-response' ? 'without-response' : 'with-response'
+  return supports(other) ? other : requested
+}
+
 async function step<T>(name: string, run: () => Promise<T>): AsyncResult<T, ConnectError> {
-  return safeAsync(run, (cause): ConnectError => ({ kind: 'failed', step: name, message: errorMessage(cause) }))
+  return safeAsync(
+    run,
+    (cause): ConnectError => ({ kind: 'failed', step: name, message: errorMessage(cause) }),
+    { method: 'mouse-connection', message: `${name} failed`, kind: 'error' },
+  )
 }
 
 export function createMouseConnection(options: MouseConnectionOptions): MouseConnection {
@@ -230,15 +244,22 @@ export function createMouseConnection(options: MouseConnectionOptions): MouseCon
       note('error', describe(notifyCharacteristic.error))
     }
     const characteristic = writeCharacteristic.value
-    const queue = createWriteQueue({ characteristic, writeMode, log, now })
+    const { write, writeWithoutResponse, notify } = characteristic.properties
+    const linkProperties = { write, writeWithoutResponse, notify }
+    note('info', `0xAE01 properties: write ${write}, writeWithoutResponse ${writeWithoutResponse}, notify ${notify}`)
+    const requested = writeMode()
+    const effective = supportedWriteMode(requested, linkProperties)
+    if (effective !== requested) {
+      note('info', `0xAE01 does not support ${requested}; writing ${effective}`)
+    }
+    const queue = createWriteQueue({ characteristic, writeMode: () => supportedWriteMode(writeMode(), linkProperties), log, now })
     queue.sendOrdered(buildUnlockFrame())
     await queue.whenIdle()
     if (!gatt.connected) {
       release()
       return err({ kind: 'failed', step: 'unlock', message: 'link dropped before unlock was sent' })
     }
-    const { write, writeWithoutResponse, notify } = characteristic.properties
-    return ok({ queue, properties: { write, writeWithoutResponse, notify }, release })
+    return ok({ queue, properties: linkProperties, release })
   }
 
   // One attempt on the known device; sets `connected` when it is still the current run.

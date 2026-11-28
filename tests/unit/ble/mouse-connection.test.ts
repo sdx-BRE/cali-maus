@@ -1,7 +1,7 @@
 import type { MouseCharacteristic, MouseDevice, MouseGatt } from '@/ble/mouse-connection'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createByteLog } from '@/ble/byte-log'
-import { createMouseConnection } from '@/ble/mouse-connection'
+import { createMouseConnection, supportedWriteMode } from '@/ble/mouse-connection'
 import { buildUnlockFrame } from '@/ble/mouse-protocol'
 
 type Listener = () => void
@@ -23,11 +23,13 @@ interface FakeOptions {
   notify?: boolean
   withoutNotifyCharacteristic?: boolean
   noGatt?: boolean
+  writeProperties?: Pick<MouseCharacteristic['properties'], 'write' | 'writeWithoutResponse'>
 }
 
 function createFake(options: FakeOptions = {}) {
   const { notify = true } = options
   const writes: number[][] = []
+  const writeMethods: string[] = []
   const deviceListeners = new Set<Listener>()
   const valueListeners = new Set<Listener>()
   const behavior = {
@@ -60,14 +62,16 @@ function createFake(options: FakeOptions = {}) {
   const writeCharacteristic: MouseCharacteristic = {
     ...notifyCharacteristic,
     value: undefined,
-    properties: { write: true, writeWithoutResponse: false, notify },
+    properties: { write: true, writeWithoutResponse: false, ...options.writeProperties, notify },
     writeValueWithResponse: async (value) => {
+      writeMethods.push('with-response')
       writes.push([...new Uint8Array(value as Uint8Array)])
       if (behavior.dropOnWrite) {
         breakLink()
       }
     },
     writeValueWithoutResponse: async (value) => {
+      writeMethods.push('without-response')
       writes.push([...new Uint8Array(value as Uint8Array)])
     },
   }
@@ -122,6 +126,7 @@ function createFake(options: FakeOptions = {}) {
   }
   return {
     writes,
+    writeMethods,
     behavior,
     counts,
     gatt,
@@ -189,6 +194,18 @@ describe('createMouseConnection', () => {
       expect(connection.characteristicProperties()).toEqual({
         exist: true,
         value: { write: true, writeWithoutResponse: false, notify: true },
+      })
+    })
+
+    it('writes without response when 0xAE01 does not support the configured with-response mode', async () => {
+      const { fake, log, connection } = setup({ writeProperties: { write: false, writeWithoutResponse: true } })
+      await connection.connect()
+      connection.sendDrive(Uint8Array.from([1]))
+      await vi.advanceTimersByTimeAsync(0)
+      expect(fake.writeMethods).toEqual(['without-response', 'without-response'])
+      expect(log.entries().map(entry => entry.message)).toContainEqual({
+        exist: true,
+        value: '0xAE01 does not support with-response; writing without-response',
       })
     })
 
@@ -555,5 +572,21 @@ describe('createMouseConnection', () => {
       expect(connection.state()).toBe('connected')
       connection.disconnect()
     })
+  })
+})
+
+describe('supportedWriteMode', () => {
+  it('keeps a supported mode', () => {
+    expect(supportedWriteMode('with-response', { write: true, writeWithoutResponse: true, notify: false })).toBe('with-response')
+    expect(supportedWriteMode('without-response', { write: true, writeWithoutResponse: true, notify: false })).toBe('without-response')
+  })
+
+  it('falls back to the mode the characteristic supports', () => {
+    expect(supportedWriteMode('with-response', { write: false, writeWithoutResponse: true, notify: false })).toBe('without-response')
+    expect(supportedWriteMode('without-response', { write: true, writeWithoutResponse: false, notify: false })).toBe('with-response')
+  })
+
+  it('keeps the configured mode when neither is supported', () => {
+    expect(supportedWriteMode('with-response', { write: false, writeWithoutResponse: false, notify: false })).toBe('with-response')
   })
 })

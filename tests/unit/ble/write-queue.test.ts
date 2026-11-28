@@ -1,5 +1,5 @@
 import type { WriteMode } from '@/settings/controller-settings-types'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { createByteLog } from '@/ble/byte-log'
 import { createWriteQueue } from '@/ble/write-queue'
 
@@ -144,6 +144,17 @@ describe('createWriteQueue', () => {
       { kind: 'error', bytes: Uint8Array.from([1]), durationMs: { exist: true, value: 5 }, message: { exist: true, value: 'write failed: GATT operation failed' } },
       { kind: 'TX', bytes: Uint8Array.from([2]) },
     ])
+  })
+
+  it('reports a failed write on the console with the original error', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const { fake, queue } = setup()
+    queue.sendDrive(Uint8Array.from([0x5A, 0xA5]))
+    const failure = new Error('GATT operation failed')
+    pending(fake.writes, 0).reject(failure)
+    await queue.whenIdle()
+    expect(consoleError).toHaveBeenCalledWith('[write-queue]: with-response write of 5A A5 failed', failure)
+    consoleError.mockRestore()
   })
 
   it('logs a non-Error rejection as text', async () => {

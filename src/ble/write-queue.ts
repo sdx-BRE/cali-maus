@@ -2,6 +2,7 @@ import type { Option } from '@cat-racer/shared'
 import type { ByteLog } from './byte-log'
 import type { WriteMode } from '@/settings/controller-settings-types'
 import { none, safeAsync, some, wrapOption } from '@cat-racer/shared'
+import { formatHex } from './hex'
 
 // The two GATT write methods the queue needs; a fake implements just these.
 export type WritableCharacteristic = Pick<BluetoothRemoteGATTCharacteristic, 'writeValueWithResponse' | 'writeValueWithoutResponse'>
@@ -52,6 +53,8 @@ export function createWriteQueue(options: WriteQueueOptions): WriteQueue {
         ? characteristic.writeValueWithResponse(bytes as BufferSource)
         : characteristic.writeValueWithoutResponse(bytes as BufferSource),
       error => error,
+      // The byte log only keeps the message; the console gets the whole error (name, stack) for debugging.
+      { method: 'write-queue', message: `${mode} write of ${formatHex(bytes)} failed`, kind: 'error' },
     )
     const durationMs = some(now() - started)
     if (result.ok) {

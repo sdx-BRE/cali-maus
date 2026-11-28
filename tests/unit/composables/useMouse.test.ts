@@ -9,7 +9,7 @@ import { CONTROLLER_SETTINGS_KEY, controllerSettingsDefaults, loadControllerSett
 function createFake() {
   const writes: number[][] = []
   const characteristic: MouseCharacteristic = {
-    properties: { write: true, writeWithoutResponse: false, notify: true },
+    properties: { write: true, writeWithoutResponse: true, notify: true },
     writeValueWithResponse: async (value) => {
       writes.push([...new Uint8Array(value as Uint8Array)])
     },
@@ -84,7 +84,7 @@ describe('useMouse', () => {
     expect(result.ok).toBe(true)
     expect(second.state.value).toBe('connected')
     expect(second.deviceName.value).toEqual(some('pets'))
-    expect(second.characteristicProperties.value).toEqual(some({ write: true, writeWithoutResponse: false, notify: true }))
+    expect(second.characteristicProperties.value).toEqual(some({ write: true, writeWithoutResponse: true, notify: true }))
     expect(fake.writes).toEqual([[...buildUnlockFrame()]])
 
     second.disconnect()
