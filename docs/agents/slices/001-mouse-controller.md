@@ -72,7 +72,7 @@ Builds on the tooling port, merged into `main` at `5317a02`: `@antfu/eslint-conf
 - [x] 9. `.`: reconnect delay schedule 1, 2, 4, 8, then 10 s (files: `src/ble/reconnect-delay.ts`) — done when: unit tests pass for attempts 1 to 7
 - [x] 10. `.`: write queue with one write in flight, replaceable drive slot, FIFO for unlock/raw, write mode, logging with duration (files: `src/ble/write-queue.ts`) — done when: unit tests with a fake characteristic pass for coalescing, order, failure and both write modes
 - [x] 11. `.`: mouse connection: connect, notifications, unlock, states, disconnect, reconnect same device, auto-reconnect on loss (files: `src/ble/mouse-connection.ts`) — done when: unit tests with a fake Bluetooth device and fake timers pass for connect, user disconnect, loss with reconnect and cancel
-- [ ] 12. `.`: app-wide access to the one mouse connection, log and settings as reactive state (files: `src/composables/useMouse.ts`) — done when: unit tests pass that two callers share one connection and see state changes
+- [x] 12. `.`: app-wide access to the one mouse connection, log and settings as reactive state (files: `src/composables/useMouse.ts`) — done when: unit tests pass that two callers share one connection and see state changes
 
 ### Section C: screens — connect, controller with pad, keyboard and debug, connection page, routing
 - [ ] 13. `.`: connect page with unsupported-browser hint, "Verbinden", connecting state and error text (files: `src/pages/ConnectView.vue`) — done when: its component test passes for supported, unsupported and failed connect
