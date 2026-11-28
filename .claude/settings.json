@@ -27,7 +27,10 @@
       "Bash(pnpm run:*)",
       "Bash(git status)",
       "Bash(git diff:*)",
-      "Bash(git log:*)"
+      "Bash(git log:*)",
+      "Bash(pnpm exec oxlint:*)",
+      "Bash(pnpm exec eslint:*)",
+      "Bash(pnpm exec oxfmt --check:*)"
     ],
     "deny": [
       "Read(./.env)",
