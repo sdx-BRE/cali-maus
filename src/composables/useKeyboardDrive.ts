@@ -36,6 +36,13 @@ function isTextEntry(target: EventTarget | null): boolean {
   return target.isContentEditable || target.tagName === 'INPUT' || target.tagName === 'TEXTAREA'
 }
 
+// Arrow keys on a focused slider adjust it and must not drive the cat (covers custom role="slider" widgets).
+function isSlider(target: EventTarget | null): boolean {
+  if (!(target instanceof globalThis.HTMLElement))
+    return false
+  return target.getAttribute('role') === 'slider'
+}
+
 // Tracks held arrow and WASD keys on the window; the most recently pressed held key drives.
 // Call it inside a component setup or an effect scope: leaving that scope removes the listeners.
 export function useKeyboardDrive(): KeyboardDrive {
@@ -43,7 +50,7 @@ export function useKeyboardDrive(): KeyboardDrive {
   const direction = computed(() => resolveDirection(held.value))
 
   function onKeyDown(event: KeyboardEvent): void {
-    if (event.repeat || isTextEntry(event.target))
+    if (event.repeat || isTextEntry(event.target) || isSlider(event.target))
       return
     const key = directionForKey(event.key)
     if (key.exist)

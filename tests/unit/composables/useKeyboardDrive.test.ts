@@ -109,6 +109,25 @@ describe('useKeyboardDrive', () => {
     expect(drive.direction.value).toBe(DIRECTION.stop)
   })
 
+  it('ignores arrow keys while focus is on a native range input', () => {
+    const slider = globalThis.document.createElement('input')
+    slider.type = 'range'
+    globalThis.document.body.append(slider)
+    const { drive } = setup()
+    press('ArrowUp', {}, slider)
+    expect(drive.direction.value).toBe(DIRECTION.stop)
+  })
+
+  it('ignores arrow keys while focus is on a role="slider" element', () => {
+    const slider = globalThis.document.createElement('span')
+    slider.setAttribute('role', 'slider')
+    slider.tabIndex = 0
+    globalThis.document.body.append(slider)
+    const { drive } = setup()
+    press('ArrowLeft', {}, slider)
+    expect(drive.direction.value).toBe(DIRECTION.stop)
+  })
+
   it('still releases a key that was held before focus moved into a text field', () => {
     const field = globalThis.document.createElement('input')
     globalThis.document.body.append(field)
