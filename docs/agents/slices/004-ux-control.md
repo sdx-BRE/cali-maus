@@ -57,7 +57,7 @@ MR .: https://github.com/sdx-BRE/cat-racer/pull/19
 ### Section B: bottom-sheet — settings in a bottom sheet with pad layout and debug
 MR .: https://github.com/sdx-BRE/cat-racer/pull/20
 - [x] 5. `.`: `BottomSheet` component on Reka Drawer (files: `src/components/BottomSheet.vue`, `tests/unit/components/BottomSheet.test.ts`) — done when: tests for open/close through `v-model:open`, title rendering, slot content and the close button pass; review point (look and swipe on the phone)
-- [ ] 6. `.`: `SettingsDialog` content inside `BottomSheet` instead of Reka Dialog, palette and language unchanged (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: the existing palette and language tests pass against the sheet and `AppHeader` tests still pass
+- [x] 6. `.`: `SettingsDialog` content inside `BottomSheet` instead of Reka Dialog, palette and language unchanged (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: the existing palette and language tests pass against the sheet and `AppHeader` tests still pass
 - [ ] 7. `.`: pad layout tiles (Reka RadioGroup, cross and paw with a small inline SVG each) in the settings sheet calling `setPadLayout` (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: a test selects `paw` and sees `useAppearance().settings.value.padLayout === 'paw'`; review point
 - [ ] 8. `.`: debug switch in the settings sheet bound to `useMouse` settings (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: a test toggles `.debug-input` in the sheet and sees `useMouse().settings.value.debug` flip both ways
 
