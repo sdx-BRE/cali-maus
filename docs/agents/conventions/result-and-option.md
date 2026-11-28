@@ -46,3 +46,5 @@ At the edge, where code throws or rejects, turn it into a value and pass that on
 ## No throw, enforced
 
 Production code under `src` and `packages/*/src` never throws and never calls `Promise.reject`. ESLint enforces it with `no-restricted-syntax` (the `ThrowStatement` and `Promise.reject` selectors, `noThrow` in `eslint.config.ts`). Tests are exempt. Where outside code throws or rejects, wrap it as described in "Wrapping code that throws".
+
+The same code never uses `null` or `undefined` as a value and never casts with `as` or `<T>` (`as const` is allowed). ESLint enforces it with `no-restricted-syntax` (`noNullish` and `noAssertion` in `eslint.config.ts`). The wrappers in `packages/shared/src/result.ts` and the guards files may meet `null` and `undefined`; tests are exempt from both.
