@@ -13,7 +13,6 @@ const valid = {
   intervalMs: 100,
   extraByte: 0,
   writeMode: 'without-response',
-  diagonals: true,
   debug: false,
 }
 
@@ -62,7 +61,6 @@ describe('isControllerSettings', () => {
     expect(isControllerSettings({ ...valid, intervalMs: -1 })).toBe(false)
     expect(isControllerSettings({ ...valid, extraByte: 256 })).toBe(false)
     expect(isControllerSettings({ ...valid, writeMode: 'x' })).toBe(false)
-    expect(isControllerSettings({ ...valid, diagonals: 1 })).toBe(false)
     expect(isControllerSettings({ ...valid, debug: 'no' })).toBe(false)
   })
 
