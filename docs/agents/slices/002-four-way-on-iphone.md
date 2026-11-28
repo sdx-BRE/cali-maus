@@ -17,7 +17,7 @@ Builds on slice `001-mouse-controller.md` (done, merged into `main`).
 
 | Repo | Branch | Target | Umbrella MR |
 |---|---|---|---|
-| `.` | `feat/four-way-on-iphone` | `main` | opened by slice-next |
+| `.` | `feat/four-way-on-iphone` | `main` | https://github.com/sdx-BRE/cat-racer/pull/7 |
 
 ## Flow
 1. **Direction rule** (`src/controller/direction.ts`, pure functions): only the four basic directions exist. Of several held inputs, only the most recently pressed one drives; when pad and keyboard are held together, the source pressed most recently wins. Nothing is ever combined into a diagonal.
@@ -46,13 +46,14 @@ Out of scope: a PWA or home-screen install, a custom domain, PR preview deploys.
 
 ## Tasks
 ### Section A: four-directions — only forward, back, left, right; newest input wins; no diagonals setting
-- [ ] 1. `.`: four directions only, newest held direction wins, newest source wins between pad and keyboard; remove diagonal values, `cancelOpposites` and `combineDirections` (files: `src/controller/direction.ts`, `tests/unit/controller/direction.test.ts`) — done when: its unit tests pass for each direction, two held directions in both orders, release of the newest, and both sources held; type-check of the callers may stay red until tasks 2 to 4 (later-task rule)
-- [ ] 2. `.`: direction pad with 4 buttons and no `diagonals` prop (files: `src/components/DirectionPad.vue`, `tests/unit/components/DirectionPad.test.ts`) — done when: its component test passes for 4 labelled buttons, hold, release, pointercancel and two buttons held (newest wins)
-- [ ] 3. `.`: keyboard drive without `diagonals` input, newest held key wins (files: `src/composables/useKeyboardDrive.ts`, `tests/unit/composables/useKeyboardDrive.test.ts`) — done when: its unit tests pass for single keys, two held keys in both orders, repeat and focus in an input
-- [ ] 4. `.`: controller page without diagonals: pad without the prop, keyboard without the input, `combineSources` without the flag (files: `src/pages/ControllerView.vue`, `tests/unit/pages/ControllerView.test.ts`) — done when: its component test passes for pad and key held together (newest source wins, no diagonal frame) and `pnpm type-check` passes
-- [ ] 5. `.`: debug panel without the "Diagonalen" checkbox (files: `src/components/DebugPanel.vue`, `tests/unit/components/DebugPanel.test.ts`) — done when: its component test passes and asserts the checkbox is gone
-- [ ] 6. `.`: controller settings without `diagonals` in type, defaults, loader and guard (files: `src/settings/controller-settings-types.ts`, `src/settings/controller-settings.ts`, `src/settings/controller-settings-guards.ts`, their tests) — done when: unit tests pass, including a stored object with an old `diagonals` field that loads without it
-- [ ] 7. `.`: remove the four diagonal constants from `DIRECTION` (files: `src/ble/mouse-protocol.ts`, `tests/unit/ble/mouse-protocol.test.ts`) — done when: its unit tests pass and checks `section` pass (`pnpm lint`, `pnpm lint:types`, `pnpm type-check`, `pnpm test`, `pnpm build-only`) with no `diagonal` left in `src` and `tests` (`grep -rni diagonal src tests` is empty)
+MR .: https://github.com/sdx-BRE/cat-racer/pull/8
+- [x] 1. `.`: four directions only, newest held direction wins, newest source wins between pad and keyboard; remove diagonal values, `cancelOpposites` and `combineDirections` (files: `src/controller/direction.ts`, `tests/unit/controller/direction.test.ts`) — done when: its unit tests pass for each direction, two held directions in both orders, release of the newest, and both sources held; type-check of the callers may stay red until tasks 2 to 4 (later-task rule)
+- [x] 2. `.`: direction pad with 4 buttons and no `diagonals` prop (files: `src/components/DirectionPad.vue`, `tests/unit/components/DirectionPad.test.ts`) — done when: its component test passes for 4 labelled buttons, hold, release, pointercancel and two buttons held (newest wins)
+- [x] 3. `.`: keyboard drive without `diagonals` input, newest held key wins (files: `src/composables/useKeyboardDrive.ts`, `tests/unit/composables/useKeyboardDrive.test.ts`) — done when: its unit tests pass for single keys, two held keys in both orders, repeat and focus in an input
+- [x] 4. `.`: controller page without diagonals: pad without the prop, keyboard without the input, `combineSources` without the flag (files: `src/pages/ControllerView.vue`, `tests/unit/pages/ControllerView.test.ts`) — done when: its component test passes for pad and key held together (newest source wins, no diagonal frame) and `pnpm type-check` passes
+- [x] 5. `.`: debug panel without the "Diagonalen" checkbox (files: `src/components/DebugPanel.vue`, `tests/unit/components/DebugPanel.test.ts`) — done when: its component test passes and asserts the checkbox is gone
+- [x] 6. `.`: controller settings without `diagonals` in type, defaults, loader and guard (files: `src/settings/controller-settings-types.ts`, `src/settings/controller-settings.ts`, `src/settings/controller-settings-guards.ts`, their tests) — done when: unit tests pass, including a stored object with an old `diagonals` field that loads without it
+- [x] 7. `.`: remove the four diagonal constants from `DIRECTION` (files: `src/ble/mouse-protocol.ts`, `tests/unit/ble/mouse-protocol.test.ts`) — done when: its unit tests pass and checks `section` pass (`pnpm lint`, `pnpm lint:types`, `pnpm type-check`, `pnpm test`, `pnpm build-only`) with no `diagonal` left in `src` and `tests` (`grep -rni diagonal src tests` is empty)
 
 ### Section B: iphone-pages — Bluefy hint, GitHub Pages deploy, README
 - [ ] 8. `.`: unsupported-browser hint names Bluefy (files: `src/pages/ConnectView.vue`, `tests/unit/pages/ConnectView.test.ts`) — done when: its component test asserts the exact new hint text
