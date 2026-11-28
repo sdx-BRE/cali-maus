@@ -1,10 +1,35 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="de">
   <head>
     <meta charset="UTF-8">
     <link rel="icon" href="/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vite App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#EEF3EE">
+    <meta name="color-scheme" content="light dark">
+    <title>Cat Racer</title>
+    <script>
+      // Runs before the app so the first paint already has the right theme.
+      // Same key and defaults as src/settings/appearance-settings.ts; keep them in sync.
+      (function () {
+        var modes = ['light', 'dark', 'system'];
+        var palettes = ['katzenminze', 'wollknaeuel', 'siam', 'tigerkatze'];
+        var mode = 'system';
+        var palette = 'katzenminze';
+        try {
+          var stored = JSON.parse(localStorage.getItem('cat-racer.appearance'));
+          if (stored && typeof stored === 'object') {
+            if (modes.indexOf(stored.mode) !== -1) mode = stored.mode;
+            if (palettes.indexOf(stored.palette) !== -1) palette = stored.palette;
+          }
+        } catch (e) {}
+        var dark = mode === 'dark';
+        if (mode === 'system') {
+          try { dark = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+        }
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.dataset.palette = palette;
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>
