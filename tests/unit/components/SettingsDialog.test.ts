@@ -4,6 +4,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import SettingsDialog from '@/components/SettingsDialog.vue'
 import { resetAppearanceForTesting, useAppearance } from '@/composables/useAppearance'
+import { resetMouseForTesting, useMouse } from '@/composables/useMouse'
 import { setLocale } from '@/i18n'
 import { APPEARANCE_SETTINGS_KEY } from '@/settings/appearance-settings'
 
@@ -24,6 +25,7 @@ function memoryStorage(): SettingsStorage & { data: Map<string, string> } {
 async function setup(open = true) {
   const storage = memoryStorage()
   resetAppearanceForTesting(some({ storage: some(storage), systemScheme: none() }))
+  resetMouseForTesting(some({ bluetooth: none(), storage: some(memoryStorage()) }))
   const wrapper = mount(SettingsDialog, { attachTo: document.body, props: { open } })
   await flushPromises()
   return { storage, wrapper }
@@ -41,6 +43,7 @@ describe('settingsDialog', () => {
 
   afterEach(() => {
     resetAppearanceForTesting()
+    resetMouseForTesting()
     document.body.innerHTML = ''
   })
 
@@ -82,6 +85,21 @@ describe('settingsDialog', () => {
     expect(useAppearance().settings.value.padLayout).toBe('paw')
     expect(JSON.parse(storage.data.get(APPEARANCE_SETTINGS_KEY) ?? '{}')).toMatchObject({ padLayout: 'paw' })
     expect(tiles[1]!.getAttribute('data-state')).toBe('checked')
+  })
+
+  it('switches the debug mode on and off', async () => {
+    await setup()
+    const toggle = document.body.querySelector<HTMLElement>('.debug-input')!
+    expect(useMouse().settings.value.debug).toBe(false)
+
+    toggle.click()
+    await flushPromises()
+    expect(useMouse().settings.value.debug).toBe(true)
+    expect(toggle.getAttribute('data-state')).toBe('checked')
+
+    toggle.click()
+    await flushPromises()
+    expect(useMouse().settings.value.debug).toBe(false)
   })
 
   it('switches the texts to English when English is chosen', async () => {

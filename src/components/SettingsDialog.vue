@@ -131,6 +131,26 @@
       </RadioGroupRoot>
     </section>
 
+    <section class="mb-5">
+      <div class="debug-switch flex min-h-11 items-center justify-between gap-4">
+        <label
+          id="settings-debug"
+          for="settings-debug-switch"
+          class="text-base"
+        >
+          {{ t('settings.debug') }}
+        </label>
+        <SwitchRoot
+          id="settings-debug-switch"
+          class="debug-input relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full border-0 bg-line p-1 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent data-[state=checked]:bg-accent motion-safe:transition-colors"
+          :model-value="mouse.settings.value.debug"
+          @update:model-value="onDebug"
+        >
+          <SwitchThumb class="block size-6 rounded-full bg-surface data-[state=checked]:translate-x-6 motion-safe:transition-transform" />
+        </SwitchRoot>
+      </div>
+    </section>
+
     <section>
       <h2
         id="settings-language"
@@ -211,10 +231,13 @@ import {
   SelectTrigger,
   SelectValue,
   SelectViewport,
+  SwitchRoot,
+  SwitchThumb,
 } from 'reka-ui'
 import { useI18n } from 'vue-i18n'
 import BottomSheet from '@/components/BottomSheet.vue'
 import { useAppearance } from '@/composables/useAppearance'
+import { useMouse } from '@/composables/useMouse'
 import { availableLocales, localeName, setLocale } from '@/i18n'
 import { PAD_LAYOUTS, PALETTE_IDS } from '@/settings/appearance-settings'
 import { isPadLayout, isPaletteId } from '@/settings/appearance-settings-guards'
@@ -223,6 +246,8 @@ const open = defineModel<boolean>('open', { default: false })
 
 const { t, locale } = useI18n()
 const { settings, isDark, setPadLayout, setPalette } = useAppearance()
+
+const mouse = useMouse()
 
 const locales = availableLocales()
 
@@ -234,6 +259,10 @@ function onPalette(value: AcceptableValue | undefined): void {
 function onPadLayout(value: AcceptableValue | undefined): void {
   if (isPadLayout(value))
     setPadLayout(value)
+}
+
+function onDebug(value: boolean): void {
+  mouse.updateSettings({ debug: value })
 }
 
 async function onLanguage(value: AcceptableValue | AcceptableValue[] | undefined): Promise<void> {
