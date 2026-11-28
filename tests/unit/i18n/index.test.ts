@@ -1,6 +1,6 @@
 import type { SettingsStorage } from '@/settings/controller-settings'
 import { none, some } from '@cat-racer/shared'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   availableLocales,
   currentLocale,
@@ -131,6 +131,20 @@ describe('setLocale', () => {
     const result = await setLocale('de', { storage: some(throwingStorage()) })
     expect(result.ok).toBe(true)
     expect(currentLocale()).toBe('de')
+  })
+
+  it('lets the last choice win when an older load finishes later', async () => {
+    // A fresh module starts with English only, so `de` is a real lazy load that finishes after `en`.
+    vi.resetModules()
+    const fresh = await import('@/i18n')
+    const storage = memoryStorage()
+    const slow = fresh.setLocale('de', { storage: some(storage) })
+    const last = await fresh.setLocale('en', { storage: some(storage) })
+    expect(last.ok).toBe(true)
+    expect(await slow).toEqual({ ok: false, error: { kind: 'superseded', code: 'de' } })
+    expect(fresh.currentLocale()).toBe('en')
+    expect(storage.getItem(LOCALE_STORAGE_KEY)).toBe('en')
+    expect(document.documentElement.lang).toBe('en')
   })
 
   it('refuses an unknown code and keeps the current locale', async () => {
