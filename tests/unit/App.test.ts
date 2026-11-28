@@ -66,6 +66,12 @@ describe('app', () => {
     expect(wrapper.find('.app-main').exists()).toBe(true)
   })
 
+  it('lays the main area out as a flex column so a page can fill the height', async () => {
+    const { wrapper } = await mountApp()
+
+    expect(wrapper.get('.app-main').classes()).toEqual(expect.arrayContaining(['flex', 'flex-col']))
+  })
+
   it('moves to the controller when the connection becomes connected', async () => {
     const { router } = await mountApp()
 
