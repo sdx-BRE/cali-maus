@@ -49,3 +49,8 @@ export function resolveDirection(held: readonly HeldDirection[], diagonals: bool
     return latestBasicBit(held)
   return cancelOpposites(held.reduce((mask, direction) => mask | HELD_BITS[direction], 0))
 }
+
+// Merges direction bits of several sources (pad, keyboard): the OR of all bits, opposites cancelled.
+export function combineDirections(...masks: readonly number[]): number {
+  return cancelOpposites(masks.reduce((mask, next) => mask | next, DIRECTION.stop))
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DIRECTION } from '@/ble/mouse-protocol'
-import { pressDirection, releaseDirection, resolveDirection } from '@/controller/direction'
+import { combineDirections, pressDirection, releaseDirection, resolveDirection } from '@/controller/direction'
 
 describe('resolveDirection with diagonals on', () => {
   it('maps no held input to stop', () => {
@@ -73,5 +73,23 @@ describe('pressDirection and releaseDirection', () => {
 
   it('ignores a release of a direction that is not held', () => {
     expect(releaseDirection(['forward'], 'right')).toEqual(['forward'])
+  })
+})
+
+describe('combineDirections', () => {
+  it('returns stop without sources', () => {
+    expect(combineDirections()).toBe(DIRECTION.stop)
+    expect(combineDirections(0, 0)).toBe(DIRECTION.stop)
+  })
+
+  it('oRs the bits of different sources', () => {
+    expect(combineDirections(DIRECTION.forward, DIRECTION.left)).toBe(DIRECTION.forwardLeft)
+    expect(combineDirections(DIRECTION.forwardLeft, DIRECTION.stop)).toBe(DIRECTION.forwardLeft)
+  })
+
+  it('cancels opposites across sources', () => {
+    expect(combineDirections(DIRECTION.forward, DIRECTION.back)).toBe(DIRECTION.stop)
+    expect(combineDirections(DIRECTION.left, DIRECTION.right)).toBe(DIRECTION.stop)
+    expect(combineDirections(DIRECTION.forwardLeft, DIRECTION.right)).toBe(DIRECTION.forward)
   })
 })
