@@ -30,7 +30,7 @@ async function setup(open = true) {
 }
 
 function dialog(): HTMLElement | null {
-  return document.body.querySelector('[role="dialog"]')
+  return document.body.querySelector('.bottom-sheet-content')
 }
 
 describe('settingsDialog', () => {
@@ -44,7 +44,7 @@ describe('settingsDialog', () => {
     document.body.innerHTML = ''
   })
 
-  it('renders nothing while closed and the titled dialog once open', async () => {
+  it('renders nothing while closed and the titled sheet once open', async () => {
     const { wrapper } = await setup(false)
     expect(dialog()).toBeNull()
 
