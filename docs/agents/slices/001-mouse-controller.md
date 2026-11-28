@@ -17,7 +17,7 @@ Builds on the tooling port, merged into `main` at `5317a02`: `@antfu/eslint-conf
 
 | Repo | Branch | Target | Umbrella MR |
 |---|---|---|---|
-| `.` | `feat/mouse-controller` | `main` | opened by slice-next |
+| `.` | `feat/mouse-controller` | `main` | https://github.com/sdx-BRE/cat-racer/pull/2 |
 
 ## Flow
 1. The user runs `pnpm dev` and opens the app in Chrome on the MacBook. `http://localhost` is a secure context, so Web Bluetooth works without HTTPS. Hosting, HTTPS, the iPhone (Bluefy needs an HTTPS URL) and a PWA are out of scope for this slice.
@@ -59,11 +59,11 @@ Builds on the tooling port, merged into `main` at `5317a02`: `@antfu/eslint-conf
 ### Section A: protocol-and-settings — the app test setup, then the pure protocol, hex, settings and direction rules with their tests
   MR .: https://github.com/sdx-BRE/cat-racer/pull/1
 - [x] 1. `.`: app test runner: dev deps, root `vitest.config.ts`, `tests/unit/` with a first test of `src/App.vue`, root `test`/`test:coverage` over app and shared, lint and type-check include `tests/` (files: `package.json`, `pnpm-lock.yaml`, `vitest.config.ts`, `tsconfig.vitest.json` or the tsconfig the repo uses, `tests/unit/App.test.ts`) — done when: `pnpm test:coverage` runs app and shared tests green and `pnpm check:js` passes
-- [ ] 2. `.`: frame builder, drive, stop and unlock frames and direction bit constants (files: `src/ble/mouse-protocol.ts`) — done when: its unit tests pass, including the unlock-bytes test and a stop frame with a correct checksum
-- [ ] 3. `.`: hex formatting and parsing of byte text (files: `src/ble/hex.ts`) — done when: unit tests pass for both input forms, odd length and non-hex input
-- [ ] 4. `.`: guard for stored controller settings (files: the settings guards file under `src/settings/`) — done when: unit tests pass for valid, partial and invalid objects
-- [ ] 5. `.`: controller settings type, defaults, load with per-field fallback, save and reset (files: `src/settings/controller-settings.ts`) — done when: unit tests pass for missing, corrupt and valid `localStorage` content
-- [ ] 6. `.`: held inputs to direction bits: combining, opposite cancel, diagonals off keeps the latest (files: `src/controller/direction.ts`) — done when: unit tests pass for all 8 directions, cancel and diagonals-off cases
+- [x] 2. `.`: frame builder, drive, stop and unlock frames and direction bit constants (files: `src/ble/mouse-protocol.ts`) — done when: its unit tests pass, including the unlock-bytes test and a stop frame with a correct checksum
+- [x] 3. `.`: hex formatting and parsing of byte text (files: `src/ble/hex.ts`) — done when: unit tests pass for both input forms, odd length and non-hex input
+- [x] 4. `.`: guard for stored controller settings (files: the settings guards file under `src/settings/`) — done when: unit tests pass for valid, partial and invalid objects
+- [x] 5. `.`: controller settings type, defaults, load with per-field fallback, save and reset (files: `src/settings/controller-settings.ts`) — done when: unit tests pass for missing, corrupt and valid `localStorage` content
+- [x] 6. `.`: held inputs to direction bits: combining, opposite cancel, diagonals off keeps the latest (files: `src/controller/direction.ts`) — done when: unit tests pass for all 8 directions, cancel and diagonals-off cases
 
 ### Section B: bluetooth-connection — connection, write queue, log and reconnect, tested against a fake device
 - [ ] 7. `.`: add `@types/web-bluetooth@0.0.22` and register it in `tsconfig.app.json` (files: `package.json`, `pnpm-lock.yaml`, `tsconfig.app.json`) — done when: `pnpm type-check` passes with a `navigator.bluetooth` reference in the code
