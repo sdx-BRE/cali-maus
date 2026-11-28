@@ -2,6 +2,7 @@ import type { MouseBluetooth, MouseCharacteristic, MouseGatt } from '@/ble/mouse
 import type { SettingsStorage } from '@/settings/controller-settings'
 import { some } from '@cat-racer/shared'
 import { flushPromises, mount } from '@vue/test-utils'
+import { SliderRoot } from 'reka-ui'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { DIRECTION } from '@/ble/mouse-protocol'
@@ -82,19 +83,22 @@ describe('controllerView', () => {
     resetMouseForTesting()
   })
 
-  it('shows the pad, the speed slider and a link to the connection page', async () => {
+  it('shows the pad, the speed slider and the connection chip', async () => {
     const { wrapper } = await mountController()
 
     expect(wrapper.find('.direction-pad').exists()).toBe(true)
-    expect(wrapper.find('.speed-input').attributes('max')).toBe('32')
+    expect(wrapper.find('.speed-input').exists()).toBe(true)
+    expect(wrapper.get('.speed-value').text()).toBe(String(useMouse().settings.value.speed))
     expect(wrapper.find('.banner').exists()).toBe(false)
-    expect(wrapper.get('.connection-link').attributes('href')).toBe('/connection')
+    expect(wrapper.get('.connection-chip').attributes('href')).toBe('/connection')
+    expect(wrapper.get('.connection-chip').text()).toBe('Verbunden')
   })
 
   it('stores the speed from the slider', async () => {
     const { wrapper } = await mountController()
 
-    await wrapper.get('.speed-input').setValue('20')
+    wrapper.getComponent(SliderRoot).vm.$emit('update:modelValue', [20])
+    await flushPromises()
 
     expect(useMouse().settings.value.speed).toBe(20)
   })
@@ -103,11 +107,11 @@ describe('controllerView', () => {
     const { wrapper } = await mountController()
     expect(wrapper.find('.debug-panel').exists()).toBe(false)
 
-    await wrapper.get('.debug-input').setValue(true)
+    await wrapper.get('.debug-input').trigger('click')
     expect(useMouse().settings.value.debug).toBe(true)
     expect(wrapper.find('.debug-panel').exists()).toBe(true)
 
-    await wrapper.get('.debug-input').setValue(false)
+    await wrapper.get('.debug-input').trigger('click')
     expect(wrapper.find('.debug-panel').exists()).toBe(false)
   })
 
