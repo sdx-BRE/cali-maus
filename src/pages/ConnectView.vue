@@ -5,7 +5,7 @@
       v-if="!mouse.supported"
       class="hint"
     >
-      Dieser Browser kann kein Web Bluetooth – bitte Chrome oder Edge nutzen
+      Dieser Browser kann kein Web Bluetooth – bitte Chrome oder Edge nutzen, auf dem iPhone die App Bluefy
     </p>
     <template v-else>
       <button

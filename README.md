@@ -55,7 +55,7 @@ Manual test of the Bluetooth mouse driver in Chrome. Debug mode shows every fram
 
 1. `pnpm install`
 2. `pnpm dev`
-3. Open `http://localhost:5173` in Chrome on the MacBook. `localhost` is a secure context, so Web Bluetooth works without HTTPS. Other browsers show the hint "Dieser Browser kann kein Web Bluetooth – bitte Chrome oder Edge nutzen" and no button.
+3. Open `http://localhost:5173` in Chrome on the MacBook. `localhost` is a secure context, so Web Bluetooth works without HTTPS. Other browsers show the hint "Dieser Browser kann kein Web Bluetooth – bitte Chrome oder Edge nutzen, auf dem iPhone die App Bluefy" and no button. For the iPhone, see "iPhone" below.
 
 ### Connect
 
@@ -65,8 +65,9 @@ Manual test of the Bluetooth mouse driver in Chrome. Debug mode shows every fram
 
 ### Drive
 
-- The "Richtungspad" (group) has eight buttons: "Vorwärts", "Rückwärts", "Links", "Rechts" and the four diagonals. Hold a button to drive; release to stop.
+- The "Richtungspad" (group) has four buttons: "Vorwärts" ↑, "Links" ←, "Rechts" →, "Rückwärts" ↓. Hold a button to drive; release to stop.
 - Keyboard: `ArrowUp`/`w` forward, `ArrowDown`/`s` back, `ArrowLeft`/`a` left, `ArrowRight`/`d` right. Keys are ignored while focus is in a text input.
+- One direction at a time: of several held buttons or keys, the one pressed most recently drives; when it is released, the next newest held one takes over. Pad and keyboard held together: the source pressed most recently wins.
 - "Geschwindigkeit" is the speed slider (0 to 32, default 12).
 
 ### Debug mode
@@ -78,11 +79,10 @@ Switch on the checkbox "Debug" on the controller page. The panel shows:
 - "Intervall (ms)": interval between repeated drive frames while a direction is held (0 to 2000, default 100). `0` sends one frame per press.
 - "Zusatzbyte": third payload byte of every drive frame (0 to 255, default 0).
 - "Schreibmodus": "Mit Antwort" or "Ohne Antwort". A mode the characteristic does not support is disabled.
-- "Diagonalen": shows or hides the four diagonal pad buttons (and, when off, drops all but the newest direction of a keyboard combination).
 - "Eigenschaften 0xAE01": `write`, `writeWithoutResponse` and `notify` of the write characteristic.
 - "Zurücksetzen": restores all settings to their defaults.
 
-Frame format (from `src/ble/mouse-protocol.ts`): `5A`, payload bytes, checksum, `A5`. The checksum is the sum of the payload bytes, low byte only. A drive frame has the payload `direction speed extraByte`, with direction bits forward `01`, back `02`, left `04`, right `08`; diagonals are the OR of two (forward-left `05`, forward-right `09`, back-left `06`, back-right `0A`).
+Frame format (from `src/ble/mouse-protocol.ts`): `5A`, payload bytes, checksum, `A5`. The checksum is the sum of the payload bytes, low byte only. A drive frame has the payload `direction speed extraByte`, with direction bits forward `01`, back `02`, left `04`, right `08`. Raw hex frames under "Rohbytes (Hex)" can still send any direction byte.
 
 Example: forward, speed 12, extra byte 0 is `5A 01 0C 00 0D A5` (`01 + 0C + 00 = 0D`). The stop frame for the same speed is `5A 00 0C 00 0C A5`.
 
@@ -123,14 +123,16 @@ Question: what does the third payload byte do?
 3. Test a raw frame with a changed byte and the checksum recalculated: `5a 01 0c 01 0e a5` (extra `01`), and `5a 01 0c ff 0c a5` (extra `ff`, sum `01 + 0c + ff = 10c`, low byte `0c`).
 4. Keep the checksum correct. Whether the mouse rejects a wrong checksum is not known yet; test it only with a separate raw frame and record the result.
 
-#### 4. Diagonals
+#### 4. Two directions at once
 
-Question: does the mouse drive diagonally, and what does the app send?
+Question: can the mouse take two directions at once?
 
-1. With "Diagonalen" checked, the pad shows eight buttons. Press "Vorwärts links" (`↖`). Expect `TX` payload direction `05`: `5a 05 0c 00 11 a5`.
-2. Hold `ArrowLeft` and `ArrowUp` together. With diagonals on, expect direction `05` as well.
-3. Uncheck "Diagonalen". The four diagonal buttons disappear. Hold `ArrowLeft` and `ArrowUp` together. Only the newest key direction is sent (`04` or `01`, depending on the order of key presses).
-4. Check the movement on the floor for each diagonal (drawn line or video). Record whether the mouse moves diagonally or follows the single direction.
+Result: no. The mouse cannot drive diagonally and cannot follow two directions at once, so the app sends only forward, back, left or right, and the most recently pressed input drives.
+
+To check the app's behaviour:
+
+1. Hold `ArrowLeft`, then `ArrowUp`. Expect `TX` direction `01` (the newest key). Release `ArrowUp`; expect `04` while `ArrowLeft` is still held.
+2. Hold "Links" on the pad, then press `ArrowUp`. Expect `01`; the source pressed last wins.
 
 #### 5. `0xAE02` content
 
@@ -152,3 +154,19 @@ Question: is "Ohne Antwort" faster and as reliable as "Mit Antwort"?
 3. Select "Ohne Antwort" and repeat step 2 with the same count.
 4. Compare the mean `TX` duration (in `ms`) and the number of presses with movement. Note any `error` lines in "Protokoll".
 5. Switch back to "Mit Antwort" and use "Zurücksetzen" if you changed other settings; the settings are stored in `localStorage`.
+
+## iPhone
+
+The app is published on GitHub Pages: `https://sdx-bre.github.io/cat-racer/`. Safari on iOS has no Web Bluetooth, so use the free app Bluefy, which provides it.
+
+### One-time setup
+
+In the repo settings on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**. After that, the workflow `.github/workflows/deploy-pages.yml` deploys on every push to `main` and on **Actions → Deploy to GitHub Pages → Run workflow**. It runs `pnpm check:js` first; a red check deploys nothing and the last published version stays online.
+
+### Use
+
+1. Install Bluefy from the App Store and allow Bluetooth.
+2. Open `https://sdx-bre.github.io/cat-racer/` in Bluefy.
+3. Tap **"Verbinden"** and pick `pets`. Drive with the pad as on the MacBook.
+
+A reload loses the Bluetooth connection, so a reload of any page (for example `/cat-racer/controller`) lands on the connect page; connect again there.

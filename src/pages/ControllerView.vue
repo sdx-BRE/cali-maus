@@ -25,10 +25,7 @@
       </RouterLink>
     </header>
 
-    <DirectionPad
-      v-model="padDirection"
-      :diagonals="settings.diagonals"
-    />
+    <DirectionPad v-model="padDirection" />
 
     <label class="speed">
       Geschwindigkeit: {{ settings.speed }}
@@ -74,8 +71,8 @@ const router = useRouter()
 const settings = computed(() => mouse.settings.value)
 
 const padDirection = ref(0)
-const keyboard = useKeyboardDrive({ diagonals: () => settings.value.diagonals })
-// Which source changed last; with diagonals off it decides when pad and keyboard are held together.
+const keyboard = useKeyboardDrive()
+// Which source changed last; it decides when pad and keyboard are held together.
 const newest = ref<DirectionSource>('pad')
 watch(padDirection, () => {
   newest.value = 'pad'
@@ -83,7 +80,7 @@ watch(padDirection, () => {
 watch(keyboard.direction, () => {
   newest.value = 'keyboard'
 }, { flush: 'sync' })
-const direction = computed(() => combineSources(padDirection.value, keyboard.direction.value, newest.value, settings.value.diagonals))
+const direction = computed(() => combineSources(padDirection.value, keyboard.direction.value, newest.value))
 
 useDriveLoop({ direction: () => direction.value })
 

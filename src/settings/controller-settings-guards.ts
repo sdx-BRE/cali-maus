@@ -25,5 +25,4 @@ export const isControllerSettings: Guard<ControllerSettings> = (value): value is
   && isIntervalMs(value.intervalMs)
   && isExtraByte(value.extraByte)
   && isWriteMode(value.writeMode)
-  && isBoolean(value.diagonals)
   && isBoolean(value.debug)

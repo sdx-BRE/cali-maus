@@ -61,7 +61,7 @@ describe('connectView', () => {
     use(undefined)
     const wrapper = mount(ConnectView)
 
-    expect(wrapper.get('.hint').text()).toBe('Dieser Browser kann kein Web Bluetooth – bitte Chrome oder Edge nutzen')
+    expect(wrapper.get('.hint').text()).toBe('Dieser Browser kann kein Web Bluetooth – bitte Chrome oder Edge nutzen, auf dem iPhone die App Bluefy')
     expect(wrapper.find('button').exists()).toBe(false)
   })
 

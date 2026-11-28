@@ -116,13 +116,17 @@ describe('debugPanel', () => {
 
     await wrapper.get('.interval-input').setValue('250')
     await wrapper.get('.extra-input').setValue('7')
-    await wrapper.get('.diagonals-input').setValue(false)
     await wrapper.get('.interval-input').setValue('5000')
     await wrapper.get('.extra-input').setValue('300')
 
     expect(mouse.settings.value.intervalMs).toBe(250)
     expect(mouse.settings.value.extraByte).toBe(7)
-    expect(mouse.settings.value.diagonals).toBe(false)
+  })
+
+  it('has no diagonals checkbox', async () => {
+    const wrapper = await mountPanel()
+    expect(wrapper.find('.diagonals-input').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('Diagonalen')
   })
 
   it('shows the characteristic properties and disables an unsupported write mode', async () => {

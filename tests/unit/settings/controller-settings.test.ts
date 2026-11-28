@@ -41,13 +41,12 @@ const throwingStorage: SettingsStorage = {
 const defaults = controllerSettingsDefaults()
 
 describe('controller settings defaults', () => {
-  it('are speed 12, interval 100, extra byte 0, with-response, diagonals on, debug off', () => {
+  it('are speed 12, interval 100, extra byte 0, with-response, debug off', () => {
     expect(defaults).toEqual({
       speed: 12,
       intervalMs: 100,
       extraByte: 0,
       writeMode: 'with-response',
-      diagonals: true,
       debug: false,
     })
   })
@@ -82,17 +81,24 @@ describe('loadControllerSettings', () => {
   })
 
   it('reads a valid stored object', () => {
-    const stored = { speed: 20, intervalMs: 250, extraByte: 7, writeMode: 'without-response', diagonals: false, debug: true }
+    const stored = { speed: 20, intervalMs: 250, extraByte: 7, writeMode: 'without-response', debug: true }
     expect(loadControllerSettings(some(memoryStorage(JSON.stringify(stored))))).toEqual(stored)
   })
 
   it('falls back per field and keeps the valid fields', () => {
-    const partial = { speed: 99, intervalMs: 250, extraByte: 'x', writeMode: 'bogus', diagonals: 'yes', debug: true }
+    const partial = { speed: 99, intervalMs: 250, extraByte: 'x', writeMode: 'bogus', debug: true }
     expect(loadControllerSettings(some(memoryStorage(JSON.stringify(partial))))).toEqual({
       ...defaults,
       intervalMs: 250,
       debug: true,
     })
+  })
+
+  it('ignores an old stored diagonals field', () => {
+    const old = { speed: 20, intervalMs: 250, extraByte: 7, writeMode: 'without-response', diagonals: false, debug: true }
+    const loaded = loadControllerSettings(some(memoryStorage(JSON.stringify(old))))
+    expect(loaded).toEqual({ speed: 20, intervalMs: 250, extraByte: 7, writeMode: 'without-response', debug: true })
+    expect('diagonals' in loaded).toBe(false)
   })
 
   it('falls back when a field is missing', () => {

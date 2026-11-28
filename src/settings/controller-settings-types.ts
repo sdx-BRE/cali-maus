@@ -8,6 +8,5 @@ export interface ControllerSettings {
   intervalMs: number
   extraByte: number
   writeMode: WriteMode
-  diagonals: boolean
   debug: boolean
 }
