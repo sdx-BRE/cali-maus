@@ -128,6 +128,42 @@ describe('useKeyboardDrive', () => {
     expect(drive.direction.value).toBe(DIRECTION.stop)
   })
 
+  it.each(['radio', 'option', 'combobox', 'switch'])('ignores arrow keys while focus is on a role="%s" element', (role) => {
+    const widget = globalThis.document.createElement('button')
+    widget.setAttribute('role', role)
+    globalThis.document.body.append(widget)
+    const { drive } = setup()
+    press('ArrowLeft', {}, widget)
+    expect(drive.direction.value).toBe(DIRECTION.stop)
+  })
+
+  it('ignores arrow keys inside a role="dialog" element', () => {
+    const dialog = globalThis.document.createElement('div')
+    dialog.setAttribute('role', 'dialog')
+    const inner = globalThis.document.createElement('button')
+    dialog.append(inner)
+    globalThis.document.body.append(dialog)
+    const { drive } = setup()
+    press('ArrowLeft', {}, inner)
+    expect(drive.direction.value).toBe(DIRECTION.stop)
+  })
+
+  it('ignores arrow keys while focus is on a native select', () => {
+    const select = globalThis.document.createElement('select')
+    globalThis.document.body.append(select)
+    const { drive } = setup()
+    press('ArrowDown', {}, select)
+    expect(drive.direction.value).toBe(DIRECTION.stop)
+  })
+
+  it('still drives with arrow keys while focus is on a plain button', () => {
+    const button = globalThis.document.createElement('button')
+    globalThis.document.body.append(button)
+    const { drive } = setup()
+    press('ArrowLeft', {}, button)
+    expect(drive.direction.value).toBe(DIRECTION.left)
+  })
+
   it('still releases a key that was held before focus moved into a text field', () => {
     const field = globalThis.document.createElement('input')
     globalThis.document.body.append(field)
