@@ -3,7 +3,7 @@ import { none, some } from '@cat-racer/shared'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import SettingsDialog from '@/components/SettingsDialog.vue'
-import { resetAppearanceForTesting } from '@/composables/useAppearance'
+import { resetAppearanceForTesting, useAppearance } from '@/composables/useAppearance'
 import { setLocale } from '@/i18n'
 import { APPEARANCE_SETTINGS_KEY } from '@/settings/appearance-settings'
 
@@ -55,20 +55,33 @@ describe('settingsDialog', () => {
 
   it('shows the four palettes with the default selected', async () => {
     await setup()
-    const tiles = [...document.body.querySelectorAll('[role="radio"]')]
+    const tiles = [...document.body.querySelectorAll('.palette-tile')]
     expect(tiles.map(tile => tile.textContent.trim())).toEqual(['Katzenminze', 'Wollknäuel', 'Siam', 'Tigerkatze'])
     expect(tiles.map(tile => tile.getAttribute('data-state'))).toEqual(['checked', 'unchecked', 'unchecked', 'unchecked'])
   })
 
   it('applies and saves the chosen palette', async () => {
     const { storage } = await setup()
-    const tiles = document.body.querySelectorAll<HTMLElement>('[role="radio"]')
+    const tiles = document.body.querySelectorAll<HTMLElement>('.palette-tile')
     tiles[2]!.click()
     await flushPromises()
 
     expect(document.documentElement.dataset.palette).toBe('siam')
     expect(JSON.parse(storage.data.get(APPEARANCE_SETTINGS_KEY) ?? '{}')).toMatchObject({ palette: 'siam' })
     expect(tiles[2]!.getAttribute('data-state')).toBe('checked')
+  })
+
+  it('applies and saves the chosen pad layout', async () => {
+    const { storage } = await setup()
+    const tiles = document.body.querySelectorAll<HTMLElement>('.pad-layout-tile')
+    expect(tiles).toHaveLength(2)
+    expect(tiles[0]!.getAttribute('data-state')).toBe('checked')
+    tiles[1]!.click()
+    await flushPromises()
+
+    expect(useAppearance().settings.value.padLayout).toBe('paw')
+    expect(JSON.parse(storage.data.get(APPEARANCE_SETTINGS_KEY) ?? '{}')).toMatchObject({ padLayout: 'paw' })
+    expect(tiles[1]!.getAttribute('data-state')).toBe('checked')
   })
 
   it('switches the texts to English when English is chosen', async () => {

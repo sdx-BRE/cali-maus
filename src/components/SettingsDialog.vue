@@ -36,6 +36,101 @@
       </RadioGroupRoot>
     </section>
 
+    <section class="mb-5">
+      <h2
+        id="settings-pad-layout"
+        class="mb-2 text-base"
+      >
+        {{ t('settings.padLayout') }}
+      </h2>
+      <RadioGroupRoot
+        :model-value="settings.padLayout"
+        aria-labelledby="settings-pad-layout"
+        class="pad-layout-group grid grid-cols-2 gap-3"
+        @update:model-value="onPadLayout"
+      >
+        <RadioGroupItem
+          v-for="id in PAD_LAYOUTS"
+          :key="id"
+          :value="id"
+          class="pad-layout-tile flex min-h-11 items-center gap-3 rounded-control border border-line bg-bg p-3 text-left text-base outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent data-[state=checked]:border-accent data-[state=checked]:ring-2 data-[state=checked]:ring-accent motion-reduce:transition-none"
+        >
+          <svg
+            v-if="id === 'cross'"
+            viewBox="0 0 36 36"
+            class="size-9 shrink-0 text-accent"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <rect
+              x="13"
+              y="3"
+              width="10"
+              height="10"
+              rx="3"
+            />
+            <rect
+              x="13"
+              y="23"
+              width="10"
+              height="10"
+              rx="3"
+            />
+            <rect
+              x="3"
+              y="13"
+              width="10"
+              height="10"
+              rx="3"
+            />
+            <rect
+              x="23"
+              y="13"
+              width="10"
+              height="10"
+              rx="3"
+            />
+          </svg>
+          <svg
+            v-else
+            viewBox="0 0 36 36"
+            class="size-9 shrink-0 text-accent"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <rect
+              x="11"
+              y="15"
+              width="14"
+              height="14"
+              rx="5"
+            />
+            <circle
+              cx="6"
+              cy="13"
+              r="3.5"
+            />
+            <circle
+              cx="14"
+              cy="6"
+              r="3.5"
+            />
+            <circle
+              cx="22"
+              cy="6"
+              r="3.5"
+            />
+            <circle
+              cx="30"
+              cy="13"
+              r="3.5"
+            />
+          </svg>
+          <span>{{ t(`padLayout.${id}`) }}</span>
+        </RadioGroupItem>
+      </RadioGroupRoot>
+    </section>
+
     <section>
       <h2
         id="settings-language"
@@ -121,19 +216,24 @@ import { useI18n } from 'vue-i18n'
 import BottomSheet from '@/components/BottomSheet.vue'
 import { useAppearance } from '@/composables/useAppearance'
 import { availableLocales, localeName, setLocale } from '@/i18n'
-import { PALETTE_IDS } from '@/settings/appearance-settings'
-import { isPaletteId } from '@/settings/appearance-settings-guards'
+import { PAD_LAYOUTS, PALETTE_IDS } from '@/settings/appearance-settings'
+import { isPadLayout, isPaletteId } from '@/settings/appearance-settings-guards'
 
 const open = defineModel<boolean>('open', { default: false })
 
 const { t, locale } = useI18n()
-const { settings, isDark, setPalette } = useAppearance()
+const { settings, isDark, setPadLayout, setPalette } = useAppearance()
 
 const locales = availableLocales()
 
 function onPalette(value: AcceptableValue | undefined): void {
   if (isPaletteId(value))
     setPalette(value)
+}
+
+function onPadLayout(value: AcceptableValue | undefined): void {
+  if (isPadLayout(value))
+    setPadLayout(value)
 }
 
 async function onLanguage(value: AcceptableValue | AcceptableValue[] | undefined): Promise<void> {
