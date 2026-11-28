@@ -175,6 +175,13 @@ describe('debugPanel', () => {
     expect((wrapper.get('.interval-input').element as HTMLInputElement).value).toBe('100')
   })
 
+  it('renders no title heading, because the sheet shows the title', async () => {
+    const wrapper = await mountPanel()
+
+    expect(wrapper.find('h2').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
   it('has no diagonals checkbox', async () => {
     const wrapper = await mountPanel()
     expect(wrapper.find('.diagonals-input').exists()).toBe(false)
