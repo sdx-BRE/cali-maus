@@ -27,6 +27,7 @@
     "@cat-racer/shared": "workspace:*",
     "@tsconfig/node24": "^24.0.5",
     "@types/node": "^24.13.4",
+    "@types/web-bluetooth": "0.0.22",
     "@vitejs/plugin-vue": "^6.0.8",
     "@vitest/coverage-v8": "5.0.5",
     "@vue/test-utils": "2.6.0",

@@ -10,6 +10,8 @@
     "paths": {
       "@/*": ["./src/*"]
     },
+    // Web Bluetooth API typings (`navigator.bluetooth`); the base config sets `types: []`.
+    "types": ["web-bluetooth"],
     // Extra safety for array and object lookups, but may have false positives.
     "noUncheckedIndexedAccess": true
   },
