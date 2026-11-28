@@ -1,7 +1,7 @@
 ---
 date: 2026-11-28
 ticket: none
-slice: open
+slice: done
 ---
 
 # UI/UX
@@ -17,7 +17,7 @@ Builds on slices `001-mouse-controller.md` and `002-four-way-on-iphone.md` (both
 
 | Repo | Branch | Target | Umbrella MR |
 |---|---|---|---|
-| `.` | `feat/ui-ux` | `main` | opened by slice-next |
+| `.` | `feat/ui-ux` | `main` | https://github.com/sdx-BRE/cat-racer/pull/12 |
 
 ## Flow
 1. **Stylesheet** `src/assets/main.css` (new, imported first in `src/main.ts`): loads Tailwind 4 through the Vite plugin `@tailwindcss/vite` (`vite.config.ts`), the self-hosted font Fredoka (`@fontsource-variable/fredoka`), and defines the design tokens. A **palette** is only a set of CSS variables under `[data-palette="<id>"]`, with a light set and a dark set under `.dark`; `@theme inline` maps them to Tailwind colours (`bg-bg`, `bg-surface`, `text-ink`, `text-muted`, `border-line`, `bg-accent`, `text-accent-ink`, `text-danger`, `bg-warn`), so components use the same classes for every palette and never know which one is active.
