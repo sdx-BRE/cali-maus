@@ -75,6 +75,7 @@ Builds on the tooling port, merged into `main` at `5317a02`: `@antfu/eslint-conf
 - [x] 12. `.`: app-wide access to the one mouse connection, log and settings as reactive state (files: `src/composables/useMouse.ts`) — done when: unit tests pass that two callers share one connection and see state changes
 
 ### Section C: screens — connect, controller with pad, keyboard and debug, connection page, routing
+  MR .: https://github.com/sdx-BRE/cat-racer/pull/4
 - [ ] 13. `.`: connect page with unsupported-browser hint, "Verbinden", connecting state and error text (files: `src/pages/ConnectView.vue`) — done when: its component test passes for supported, unsupported and failed connect
 - [ ] 14. `.`: connection page with device name, state, "Trennen" and "Neu verbinden" (files: `src/pages/ConnectionView.vue`) — done when: its component test passes for both buttons
 - [ ] 15. `.`: drive loop: send on change, repeat every `intervalMs`, stop on release, blur, hidden tab, unmount and disconnect (files: `src/composables/useDriveLoop.ts`) — done when: unit tests with fake timers pass for each stop trigger and interval 0
