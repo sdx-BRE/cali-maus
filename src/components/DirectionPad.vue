@@ -1,6 +1,7 @@
 <template>
   <div
-    class="direction-pad mx-auto grid w-[276px] grid-cols-[repeat(3,88px)] grid-rows-[repeat(3,88px)] gap-[6px] select-none touch-none"
+    class="direction-pad mx-auto grid select-none touch-none"
+    :class="isPaw ? 'w-[292px] grid-cols-[88px_108px_88px] grid-rows-[88px_108px_88px] gap-[4px]' : 'w-[276px] grid-cols-[repeat(3,88px)] grid-rows-[repeat(3,88px)] gap-[6px]'"
     role="group"
     :data-layout="layout"
     :aria-label="t('pad.label')"
@@ -10,7 +11,7 @@
       :key="button.direction"
       type="button"
       class="pad-button flex size-22 touch-none items-center justify-center rounded-[50%_50%_46%_46%/56%_56%_44%_44%] border transition-transform duration-100 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
-      :class="isHeld(button.direction) ? 'held scale-95 border-b-2 border-accent bg-accent text-accent-ink' : 'border-b-[6px] border-line bg-surface text-ink'"
+      :class="[isPaw && 'place-self-center', isHeld(button.direction) ? 'held scale-95 border-b-2 border-accent bg-accent text-accent-ink' : 'border-b-[6px] border-line bg-surface text-ink']"
       :data-direction="button.direction"
       :style="{ gridRow: button.row, gridColumn: button.column }"
       :aria-label="t(`pad.${button.direction}`)"
@@ -35,6 +36,13 @@
       </svg>
     </button>
     <div
+      v-if="isPaw"
+      class="pad-paw pointer-events-none rounded-[46%_46%_50%_50%/42%_42%_58%_58%] border border-b-[6px] border-line bg-line/30"
+      style="grid-row: 2; grid-column: 2"
+      aria-hidden="true"
+    />
+    <div
+      v-else
       class="pad-paw pointer-events-none flex items-center justify-center text-line"
       style="grid-row: 2; grid-column: 2"
       aria-hidden="true"
@@ -82,7 +90,7 @@
 <script setup lang="ts">
 import type { HeldDirection } from '@/controller/direction'
 import type { PadLayout } from '@/settings/appearance-settings'
-import { shallowRef } from 'vue'
+import { computed, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { resolveDirection } from '@/controller/direction'
 
@@ -93,10 +101,13 @@ interface PadButton {
   column: number
 }
 
-// The paw layout is drawn by a later task; until then both layouts render the cross.
+// Both layouts share the 3×3 grid and the buttons; the paw layout only changes the cell sizes
+// (keys hug a larger centre pad at 4 px) and swaps the decorative centre.
 const { layout = 'cross' } = defineProps<{
   layout?: PadLayout
 }>()
+
+const isPaw = computed(() => layout === 'paw')
 
 // The 3×3 grid holds only the 4 basic directions; corners and centre stay empty.
 const BUTTONS: readonly PadButton[] = [
