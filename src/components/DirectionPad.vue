@@ -1,14 +1,15 @@
 <template>
   <div
-    class="direction-pad mx-auto grid w-full max-w-sm grid-cols-[repeat(3,minmax(88px,1fr))] grid-rows-[repeat(3,minmax(88px,1fr))] gap-3 select-none touch-none"
+    class="direction-pad mx-auto grid w-[276px] grid-cols-[repeat(3,88px)] grid-rows-[repeat(3,88px)] gap-[6px] select-none touch-none"
     role="group"
+    :data-layout="layout"
     :aria-label="t('pad.label')"
   >
     <button
       v-for="button in BUTTONS"
       :key="button.direction"
       type="button"
-      class="pad-button flex min-h-22 min-w-22 touch-none items-center justify-center rounded-[50%_50%_46%_46%/56%_56%_44%_44%] border transition-transform duration-100 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
+      class="pad-button flex size-22 touch-none items-center justify-center rounded-[50%_50%_46%_46%/56%_56%_44%_44%] border transition-transform duration-100 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none"
       :class="isHeld(button.direction) ? 'held scale-95 border-b-2 border-accent bg-accent text-accent-ink' : 'border-b-[6px] border-line bg-surface text-ink'"
       :data-direction="button.direction"
       :style="{ gridRow: button.row, gridColumn: button.column }"
@@ -80,6 +81,7 @@
 
 <script setup lang="ts">
 import type { HeldDirection } from '@/controller/direction'
+import type { PadLayout } from '@/settings/appearance-settings'
 import { shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { resolveDirection } from '@/controller/direction'
@@ -90,6 +92,11 @@ interface PadButton {
   row: number
   column: number
 }
+
+// The paw layout is drawn by a later task; until then both layouts render the cross.
+const { layout = 'cross' } = defineProps<{
+  layout?: PadLayout
+}>()
 
 // The 3×3 grid holds only the 4 basic directions; corners and centre stay empty.
 const BUTTONS: readonly PadButton[] = [

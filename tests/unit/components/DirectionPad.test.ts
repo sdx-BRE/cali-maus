@@ -47,6 +47,12 @@ describe('directionPad', () => {
     expect(wrapper.findAll('button')).toHaveLength(4)
   })
 
+  it('sets data-layout to cross by default and to paw when passed', () => {
+    expect(mount(DirectionPad).get('.direction-pad').attributes('data-layout')).toBe('cross')
+    const paw = mount(DirectionPad, { props: { layout: 'paw' } })
+    expect(paw.get('.direction-pad').attributes('data-layout')).toBe('paw')
+  })
+
   it('holds a direction on pointerdown and releases on pointerup', async () => {
     const wrapper = mount(DirectionPad)
     await press(wrapper, 'forward')
