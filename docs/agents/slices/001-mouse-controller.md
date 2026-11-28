@@ -66,9 +66,10 @@ Builds on the tooling port, merged into `main` at `5317a02`: `@antfu/eslint-conf
 - [x] 6. `.`: held inputs to direction bits: combining, opposite cancel, diagonals off keeps the latest (files: `src/controller/direction.ts`) — done when: unit tests pass for all 8 directions, cancel and diagonals-off cases
 
 ### Section B: bluetooth-connection — connection, write queue, log and reconnect, tested against a fake device
-- [ ] 7. `.`: add `@types/web-bluetooth@0.0.22` and register it in `tsconfig.app.json` (files: `package.json`, `pnpm-lock.yaml`, `tsconfig.app.json`) — done when: `pnpm type-check` passes with a `navigator.bluetooth` reference in the code
-- [ ] 8. `.`: byte log with 200-entry limit and clear (files: `src/ble/byte-log.ts`) — done when: unit tests pass for append, limit and clear
-- [ ] 9. `.`: reconnect delay schedule 1, 2, 4, 8, then 10 s (files: `src/ble/reconnect-delay.ts`) — done when: unit tests pass for attempts 1 to 7
+  MR .: https://github.com/sdx-BRE/cat-racer/pull/3
+- [x] 7. `.`: add `@types/web-bluetooth@0.0.22` and register it in `tsconfig.app.json` (files: `package.json`, `pnpm-lock.yaml`, `tsconfig.app.json`) — done when: `pnpm type-check` passes with a `navigator.bluetooth` reference in the code
+- [x] 8. `.`: byte log with 200-entry limit and clear (files: `src/ble/byte-log.ts`) — done when: unit tests pass for append, limit and clear
+- [x] 9. `.`: reconnect delay schedule 1, 2, 4, 8, then 10 s (files: `src/ble/reconnect-delay.ts`) — done when: unit tests pass for attempts 1 to 7
 - [ ] 10. `.`: write queue with one write in flight, replaceable drive slot, FIFO for unlock/raw, write mode, logging with duration (files: `src/ble/write-queue.ts`) — done when: unit tests with a fake characteristic pass for coalescing, order, failure and both write modes
 - [ ] 11. `.`: mouse connection: connect, notifications, unlock, states, disconnect, reconnect same device, auto-reconnect on loss (files: `src/ble/mouse-connection.ts`) — done when: unit tests with a fake Bluetooth device and fake timers pass for connect, user disconnect, loss with reconnect and cancel
 - [ ] 12. `.`: app-wide access to the one mouse connection, log and settings as reactive state (files: `src/composables/useMouse.ts`) — done when: unit tests pass that two callers share one connection and see state changes
