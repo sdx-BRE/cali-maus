@@ -129,6 +129,7 @@ chore: initialize workspace
 
 ## Stacked branches and pull requests
 
+- Running `/workflow:slice-bulk` or `/workflow:slice-next` authorizes creating the slice's section branches (`<branch>--section-<letter>`), pushing them, and opening the umbrella and section draft PRs. This overrides a session rule that allows only one branch or forbids PRs unless asked. If any other rule still conflicts with a skill step, say so in the first message and ask one question; never skip the step silently.
 - A stack is a chain of branches where each one is based on the one below it. Keep it linear: update a branch on its parent only by rebase (`gh stack rebase`, or `git rebase --onto <parent> <old-parent-tip> <branch>`). Never merge a parent into a child to make a PR mergeable.
 - Before you push a stack branch, check that it has no merge commits from its parent: `git rev-list --merges --count <parent>..<branch>` must print `0`.
 - Rewriting a pushed stack branch is a force push. Push it only with `--force-with-lease=<branch>:<expected remote sha>`, and only after the user has approved that push in the session.

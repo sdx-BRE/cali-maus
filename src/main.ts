@@ -1,9 +1,20 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import { i18n, initLocale } from './i18n'
 import router from './router'
+import './assets/main.css'
 
-const app = createApp(App)
+// The active locale is loaded before the first render, so no page shows the wrong language.
+async function start(): Promise<void> {
+  // A failed start locale leaves the app in English (see initLocale), so the result needs no handling here.
+  await initLocale()
 
-app.use(router)
+  const app = createApp(App)
 
-app.mount('#app')
+  app.use(router)
+  app.use(i18n)
+
+  app.mount('#app')
+}
+
+void start()

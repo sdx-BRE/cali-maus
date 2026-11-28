@@ -51,6 +51,21 @@ describe('app', () => {
     expect(router.currentRoute.value.name).toBe('connect')
   })
 
+  it('shows the header above the page on every page', async () => {
+    const { router, wrapper } = await mountApp()
+    expect(wrapper.find('.app-header').exists()).toBe(true)
+
+    await useMouse().connect()
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('controller'))
+    expect(wrapper.find('.app-header').exists()).toBe(true)
+
+    await router.push('/connection')
+    await flushPromises()
+    expect(router.currentRoute.value.name).toBe('connection')
+    expect(wrapper.find('.app-header').exists()).toBe(true)
+    expect(wrapper.find('.app-main').exists()).toBe(true)
+  })
+
   it('moves to the controller when the connection becomes connected', async () => {
     const { router } = await mountApp()
 

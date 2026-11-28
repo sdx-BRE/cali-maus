@@ -1,27 +1,23 @@
-# cat-racer
+# Cat Racer
 
-This template should help get you started developing with Vue 3 in Vite.
+Cat Racer steuert eine Bluetooth-Spielzeugmaus von deinem Handy oder Computer aus, damit deine Katze etwas zum Jagen hat. Die App läuft im Browser und braucht Web Bluetooth: Chrome oder Edge am Computer und auf Android, die App Bluefy auf dem iPhone. Die Info-Seite in der App (`/info`) erklärt das ebenfalls.
 
-## Recommended IDE Setup
+## Design
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Modus**: Hell, Dunkel oder Automatisch (folgt der Einstellung des Systems). Umschalten mit dem Schalter in der Kopfzeile (Sonne, Mond, Auto). Die Wahl bleibt gespeichert.
+- **Palette**: vier Farbthemen in den Einstellungen (Einstellungen-Button in der Kopfzeile):
+  - Katzenminze (Standard, Catnip)
+  - Wollknäuel (Yarn)
+  - Siam (Siamese)
+  - Tigerkatze (Tabby)
+- Modus und Palette stehen zusammen in `localStorage` unter `cat-racer.appearance`. Eine fehlende oder kaputte Angabe fällt auf den Standard zurück.
+- Die Farben sind nur CSS-Variablen in `src/assets/main.css`. Jede Palette hat eine helle und eine dunkle Variante.
 
-## Recommended Browser Setup
+## Sprachen
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+Die App gibt es auf Deutsch und Englisch. Beim ersten Start wird die erste passende Sprache aus `navigator.languages` gewählt, sonst Englisch. Die Wahl in den Einstellungen wird unter `cat-racer.locale` gespeichert.
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
+Eine neue Sprache ist eine einzige Datei: `src/i18n/locales/<code>.json`, eine Kopie von `en.json` mit übersetzten Werten und unveränderten Schlüsseln. Der Test schlägt fehl, wenn ein Schlüssel fehlt oder übrig ist. Die Schritte stehen auch auf der Info-Seite der App (`/info`, Abschnitt „Sprache hinzufügen“).
 
 ## Project Setup
 
@@ -61,7 +57,7 @@ Manual test of the Bluetooth mouse driver in Chrome. Debug mode shows every fram
 
 1. Click **"Verbinden"**. Chrome opens its device chooser; pick the device named `pets` (the request filters on this name).
 2. The app connects, starts notifications on `0xAE02`, sends the unlock frame and opens the controller page "Steuerung".
-3. The link "Verbindung" opens the connection page: "Status" shows the state, "Trennen" disconnects, "Neu verbinden" reconnects.
+3. The connection chip in the header opens the connection page: "Status" shows the state, "Trennen" disconnects, "Neu verbinden" reconnects.
 
 ### Drive
 

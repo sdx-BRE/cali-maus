@@ -1,10 +1,16 @@
 <template>
-  <RouterView />
+  <div class="app-shell flex min-h-dvh flex-col bg-bg pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] text-ink">
+    <AppHeader />
+    <main class="app-main mx-auto w-full max-w-[28rem] flex-1 px-4 py-6 lg:max-w-5xl">
+      <RouterView />
+    </main>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
+import AppHeader from '@/components/AppHeader.vue'
 import { useMouse } from '@/composables/useMouse'
 import { guardTarget } from '@/router'
 

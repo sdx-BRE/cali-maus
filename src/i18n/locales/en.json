@@ -1,0 +1,105 @@
+{
+  "connect": {
+    "title": "Cat Racer",
+    "subtitle": "Steer the toy mouse for your cat.",
+    "step1": "Switch the mouse on.",
+    "step2": "Tap “Connect”.",
+    "step3": "Pick “pets” in the list.",
+    "button": "Connect",
+    "connecting": "Connecting …",
+    "unsupported": "This browser has no Web Bluetooth – please use Chrome or Edge, or the Bluefy app on iPhone"
+  },
+  "connectError": {
+    "busy": "A connection attempt is already running. Wait a moment.",
+    "noDevice": "No mouse found. Is it on and nearby? Then tap “Connect” again.",
+    "cancelled": "No mouse selected. Tap “Connect” again and pick “pets”.",
+    "failed": "Connecting did not work. Switch the mouse off and on again and try once more.",
+    "details": "Details: {step}: {message}"
+  },
+  "chip": {
+    "connected": "Connected",
+    "connecting": "Connecting …",
+    "reconnecting": "Reconnecting …",
+    "idle": "Disconnected"
+  },
+  "controller": {
+    "title": "Controller",
+    "lostConnection": "Connection lost – reconnecting …",
+    "cancel": "Cancel",
+    "speed": "Speed",
+    "debug": "Debug"
+  },
+  "pad": {
+    "label": "Direction pad",
+    "forward": "Forward",
+    "left": "Left",
+    "right": "Right",
+    "back": "Back"
+  },
+  "connection": {
+    "title": "Connection",
+    "device": "Device: {device}",
+    "unknownDevice": "unknown",
+    "disconnect": "Disconnect",
+    "reconnect": "Reconnect"
+  },
+  "debug": {
+    "title": "Debug",
+    "log": "Log",
+    "clear": "Clear",
+    "rawBytes": "Raw bytes (hex)",
+    "send": "Send",
+    "invalidHex": "Invalid hex input: pairs of bytes like \"5a 01 0c\" or \"5A010C\" are allowed",
+    "parameters": "Parameters",
+    "interval": "Interval (ms)",
+    "extraByte": "Extra byte",
+    "writeMode": "Write mode",
+    "withResponse": "With response",
+    "withoutResponse": "Without response",
+    "properties": "Properties 0xAE01",
+    "yes": "yes",
+    "no": "no",
+    "unknownProperties": "unknown (not connected)",
+    "reset": "Reset",
+    "notSaved": "Settings not saved ({kind})"
+  },
+  "header": {
+    "wordmark": "Cat Racer",
+    "settings": "Settings",
+    "info": "Info"
+  },
+  "mode": {
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Automatic"
+  },
+  "settings": {
+    "title": "Settings",
+    "palette": "Colours",
+    "language": "Language",
+    "close": "Close"
+  },
+  "palette": {
+    "katzenminze": "Catnip",
+    "wollknaeuel": "Yarn",
+    "siam": "Siamese",
+    "tigerkatze": "Tabby"
+  },
+  "info": {
+    "title": "About Cat Racer",
+    "back": "Back",
+    "whatTitle": "What is this?",
+    "what": "Cat Racer steers a Bluetooth toy mouse from your phone or computer, so your cat has something to chase.",
+    "browsersTitle": "Which browsers work?",
+    "browsers": "The app needs Web Bluetooth: Chrome or Edge on the computer and Android, the Bluefy app on iPhone. Safari and Firefox cannot do it.",
+    "languageTitle": "Add a language",
+    "languageIntro": "A new language is one file. Four steps:",
+    "languageStep1": "Fork the repository.",
+    "languageStep2": "Copy src/i18n/locales/en.json in the same folder to a new file named with a BCP 47 code, for example fr.json.",
+    "languageStep3": "Translate the values and keep the keys.",
+    "languageStep4": "Open a pull request.",
+    "languageNote": "A test fails when a key is missing or extra.",
+    "repository": "Repository on GitHub"
+  }
+}

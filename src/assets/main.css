@@ -1,0 +1,183 @@
+@import "@fontsource-variable/fredoka/wght.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palettes: only CSS variables. Light set under [data-palette], dark set under .dark.
+   Every text/background pair used reaches WCAG AA (4.5:1 text, 3:1 large text and borders). */
+
+:root,
+[data-palette="katzenminze"] {
+  --app-bg: #eef3ee;
+  --app-surface: #ffffff;
+  --app-ink: #17261e;
+  --app-muted: #4f6358;
+  --app-line: #738b7e;
+  --app-accent: #2a8453;
+  --app-accent-ink: #ffffff;
+  --app-warn: #8a5a00;
+  --app-danger: #c62828;
+  color-scheme: light;
+}
+
+.dark,
+.dark[data-palette="katzenminze"] {
+  --app-bg: #0f1a14;
+  --app-surface: #18261e;
+  --app-ink: #e4efe7;
+  --app-muted: #9db2a5;
+  --app-line: #5f7a6b;
+  --app-accent: #5fcb8e;
+  --app-accent-ink: #0b1510;
+  --app-warn: #e8b04a;
+  --app-danger: #ff8a80;
+  color-scheme: dark;
+}
+
+[data-palette="wollknaeuel"] {
+  --app-bg: #f7eef2;
+  --app-surface: #ffffff;
+  --app-ink: #2a1720;
+  --app-muted: #6a4f5b;
+  --app-line: #987d8a;
+  --app-accent: #c2366f;
+  --app-accent-ink: #ffffff;
+  --app-warn: #8a5a00;
+  --app-danger: #c62828;
+  color-scheme: light;
+}
+
+.dark[data-palette="wollknaeuel"] {
+  --app-bg: #1c1016;
+  --app-surface: #2a1820;
+  --app-ink: #f4e3ea;
+  --app-muted: #c0a0ae;
+  --app-line: #80606e;
+  --app-accent: #f07aa8;
+  --app-accent-ink: #1c1016;
+  --app-warn: #e8b04a;
+  --app-danger: #ff8a80;
+  color-scheme: dark;
+}
+
+[data-palette="siam"] {
+  --app-bg: #eef1f7;
+  --app-surface: #ffffff;
+  --app-ink: #141c2e;
+  --app-muted: #4a5878;
+  --app-line: #76849f;
+  --app-accent: #2f5bd3;
+  --app-accent-ink: #ffffff;
+  --app-warn: #8a5a00;
+  --app-danger: #c62828;
+  color-scheme: light;
+}
+
+.dark[data-palette="siam"] {
+  --app-bg: #0e1322;
+  --app-surface: #182036;
+  --app-ink: #e2e8f6;
+  --app-muted: #9ba8c8;
+  --app-line: #65739a;
+  --app-accent: #7fa2ff;
+  --app-accent-ink: #0e1322;
+  --app-warn: #e8b04a;
+  --app-danger: #ff8a80;
+  color-scheme: dark;
+}
+
+[data-palette="tigerkatze"] {
+  --app-bg: #f6f1e8;
+  --app-surface: #ffffff;
+  --app-ink: #261b0e;
+  --app-muted: #665440;
+  --app-line: #94816a;
+  --app-accent: #ad5f08;
+  --app-accent-ink: #ffffff;
+  --app-warn: #7a5200;
+  --app-danger: #c62828;
+  color-scheme: light;
+}
+
+.dark[data-palette="tigerkatze"] {
+  --app-bg: #1a140c;
+  --app-surface: #282015;
+  --app-ink: #f3e8d6;
+  --app-muted: #bca98e;
+  --app-line: #7a6a52;
+  --app-accent: #f2a23a;
+  --app-accent-ink: #1a140c;
+  --app-warn: #e8b04a;
+  --app-danger: #ff8a80;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--app-bg);
+  --color-surface: var(--app-surface);
+  --color-ink: var(--app-ink);
+  --color-muted: var(--app-muted);
+  --color-line: var(--app-line);
+  --color-accent: var(--app-accent);
+  --color-accent-ink: var(--app-accent-ink);
+  --color-warn: var(--app-warn);
+  --color-danger: var(--app-danger);
+
+  --font-display: "Fredoka Variable", ui-rounded, system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.5625rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 1.9375rem;
+  --text-3xl--line-height: 1.15;
+  --text-4xl: 2.4375rem;
+  --text-4xl--line-height: 1.1;
+
+  --radius-control: 0.75rem;
+  --radius-panel: 1.25rem;
+}
+
+@layer base {
+  html {
+    background-color: var(--app-bg);
+    color: var(--app-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--app-bg);
+    color: var(--app-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--app-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
