@@ -4,10 +4,10 @@ import { isRecord } from '@cat-racer/shared'
 import { APPEARANCE_MODES, PALETTE_IDS } from './appearance-settings-types'
 
 export const isAppearanceMode: Guard<AppearanceMode> = (value): value is AppearanceMode =>
-  typeof value === 'string' && (APPEARANCE_MODES as readonly string[]).includes(value)
+  typeof value === 'string' && new Set<string>(APPEARANCE_MODES).has(value)
 
 export const isPaletteId: Guard<PaletteId> = (value): value is PaletteId =>
-  typeof value === 'string' && (PALETTE_IDS as readonly string[]).includes(value)
+  typeof value === 'string' && new Set<string>(PALETTE_IDS).has(value)
 
 // Per-field guards stay exported so a loader can keep every valid field of a partial object.
 export const isAppearanceSettings: Guard<AppearanceSettings> = (value): value is AppearanceSettings =>

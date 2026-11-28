@@ -50,8 +50,9 @@ export function createWriteQueue(options: WriteQueueOptions): WriteQueue {
     const started = now()
     const result = await safeAsync(
       async () => mode === 'with-response'
-        ? characteristic.writeValueWithResponse(bytes as BufferSource)
-        : characteristic.writeValueWithoutResponse(bytes as BufferSource),
+        // A copy owns a plain ArrayBuffer, which is what BufferSource asks for.
+        ? characteristic.writeValueWithResponse(new Uint8Array(bytes))
+        : characteristic.writeValueWithoutResponse(new Uint8Array(bytes)),
       error => error,
       // The byte log only keeps the message; the console gets the whole error (name, stack) for debugging.
       { method: 'write-queue', message: `${mode} write of ${formatHex(bytes)} failed`, kind: 'error' },
