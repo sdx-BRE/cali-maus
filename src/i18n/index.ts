@@ -133,7 +133,9 @@ export async function initLocale(options: LocaleOptions = {}): AsyncResult<strin
   if (activated.ok)
     return ok(code)
   // The bundled English cannot fail to load, so the page and the texts agree even when the chosen locale did not load.
-  await activate(FALLBACK_LOCALE)
+  // A superseded start leaves the newer choice in place.
+  if (activated.error.kind !== 'superseded')
+    await activate(FALLBACK_LOCALE)
   return activated
 }
 

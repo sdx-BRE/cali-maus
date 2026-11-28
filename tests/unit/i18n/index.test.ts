@@ -169,6 +169,19 @@ describe('setLocale', () => {
     expect(document.documentElement.lang).toBe('en')
   })
 
+  it('keeps a newer choice made while the start locale loads', async () => {
+    // A fresh module starts with English only, so both `de` activations are real lazy loads.
+    vi.resetModules()
+    const fresh = await import('@/i18n')
+    const storage = memoryStorage({ [LOCALE_STORAGE_KEY]: 'de' })
+    const start = fresh.initLocale({ storage: some(storage) })
+    const chosen = await fresh.setLocale('de', { storage: some(storage) })
+    expect(chosen.ok).toBe(true)
+    expect(await start).toEqual({ ok: false, error: { kind: 'superseded', code: 'de' } })
+    expect(fresh.currentLocale()).toBe('de')
+    expect(document.documentElement.lang).toBe('de')
+  })
+
   it('refuses an unknown code and keeps the current locale', async () => {
     const result = await setLocale('xx', { storage: none() })
     expect(result).toEqual({ ok: false, error: { kind: 'unknown', code: 'xx' } })
