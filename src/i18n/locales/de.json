@@ -40,7 +40,6 @@
     "title": "Verbindung",
     "device": "Gerät: {device}",
     "unknownDevice": "unbekannt",
-    "status": "Status: {state}",
     "disconnect": "Trennen",
     "reconnect": "Neu verbinden"
   },

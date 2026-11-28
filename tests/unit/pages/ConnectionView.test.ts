@@ -61,8 +61,9 @@ describe('connectionView', () => {
   it('shows the device name and the state', async () => {
     const { wrapper } = await mountConnected({ requestDevice: async () => workingDevice() })
 
-    expect(wrapper.get('.device').text()).toContain('pets')
-    expect(wrapper.get('.state').text()).toContain('Verbunden')
+    expect(wrapper.get('.device').text()).toBe('Gerät: pets')
+    expect(wrapper.get('.connection-chip').text()).toBe('Verbunden')
+    expect(wrapper.get('.connection-chip').element.tagName).toBe('SPAN')
   })
 
   it('"Trennen" disconnects without reconnecting and goes back to the connect page', async () => {
@@ -73,7 +74,7 @@ describe('connectionView', () => {
 
     expect(useMouse().state.value).toBe('idle')
     expect(router.currentRoute.value.name).toBe('connect')
-    expect(wrapper.get('.state').text()).toContain('Getrennt')
+    expect(wrapper.get('.connection-chip').text()).toBe('Getrennt')
   })
 
   it('"Neu verbinden" reconnects the same device and goes to the controller', async () => {
@@ -103,7 +104,8 @@ describe('connectionView', () => {
     await wrapper.get('.reconnect-button').trigger('click')
     await flushPromises()
 
-    expect(wrapper.get('.error').text()).toContain('boom')
+    expect(wrapper.get('.error').text()).toBe('Verbinden hat nicht geklappt. Schalte die Maus aus und wieder ein und versuch es nochmal.')
+    expect(wrapper.get('.details').text()).toContain('boom')
     expect(router.currentRoute.value.name).toBe('connection')
   })
 })
