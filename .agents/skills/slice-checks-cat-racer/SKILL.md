@@ -9,7 +9,7 @@ description: Use when a slice or review skill needs a checks adapter for the cat
 
 Defines the checks operations of the `slice-*` skills (`slice-next`, "Adapters"). `<repo>` is the cat-racer checkout. Run every command from the repo root (`cd <repo> && ...` in one Bash call). Use `pnpm` only, never `npm` (`AGENTS.md`, "Package manager").
 
-The `lint` scripts in `package.json` run with `--fix` and change files; checks never use them. They call the linters directly without `--fix`.
+Checks call ESLint directly (`pnpm exec eslint`) so they control the files and flags. ESLint (`@antfu/eslint-config`) is the only linter and formatter; there is no oxlint or oxfmt.
 
 ## setup
 
@@ -19,9 +19,8 @@ Once per session: `pnpm install --frozen-lockfile` when `node_modules/` is missi
 
 The quick checks for the paths one task changed (`<files>`: the changed `.ts`, `.vue`, `.js` and `.mjs` files):
 
-- `pnpm exec oxlint <files>`
 - `pnpm exec eslint --max-warnings=0 <files>`
-- `pnpm exec oxfmt --check <files under src/>`
+- `ESLINT_TYPE_AWARE=1 pnpm exec eslint --max-warnings=0 <files>`
 - `pnpm type-check`
 
 When the repo has a unit test script (`test`, `test:unit`), also run it filtered to the specs of the changed files. Today it has none.
@@ -30,9 +29,8 @@ When the repo has a unit test script (`test`, `test:unit`), also run it filtered
 
 The full gate at the end of a section, and after a restack:
 
-- `pnpm exec oxlint .`
-- `pnpm exec eslint --max-warnings=0 .`
-- `pnpm exec oxfmt --check src/`
+- `pnpm lint`
+- `pnpm lint:types`
 - `pnpm type-check`
 - the unit test script over the repo, when one exists
 - `pnpm build-only`

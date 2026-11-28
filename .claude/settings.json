@@ -22,15 +22,12 @@
       "Bash(pnpm type-check)",
       "Bash(pnpm lint)",
       "Bash(pnpm lint:*)",
-      "Bash(pnpm format)",
       "Bash(pnpm preview)",
       "Bash(pnpm run:*)",
       "Bash(git status)",
       "Bash(git diff:*)",
       "Bash(git log:*)",
-      "Bash(pnpm exec oxlint:*)",
-      "Bash(pnpm exec eslint:*)",
-      "Bash(pnpm exec oxfmt --check:*)"
+      "Bash(pnpm exec eslint:*)"
     ],
     "deny": [
       "Read(./.env)",
