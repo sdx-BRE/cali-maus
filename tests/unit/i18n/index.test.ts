@@ -110,6 +110,30 @@ describe('initLocale', () => {
   })
 })
 
+describe('initLocale when the chosen locale fails to load', () => {
+  it('falls back to English in the texts and on the page, and reports the error', async () => {
+    const previousLang = document.documentElement.lang
+    vi.resetModules()
+    vi.doMock('@/i18n/locales/de.json', () => {
+      throw new Error('offline')
+    })
+    try {
+      document.documentElement.lang = 'de'
+      const fresh = await import('@/i18n')
+      const result = await fresh.initLocale({ storage: none(), languages: ['de'] })
+      expect(result.ok).toBe(false)
+      expect(result).toMatchObject({ ok: false, error: { kind: 'load' } })
+      expect(fresh.currentLocale()).toBe('en')
+      expect(document.documentElement.lang).toBe('en')
+    }
+    finally {
+      vi.doUnmock('@/i18n/locales/de.json')
+      vi.resetModules()
+      document.documentElement.lang = previousLang
+    }
+  })
+})
+
 describe('setLocale', () => {
   it('switches the texts, stores the code and sets <html lang>', async () => {
     const storage = memoryStorage()
