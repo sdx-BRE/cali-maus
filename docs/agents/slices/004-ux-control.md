@@ -17,7 +17,7 @@ Builds on slice `003-ui-ux.md` (done, merged into `main`).
 
 | Repo | Branch | Target | Umbrella MR |
 |---|---|---|---|
-| `.` | `feat/ux-control` | `main` | opened by slice-next |
+| `.` | `feat/ux-control` | `main` https://github.com/sdx-BRE/cat-racer/pull/18 |
 
 ## Flow
 1. **`BottomSheet`** (`src/components/BottomSheet.vue`, new): the one sheet component of the app, built on Reka `Drawer` (`DrawerRoot`, `DrawerPortal`, `DrawerOverlay`, `DrawerContent`, `DrawerHandle`, `DrawerTitle`, `DrawerClose`; present in `reka-ui` 2.12.0). It slides up from the bottom, has a grab handle, a title, a close button and a default slot, is opened and closed through `v-model:open`, and is dismissed by swiping down, the overlay or Escape. The settings and the debug panel both use it.
@@ -48,6 +48,7 @@ Out of scope: BLE protocol, drive loop, keyboard drive, routes, connect and conn
 
 ## Tasks
 ### Section A: pad-layout-setting — the stored pad layout choice and its texts
+MR .: https://github.com/sdx-BRE/cat-racer/pull/19
 - [ ] 1. `.`: glossary entries for Pad-Layout and Log-Ticker (files: `docs/agents/glossary.md`) — done when: both lines exist in the `**<word>**: <meaning>` format, naming code `padLayout` and `LogTicker`
 - [ ] 2. `.`: `padLayout` field in the appearance settings: `PAD_LAYOUTS`, `PadLayout`, `isPadLayout`, the field in `AppearanceSettings` and `isAppearanceSettings`, default and per-field fallback in the loader (files: `src/settings/appearance-settings-types.ts`, `src/settings/appearance-settings-guards.ts`, `src/settings/appearance-settings.ts`, `tests/unit/settings/appearance-settings-guards.test.ts`, `tests/unit/settings/appearance-settings.test.ts`) — done when: tests cover a valid stored `paw`, a missing field and an invalid value falling back to `cross` with the other fields kept, and they pass
 - [ ] 3. `.`: `setPadLayout` in `useAppearance` (files: `src/composables/useAppearance.ts`, `tests/unit/composables/useAppearance.test.ts`) — done when: a test sets `paw`, reads it back from `settings` and from storage, and passes
