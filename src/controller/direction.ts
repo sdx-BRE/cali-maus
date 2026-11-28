@@ -54,3 +54,13 @@ export function resolveDirection(held: readonly HeldDirection[], diagonals: bool
 export function combineDirections(...masks: readonly number[]): number {
   return cancelOpposites(masks.reduce((mask, next) => mask | next, DIRECTION.stop))
 }
+
+export type DirectionSource = 'pad' | 'keyboard'
+
+// Pad and keyboard bits as one held direction. With diagonals off, two sources held at once
+// never add up: the source pressed most recently wins.
+export function combineSources(pad: number, keyboard: number, newest: DirectionSource, diagonals: boolean): number {
+  if (diagonals || pad === DIRECTION.stop || keyboard === DIRECTION.stop)
+    return combineDirections(pad, keyboard)
+  return newest === 'pad' ? pad : keyboard
+}

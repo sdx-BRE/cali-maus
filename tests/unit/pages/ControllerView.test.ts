@@ -135,4 +135,22 @@ describe('controllerView', () => {
 
     expect(device.writes.some(frame => frame[1] === DIRECTION.forwardLeft)).toBe(true)
   })
+
+  it('does not drive a diagonal from pad and key with diagonals off, the newest source wins', async () => {
+    const { wrapper, device } = await mountController()
+    useMouse().updateSettings({ diagonals: false })
+
+    await wrapper.get('[data-direction="forward"]').trigger('pointerdown', { pointerId: 1 })
+    globalThis.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }))
+    await flushPromises()
+    expect(device.writes.some(frame => frame[1] === DIRECTION.forwardLeft)).toBe(false)
+    expect(device.writes.at(-1)?.[1]).toBe(DIRECTION.left)
+
+    globalThis.dispatchEvent(new KeyboardEvent('keyup', { key: 'a' }))
+    await wrapper.get('[data-direction="forward"]').trigger('pointerup', { pointerId: 1 })
+    globalThis.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }))
+    await wrapper.get('[data-direction="forward"]').trigger('pointerdown', { pointerId: 2 })
+    await flushPromises()
+    expect(device.writes.at(-1)?.[1]).toBe(DIRECTION.forward)
+  })
 })

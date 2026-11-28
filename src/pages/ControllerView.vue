@@ -58,7 +58,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import type { DirectionSource } from '@/controller/direction'
+import { computed, ref, watch } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { SPEED_MAX, SPEED_MIN } from '@/ble/mouse-protocol'
 import DebugPanel from '@/components/DebugPanel.vue'
@@ -66,7 +67,7 @@ import DirectionPad from '@/components/DirectionPad.vue'
 import { useDriveLoop } from '@/composables/useDriveLoop'
 import { useKeyboardDrive } from '@/composables/useKeyboardDrive'
 import { useMouse } from '@/composables/useMouse'
-import { combineDirections } from '@/controller/direction'
+import { combineSources } from '@/controller/direction'
 
 const mouse = useMouse()
 const router = useRouter()
@@ -74,7 +75,15 @@ const settings = computed(() => mouse.settings.value)
 
 const padDirection = ref(0)
 const keyboard = useKeyboardDrive({ diagonals: () => settings.value.diagonals })
-const direction = computed(() => combineDirections(padDirection.value, keyboard.direction.value))
+// Which source changed last; with diagonals off it decides when pad and keyboard are held together.
+const newest = ref<DirectionSource>('pad')
+watch(padDirection, () => {
+  newest.value = 'pad'
+}, { flush: 'sync' })
+watch(keyboard.direction, () => {
+  newest.value = 'keyboard'
+}, { flush: 'sync' })
+const direction = computed(() => combineSources(padDirection.value, keyboard.direction.value, newest.value, settings.value.diagonals))
 
 useDriveLoop({ direction: () => direction.value })
 

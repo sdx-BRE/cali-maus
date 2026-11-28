@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DIRECTION } from '@/ble/mouse-protocol'
-import { combineDirections, pressDirection, releaseDirection, resolveDirection } from '@/controller/direction'
+import { combineDirections, combineSources, pressDirection, releaseDirection, resolveDirection } from '@/controller/direction'
 
 describe('resolveDirection with diagonals on', () => {
   it('maps no held input to stop', () => {
@@ -91,5 +91,21 @@ describe('combineDirections', () => {
     expect(combineDirections(DIRECTION.forward, DIRECTION.back)).toBe(DIRECTION.stop)
     expect(combineDirections(DIRECTION.left, DIRECTION.right)).toBe(DIRECTION.stop)
     expect(combineDirections(DIRECTION.forwardLeft, DIRECTION.right)).toBe(DIRECTION.forward)
+  })
+})
+
+describe('combineSources', () => {
+  it('combines both sources with diagonals on', () => {
+    expect(combineSources(DIRECTION.forward, DIRECTION.left, 'pad', true)).toBe(DIRECTION.forwardLeft)
+  })
+
+  it('uses the only held source with diagonals off', () => {
+    expect(combineSources(DIRECTION.forward, DIRECTION.stop, 'keyboard', false)).toBe(DIRECTION.forward)
+    expect(combineSources(DIRECTION.stop, DIRECTION.left, 'pad', false)).toBe(DIRECTION.left)
+  })
+
+  it('lets the newest source win with diagonals off', () => {
+    expect(combineSources(DIRECTION.forward, DIRECTION.left, 'keyboard', false)).toBe(DIRECTION.left)
+    expect(combineSources(DIRECTION.forward, DIRECTION.left, 'pad', false)).toBe(DIRECTION.forward)
   })
 })
