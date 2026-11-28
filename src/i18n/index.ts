@@ -122,7 +122,11 @@ export async function initLocale(options: LocaleOptions = {}): AsyncResult<strin
   const stored = readStoredLocale(storage)
   const code = stored.exist ? stored.value : detectLocale(options.languages)
   const activated = await activate(code)
-  return activated.ok ? ok(code) : activated
+  if (activated.ok)
+    return ok(code)
+  // The bundled English cannot fail to load, so the page and the texts agree even when the chosen locale did not load.
+  await activate(FALLBACK_LOCALE)
+  return activated
 }
 
 // A choice from the settings dialog: loads the locale, switches to it and stores it.

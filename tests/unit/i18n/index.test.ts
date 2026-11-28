@@ -1,6 +1,6 @@
 import type { SettingsStorage } from '@/settings/controller-settings'
 import { none, some } from '@cat-racer/shared'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   availableLocales,
   currentLocale,
@@ -109,6 +109,30 @@ describe('initLocale', () => {
   it('reads navigator.languages by default', async () => {
     const result = await initLocale({ storage: none() })
     expect(result.ok).toBe(true)
+  })
+})
+
+describe('initLocale when the chosen locale fails to load', () => {
+  it('falls back to English in the texts and on the page, and reports the error', async () => {
+    const previousLang = document.documentElement.lang
+    vi.resetModules()
+    vi.doMock('@/i18n/locales/de.json', () => {
+      throw new Error('offline')
+    })
+    try {
+      document.documentElement.lang = 'de'
+      const fresh = await import('@/i18n')
+      const result = await fresh.initLocale({ storage: none(), languages: ['de'] })
+      expect(result.ok).toBe(false)
+      expect(result.ok ? undefined : result.error.kind).toBe('load')
+      expect(fresh.currentLocale()).toBe('en')
+      expect(document.documentElement.lang).toBe('en')
+    }
+    finally {
+      vi.doUnmock('@/i18n/locales/de.json')
+      vi.resetModules()
+      document.documentElement.lang = previousLang
+    }
   })
 })
 
