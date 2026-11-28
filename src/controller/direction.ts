@@ -20,8 +20,7 @@ export function releaseDirection(held: readonly HeldDirection[], direction: Held
 
 // Only the most recently pressed held direction drives; nothing is combined.
 export function resolveDirection(held: readonly HeldDirection[]): number {
-  const newest = held.at(-1)
-  return newest === undefined ? DIRECTION.stop : HELD_BITS[newest]
+  return held.reduce<number>((_, direction) => HELD_BITS[direction], DIRECTION.stop)
 }
 
 export type DirectionSource = 'pad' | 'keyboard'
