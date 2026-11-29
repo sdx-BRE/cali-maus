@@ -100,7 +100,7 @@ describe('debugPanel', () => {
     await wrapper.get('.raw').trigger('submit')
     await flushPromises()
 
-    expect(wrapper.get('.raw-error').text()).toContain('Ungültige Hex-Eingabe')
+    expect(wrapper.get('.raw-error').text()).toContain('Das ist kein gültiges Hex.')
     expect(written).toHaveLength(0)
     expect(wrapper.findAll('.log-entry')).toHaveLength(0)
   })

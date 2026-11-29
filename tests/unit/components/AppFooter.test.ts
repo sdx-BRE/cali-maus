@@ -52,6 +52,6 @@ describe('appFooter', () => {
     expect(contribute.attributes('href')).toBe('https://github.com/sdx-BRE/cali-maus/issues')
     expect(contribute.attributes('target')).toBe('_blank')
     expect(contribute.attributes('rel')).toBe('noopener noreferrer')
-    expect(contribute.text()).toBe('Mitmachen erwünscht')
+    expect(contribute.text()).toBe('Mach mit!')
   })
 })

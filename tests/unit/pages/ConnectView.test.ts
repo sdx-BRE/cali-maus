@@ -54,7 +54,7 @@ describe('connectView', () => {
     const wrapper = mount(ConnectView)
 
     expect(wrapper.get('h1').text()).toBe('CaliMaus')
-    expect(wrapper.get('.subtitle').text()).toBe('Du lenkst, deine Katze jagt. Steuere den MORE FOR Mouse Racer direkt von hier.')
+    expect(wrapper.get('.subtitle').text()).toBe('Die Maus fährt, deine Katze jagt, und du hast die Fernbedienung.')
     expect(wrapper.findAll('.step').map(step => step.find('span:last-child').text())).toEqual([
       'Schalte die Maus ein.',
       'Tippe auf „Verbinden“.',
@@ -116,7 +116,7 @@ describe('connectView', () => {
     await wrapper.get('button').trigger('click')
     await flushPromises()
 
-    expect(wrapper.get('.error').text()).toBe('Einen Moment, die Verbindung wird schon aufgebaut.')
+    expect(wrapper.get('.error').text()).toBe('Nur Geduld, die Verbindung läuft schon.')
     expect(wrapper.find('.details').exists()).toBe(false)
   })
 

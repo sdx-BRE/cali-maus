@@ -32,7 +32,7 @@ describe('logTicker', () => {
   })
 
   it('shows the empty text while the log is empty', () => {
-    expect(mount(LogTicker).get('.log-ticker').text()).toBe('No bytes yet')
+    expect(mount(LogTicker).get('.log-ticker').text()).toBe('No radio chatter yet')
   })
 
   it('labels the button and emits open on click', async () => {
