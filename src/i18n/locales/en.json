@@ -1,19 +1,19 @@
 {
   "connect": {
     "title": "CaliMaus",
-    "subtitle": "Steer the MORE FOR Mouse Racer for your cat.",
+    "subtitle": "You steer, your cat hunts. Drive the MORE FOR Mouse Racer right from here.",
     "step1": "Switch the mouse on.",
     "step2": "Tap “Connect”.",
-    "step3": "Pick “pets” in the list.",
+    "step3": "Find “pets” in the list and tap it.",
     "button": "Connect",
     "connecting": "Connecting …",
-    "unsupported": "This browser has no Web Bluetooth – please use Chrome or Edge, or the Bluefy app on iPhone"
+    "unsupported": "No luck here, sorry: this browser has no Web Bluetooth. Use Chrome or Edge, or the free Bluefy app on iPhone."
   },
   "connectError": {
-    "busy": "A connection attempt is already running. Wait a moment.",
-    "noDevice": "No mouse found. Is it on and nearby? Then tap “Connect” again.",
-    "cancelled": "No mouse selected. Tap “Connect” again and pick “pets”.",
-    "failed": "Connecting did not work. Switch the mouse off and on again and try once more.",
+    "busy": "Hang on, a connection is already on its way.",
+    "noDevice": "No mouse in sight. Is it switched on and close by? Then tap “Connect” again.",
+    "cancelled": "You didn't pick a mouse. Tap “Connect” again and choose “pets” from the list.",
+    "failed": "That didn't work, sorry. Switch the mouse off and on again, then give it another go.",
     "details": "Details: {step}: {message}"
   },
   "chip": {
@@ -24,7 +24,7 @@
   },
   "controller": {
     "title": "Controller",
-    "lostConnection": "Connection lost – reconnecting …",
+    "lostConnection": "Connection dropped – fetching the mouse back …",
     "cancel": "Cancel",
     "speed": "Speed"
   },
@@ -72,7 +72,7 @@
   },
   "settings": {
     "title": "Settings",
-    "description": "Adjust colours, language and controller options.",
+    "description": "Colours, language and controls: set everything up the way you like it.",
     "palette": "Colours",
     "language": "Language",
     "padLayout": "Pad layout",
@@ -97,24 +97,24 @@
     "title": "About CaliMaus",
     "back": "Back",
     "whatTitle": "What is this?",
-    "what": "CaliMaus steers a Bluetooth toy mouse from your phone or computer, so your cat has something to chase.",
+    "what": "CaliMaus lets you steer a Bluetooth toy mouse from your phone or computer: across the room, round the corner, under the sofa. Your cat takes care of the rest.",
     "nameTitle": "Why CaliMaus?",
-    "name": "Named after Cali, our calico cat. We often call her “CaliMaus” (German for Cali mouse), and a mouse is what she loves to chase most.",
+    "name": "Because of Cali, our lucky calico. Nothing beats chasing mice for her, so at some point Cali simply became “CaliMaus” (German for Cali mouse). For an app that drives a mouse, there was only one name.",
     "browsersTitle": "Which browsers work?",
-    "browsers": "The app needs Web Bluetooth: Chrome or Edge on the computer and Android, the Bluefy app on iPhone. Safari and Firefox cannot do it.",
-    "languageTitle": "Add a language",
-    "languageIntro": "A new language is one file. Four steps:",
+    "browsers": "The mouse talks Bluetooth, so your browser needs Web Bluetooth. On the computer and on Android, Chrome or Edge will do; on iPhone, the free Bluefy app. Safari and Firefox are left out, sadly.",
+    "languageTitle": "Missing your language?",
+    "languageIntro": "Then bring it along. It's just one file:",
     "languageStep1": "Fork the repository.",
-    "languageStep2": "Copy src/i18n/locales/en.json in the same folder to a new file named with a BCP 47 code, for example fr.json.",
-    "languageStep3": "Translate the values and keep the keys.",
-    "languageStep4": "Open a pull request.",
-    "languageNote": "A test fails when a key is missing or extra.",
-    "repository": "Repository on GitHub"
+    "languageStep2": "Copy src/i18n/locales/en.json to a new file in the same folder and name it after the language code (BCP 47), for example fr.json.",
+    "languageStep3": "Translate the texts. The keys stay as they are.",
+    "languageStep4": "Send us a pull request. We're looking forward to it!",
+    "languageNote": "Don't worry: if a key is missing or extra, a test will tell you.",
+    "repository": "Visit the project on GitHub"
   },
   "showcase": {
     "title": "Why CaliMaus exists",
     "imageAlt": "A cat watching the grey toy mouse",
-    "story": "Many buyers cannot use the MORE FOR Mouse Racer from Fressnapf because its companion app is missing or does not work for them. That is why CaliMaus exists: free, open source and in the browser, with no install on Android or desktop. On the iPhone you need the free app Bluefy, because Safari has no Web Bluetooth.",
+    "story": "The MORE FOR Mouse Racer from Fressnapf is a lovely toy, but many people can't get its app, or it simply doesn't work. So the mouse sits around and the cat is left staring. CaliMaus fixes that: free, open source and right in the browser. Nothing to install on Android or desktop; on iPhone you only need the free Bluefy app, because Safari has no Web Bluetooth.",
     "productLink": "See the mouse at Fressnapf",
     "repositoryLink": "Source code on GitHub"
   }

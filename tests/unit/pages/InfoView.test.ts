@@ -32,7 +32,7 @@ describe('infoView', () => {
     expect(text).toContain('Über CaliMaus')
     expect(text).toContain('Web Bluetooth')
     expect(text).toContain('Warum CaliMaus?')
-    expect(text).toContain('Benannt nach Cali, unserer Glückskatze.')
+    expect(text).toContain('Wegen Cali, unserer dreifarbigen Glückskatze.')
     expect(wrapper.findAll('.step')).toHaveLength(4)
   })
 

@@ -174,7 +174,7 @@ describe('controllerView', () => {
     await flushPromises()
 
     expect(useMouse().state.value).toBe('reconnecting')
-    expect(wrapper.get('.banner').text()).toContain('Verbindung verloren – verbinde neu …')
+    expect(wrapper.get('.banner').text()).toContain('Verbindung abgerissen – wir holen die Maus zurück …')
 
     await wrapper.get('.cancel-button').trigger('click')
     await flushPromises()

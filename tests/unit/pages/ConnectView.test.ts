@@ -54,11 +54,11 @@ describe('connectView', () => {
     const wrapper = mount(ConnectView)
 
     expect(wrapper.get('h1').text()).toBe('CaliMaus')
-    expect(wrapper.get('.subtitle').text()).toBe('Steuere den MORE FOR Mouse Racer für deine Katze.')
+    expect(wrapper.get('.subtitle').text()).toBe('Du lenkst, deine Katze jagt. Steuere den MORE FOR Mouse Racer direkt von hier.')
     expect(wrapper.findAll('.step').map(step => step.find('span:last-child').text())).toEqual([
       'Schalte die Maus ein.',
       'Tippe auf „Verbinden“.',
-      'Wähle „pets“ in der Liste.',
+      'Such „pets“ in der Liste und tippe darauf.',
     ])
     expect(wrapper.get('button').text()).toBe('Verbinden')
     expect(wrapper.find('.hint').exists()).toBe(false)
@@ -70,7 +70,7 @@ describe('connectView', () => {
     use(undefined)
     const wrapper = mount(ConnectView)
 
-    expect(wrapper.get('.hint').text()).toBe('Dieser Browser kann kein Web Bluetooth – bitte Chrome oder Edge nutzen, auf dem iPhone die App Bluefy')
+    expect(wrapper.get('.hint').text()).toBe('Hier klappt es leider nicht: Dieser Browser kennt kein Web Bluetooth. Nimm Chrome oder Edge, auf dem iPhone die kostenlose App Bluefy.')
     expect(wrapper.find('button').exists()).toBe(false)
     expect(wrapper.findComponent(ShowcaseCard).exists()).toBe(true)
   })
@@ -103,7 +103,7 @@ describe('connectView', () => {
     await wrapper.get('button').trigger('click')
     await flushPromises()
 
-    expect(wrapper.get('.error').text()).toBe('Verbinden hat nicht geklappt. Schalte die Maus aus und wieder ein und versuch es nochmal.')
+    expect(wrapper.get('.error').text()).toBe('Das hat leider nicht geklappt. Schalte die Maus kurz aus und wieder ein, dann versuch es nochmal.')
     expect(wrapper.get('.details').text()).toBe('Details: chooser: boom')
     expect(wrapper.get('button').attributes('disabled')).toBeUndefined()
   })
@@ -116,7 +116,7 @@ describe('connectView', () => {
     await wrapper.get('button').trigger('click')
     await flushPromises()
 
-    expect(wrapper.get('.error').text()).toBe('Es läuft schon ein Verbindungsversuch. Warte kurz.')
+    expect(wrapper.get('.error').text()).toBe('Einen Moment, die Verbindung wird schon aufgebaut.')
     expect(wrapper.find('.details').exists()).toBe(false)
   })
 
@@ -132,7 +132,7 @@ describe('connectView', () => {
     release(workingDevice())
     await flushPromises()
 
-    expect(wrapper.get('.error').text()).toBe('Keine Maus ausgewählt. Tippe nochmal auf „Verbinden“ und wähle „pets“.')
+    expect(wrapper.get('.error').text()).toBe('Du hast keine Maus ausgewählt. Tipp nochmal auf „Verbinden“ und wähl „pets“ aus der Liste.')
   })
 
   it('clears the error on the next attempt', async () => {
