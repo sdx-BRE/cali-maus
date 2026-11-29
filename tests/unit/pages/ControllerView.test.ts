@@ -3,7 +3,6 @@ import type { MouseBluetooth, MouseCharacteristic, MouseGatt } from '@/ble/mouse
 import type { SettingsStorage } from '@/settings/controller-settings'
 import { none, some } from '@cat-racer/shared'
 import { flushPromises, mount } from '@vue/test-utils'
-import { SliderRoot } from 'reka-ui'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { DIRECTION } from '@/ble/mouse-protocol'
@@ -93,24 +92,15 @@ describe('controllerView', () => {
     resetAppearanceForTesting()
   })
 
-  it('shows the pad, the speed slider and the connection chip', async () => {
+  it('shows the pad and the connection chip without a speed slider', async () => {
     const { wrapper } = await mountController()
 
     expect(wrapper.find('.direction-pad').exists()).toBe(true)
-    expect(wrapper.find('.speed-input').exists()).toBe(true)
-    expect(wrapper.get('.speed-value').text()).toBe(String(useMouse().settings.value.speed))
+    expect(wrapper.find('.speed-input').exists()).toBe(false)
+    expect(wrapper.find('.speed-value').exists()).toBe(false)
     expect(wrapper.find('.banner').exists()).toBe(false)
     expect(wrapper.get('.connection-chip').attributes('href')).toBe('/connection')
     expect(wrapper.get('.connection-chip').text()).toBe('Verbunden')
-  })
-
-  it('stores the speed from the slider', async () => {
-    const { wrapper } = await mountController()
-
-    wrapper.getComponent(SliderRoot).vm.$emit('update:modelValue', [20])
-    await flushPromises()
-
-    expect(useMouse().settings.value.speed).toBe(20)
   })
 
   it('gives the pad the stored layout', async () => {

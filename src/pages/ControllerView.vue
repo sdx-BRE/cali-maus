@@ -24,39 +24,6 @@
       </header>
     </div>
 
-    <div class="speed flex flex-col gap-4 rounded-panel border border-line bg-surface p-5 lg:col-start-2 lg:row-start-2">
-      <div class="flex items-baseline justify-between gap-4">
-        <span
-          id="speed-label"
-          class="text-xl text-ink"
-        >
-          {{ t('controller.speed') }}
-        </span>
-        <output
-          class="speed-value font-display text-4xl font-semibold text-accent tabular-nums"
-          aria-labelledby="speed-label"
-        >
-          {{ settings.speed }}
-        </output>
-      </div>
-      <SliderRoot
-        class="speed-input relative flex h-11 w-full touch-none items-center select-none"
-        :model-value="[settings.speed]"
-        :min="SPEED_MIN"
-        :max="SPEED_MAX"
-        :step="1"
-        @update:model-value="onSpeed"
-      >
-        <SliderTrack class="relative h-3 grow rounded-full bg-line">
-          <SliderRange class="absolute h-full rounded-full bg-accent" />
-        </SliderTrack>
-        <SliderThumb
-          class="block size-7 cursor-grab rounded-full border-4 border-accent bg-surface outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-110 active:cursor-grabbing motion-safe:transition-transform"
-          :aria-label="t('controller.speed')"
-        />
-      </SliderRoot>
-    </div>
-
     <div class="bottom mt-auto flex flex-col gap-6 lg:contents">
       <LogTicker
         v-if="settings.debug"
@@ -82,12 +49,9 @@
 
 <script setup lang="ts">
 import type { DirectionSource } from '@/controller/direction'
-import { wrapOption } from '@cat-racer/shared'
-import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { SPEED_MAX, SPEED_MIN } from '@/ble/mouse-protocol'
 import BottomSheet from '@/components/BottomSheet.vue'
 import ConnectionChip from '@/components/ConnectionChip.vue'
 import DebugPanel from '@/components/DebugPanel.vue'
@@ -127,13 +91,6 @@ const direction = computed(() => combineSources(padDirection.value, keyboard.dir
 
 useDriveLoop({ direction: () => direction.value })
 useWakeLock()
-
-function onSpeed(value: number[] | undefined): void {
-  // Reka emits `undefined` when the slider has no value.
-  const speed = wrapOption(value?.[0])
-  if (speed.exist)
-    mouse.updateSettings({ speed: speed.value })
-}
 
 async function onCancel(): Promise<void> {
   mouse.disconnect()

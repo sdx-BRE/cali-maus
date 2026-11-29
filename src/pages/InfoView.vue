@@ -82,8 +82,8 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { REPOSITORY_URL } from '@/repository'
 
-const REPOSITORY_URL = 'https://github.com/sdx-BRE/cali-maus'
 const steps = [1, 2, 3, 4]
 
 const { t } = useI18n()
