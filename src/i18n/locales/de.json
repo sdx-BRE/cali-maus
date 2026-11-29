@@ -29,11 +29,7 @@
     "speed": "Geschwindigkeit"
   },
   "pad": {
-    "label": "Richtungspad",
-    "forward": "Vorwärts",
-    "left": "Links",
-    "right": "Rechts",
-    "back": "Rückwärts"
+    "label": "Richtungspad"
   },
   "connection": {
     "title": "Verbindung",

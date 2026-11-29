@@ -6,15 +6,29 @@ import { DIRECTION } from '@/ble/mouse-protocol'
 import DirectionPad from '@/components/DirectionPad.vue'
 import { setLocale } from '@/i18n'
 
-const LAYOUTS = ['cross', 'paw'] as const
+// The pad is 300 × 300 at the origin in these tests, so its centre is (150, 150).
+const CENTRE = 150
+const RECT = { left: 0, top: 0, width: 300, height: 300, right: 300, bottom: 300, x: 0, y: 0 }
+
+function mountPad(layout?: 'cross' | 'paw'): VueWrapper {
+  const wrapper = mount(DirectionPad, { props: { layout } })
+  wrapper.get('.direction-pad').element.getBoundingClientRect = () => ({ ...RECT, toJSON: () => RECT })
+  return wrapper
+}
 
 function lastValue(wrapper: VueWrapper): unknown {
   const events = wrapper.emitted('update:modelValue') ?? []
   return events.at(-1)?.[0]
 }
 
-async function press(wrapper: VueWrapper, direction: string, pointerId = 1): Promise<void> {
-  await wrapper.get(`[data-direction="${direction}"]`).trigger('pointerdown', { pointerId })
+// Finger positions as an offset from the centre of the pad.
+const UP = [0, -100] as const
+const DOWN = [0, 100] as const
+const LEFT = [-100, 0] as const
+const RIGHT = [100, 0] as const
+
+async function touch(wrapper: VueWrapper, event: string, [dx, dy]: readonly [number, number], pointerId = 1): Promise<void> {
+  await wrapper.trigger(event, { pointerId, clientX: CENTRE + dx, clientY: CENTRE + dy })
 }
 
 describe('directionPad', () => {
@@ -22,92 +36,111 @@ describe('directionPad', () => {
     await setLocale('de', { storage: none() })
   })
 
-  it('labels the pad and its buttons in English after switching locale', async () => {
+  it('labels the pad as a group in English after switching locale', async () => {
     await setLocale('en', { storage: none() })
-    const wrapper = mount(DirectionPad)
-    expect(wrapper.get('.direction-pad').attributes('aria-label')).toBe('Direction pad')
-    const labels = wrapper.findAll('button').map(button => button.attributes('aria-label'))
-    expect(labels).toEqual(['Forward', 'Left', 'Right', 'Back'])
+    const wrapper = mountPad()
+    expect(wrapper.attributes('aria-label')).toBe('Direction pad')
+    expect(wrapper.attributes('role')).toBe('group')
   })
 
-  it('renders 4 labelled buttons for the basic directions', () => {
-    const wrapper = mount(DirectionPad)
-    const labels = wrapper.findAll('button').map(button => [button.attributes('data-direction'), button.attributes('aria-label')])
-    expect(labels).toEqual([
-      ['forward', 'Vorwärts'],
-      ['left', 'Links'],
-      ['right', 'Rechts'],
-      ['back', 'Rückwärts'],
-    ])
+  it('has no buttons, four hidden sectors and a hidden centre of at most 64 px', () => {
+    const wrapper = mountPad()
+    expect(wrapper.findAll('button')).toHaveLength(0)
+    const sectors = wrapper.findAll('.pad-sector')
+    expect(sectors.map(sector => sector.attributes('data-direction'))).toEqual(['forward', 'left', 'right', 'back'])
+    expect(sectors.every(sector => sector.attributes('aria-hidden') === 'true')).toBe(true)
+    const centre = wrapper.get('.pad-paw')
+    expect(centre.attributes('aria-hidden')).toBe('true')
+    expect(centre.classes()).toContain('size-16')
   })
 
-  it('shows a decorative paw in the centre that is hidden from assistive tech and not a button', () => {
-    const wrapper = mount(DirectionPad)
-    const paw = wrapper.get('.pad-paw')
-    expect(paw.attributes('aria-hidden')).toBe('true')
-    expect(paw.element.tagName).not.toBe('BUTTON')
-    expect(wrapper.findAll('button')).toHaveLength(4)
+  it('is a square of up to 340 px', () => {
+    expect(mountPad().classes()).toEqual(expect.arrayContaining(['aspect-square', 'w-full', 'max-w-[340px]', 'touch-none', 'select-none']))
   })
 
-  it('sets data-layout to cross by default and to paw when passed', () => {
-    expect(mount(DirectionPad).get('.direction-pad').attributes('data-layout')).toBe('cross')
-    const paw = mount(DirectionPad, { props: { layout: 'paw' } })
-    expect(paw.get('.direction-pad').attributes('data-layout')).toBe('paw')
+  it('sets data-layout to cross by default', () => {
+    expect(mountPad().attributes('data-layout')).toBe('cross')
   })
 
-  it.each(LAYOUTS)('holds a direction on pointerdown and releases on pointerup (%s)', async (layout) => {
-    const wrapper = mount(DirectionPad, { props: { layout } })
-    await press(wrapper, 'forward')
-    expect(lastValue(wrapper)).toBe(DIRECTION.forward)
-    expect(wrapper.get('[data-direction="forward"]').classes()).toContain('held')
-    await wrapper.get('[data-direction="forward"]').trigger('pointerup', { pointerId: 1 })
-    expect(lastValue(wrapper)).toBe(DIRECTION.stop)
-    expect(wrapper.get('[data-direction="forward"]').classes()).not.toContain('held')
+  it.each([
+    ['forward', UP, DIRECTION.forward],
+    ['left', LEFT, DIRECTION.left],
+    ['right', RIGHT, DIRECTION.right],
+    ['back', DOWN, DIRECTION.back],
+  ] as const)('drives %s from a finger on that side and lights its sector', async (direction, offset, bit) => {
+    const wrapper = mountPad()
+    await touch(wrapper, 'pointerdown', offset)
+    expect(lastValue(wrapper)).toBe(bit)
+    expect(wrapper.get(`[data-direction="${direction}"]`).classes()).toContain('held')
+    expect(wrapper.findAll('.held')).toHaveLength(1)
   })
 
-  it.each(LAYOUTS)('releases on pointercancel and lostpointercapture (%s)', async (layout) => {
-    const wrapper = mount(DirectionPad, { props: { layout } })
-    await press(wrapper, 'left')
-    await wrapper.get('[data-direction="left"]').trigger('pointercancel', { pointerId: 1 })
-    expect(lastValue(wrapper)).toBe(DIRECTION.stop)
-    await press(wrapper, 'right', 2)
+  it('follows a finger that moves between sectors', async () => {
+    const wrapper = mountPad()
+    await touch(wrapper, 'pointerdown', UP)
+    await touch(wrapper, 'pointermove', RIGHT)
     expect(lastValue(wrapper)).toBe(DIRECTION.right)
-    await wrapper.get('[data-direction="right"]').trigger('lostpointercapture', { pointerId: 2 })
-    expect(lastValue(wrapper)).toBe(DIRECTION.stop)
-  })
-
-  it.each(LAYOUTS)('ignores a release of an unknown pointer (%s)', async (layout) => {
-    const wrapper = mount(DirectionPad, { props: { layout } })
-    await press(wrapper, 'back')
-    await wrapper.get('[data-direction="back"]').trigger('pointerup', { pointerId: 9 })
+    await touch(wrapper, 'pointermove', DOWN)
     expect(lastValue(wrapper)).toBe(DIRECTION.back)
   })
 
-  it.each(LAYOUTS)('lets the newest of two held buttons drive (%s)', async (layout) => {
-    const wrapper = mount(DirectionPad, { props: { layout } })
-    await press(wrapper, 'forward', 1)
-    await press(wrapper, 'right', 2)
+  it('keeps driving when the finger slides far past the edge of the pad', async () => {
+    const wrapper = mountPad()
+    await touch(wrapper, 'pointerdown', UP)
+    await touch(wrapper, 'pointermove', [900, 40])
     expect(lastValue(wrapper)).toBe(DIRECTION.right)
-    await wrapper.get('[data-direction="right"]').trigger('pointerup', { pointerId: 2 })
+    await touch(wrapper, 'pointermove', [-30, -2000])
     expect(lastValue(wrapper)).toBe(DIRECTION.forward)
   })
 
-  it('draws the paw layout with a non-interactive centre pad and four keys that keep their directions', () => {
-    const wrapper = mount(DirectionPad, { props: { layout: 'paw' } })
-    const centre = wrapper.get('.pad-paw')
-    expect(centre.attributes('aria-hidden')).toBe('true')
-    expect(centre.element.tagName).not.toBe('BUTTON')
-    const directions = wrapper.findAll('button').map(button => button.attributes('data-direction'))
-    expect(directions).toEqual(['forward', 'left', 'right', 'back'])
+  it('drives nothing in the stop circle, also when the finger starts there', async () => {
+    const wrapper = mountPad()
+    await touch(wrapper, 'pointerdown', [3, -3])
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(wrapper.findAll('.held')).toHaveLength(0)
+    await touch(wrapper, 'pointermove', LEFT)
+    expect(lastValue(wrapper)).toBe(DIRECTION.left)
+    await touch(wrapper, 'pointermove', [-4, 4])
+    expect(lastValue(wrapper)).toBe(DIRECTION.stop)
+    expect(wrapper.findAll('.held')).toHaveLength(0)
   })
 
-  it('draws the paw cluster only for the paw layout and the cross otherwise', () => {
-    const cross = mount(DirectionPad)
-    expect(cross.get('.direction-pad').classes()).toContain('w-[276px]')
-    expect(cross.get('.pad-paw').find('svg').exists()).toBe(true)
+  it('ignores moves of a finger that is not on the pad', async () => {
+    const wrapper = mountPad()
+    await touch(wrapper, 'pointermove', UP)
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
 
-    const paw = mount(DirectionPad, { props: { layout: 'paw' } })
-    expect(paw.get('.direction-pad').classes()).toContain('w-[292px]')
-    expect(paw.get('.pad-paw').find('svg').exists()).toBe(false)
+  it.each(['pointerup', 'pointercancel', 'lostpointercapture'])('releases on %s', async (event) => {
+    const wrapper = mountPad()
+    await touch(wrapper, 'pointerdown', UP)
+    await touch(wrapper, event, UP)
+    expect(lastValue(wrapper)).toBe(DIRECTION.stop)
+    expect(wrapper.findAll('.held')).toHaveLength(0)
+  })
+
+  it('ignores a release of an unknown pointer', async () => {
+    const wrapper = mountPad()
+    await touch(wrapper, 'pointerdown', DOWN)
+    await touch(wrapper, 'pointerup', DOWN, 9)
+    expect(lastValue(wrapper)).toBe(DIRECTION.back)
+  })
+
+  it('lets the newest of two fingers drive and falls back when it lifts', async () => {
+    const wrapper = mountPad()
+    await touch(wrapper, 'pointerdown', UP, 1)
+    await touch(wrapper, 'pointerdown', RIGHT, 2)
+    expect(lastValue(wrapper)).toBe(DIRECTION.right)
+    await touch(wrapper, 'pointerup', RIGHT, 2)
+    expect(lastValue(wrapper)).toBe(DIRECTION.forward)
+  })
+
+  it('lets an older finger drive while the newest one is in the stop circle', async () => {
+    const wrapper = mountPad()
+    await touch(wrapper, 'pointerdown', UP, 1)
+    await touch(wrapper, 'pointerdown', [0, 0], 2)
+    expect(lastValue(wrapper)).toBe(DIRECTION.forward)
+    await touch(wrapper, 'pointermove', LEFT, 2)
+    expect(lastValue(wrapper)).toBe(DIRECTION.left)
   })
 })

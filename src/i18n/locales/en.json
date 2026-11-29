@@ -29,11 +29,7 @@
     "speed": "Speed"
   },
   "pad": {
-    "label": "Direction pad",
-    "forward": "Forward",
-    "left": "Left",
-    "right": "Right",
-    "back": "Back"
+    "label": "Direction pad"
   },
   "connection": {
     "title": "Connection",
