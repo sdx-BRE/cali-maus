@@ -161,6 +161,15 @@ describe('directionPad', () => {
     expect(lastValue(wrapper)).toBe(DIRECTION.forward)
   })
 
+  it('keeps the press order of a finger that passes through the stop circle', async () => {
+    const wrapper = mountPad()
+    await touch(wrapper, 'pointerdown', UP, 1)
+    await touch(wrapper, 'pointerdown', RIGHT, 2)
+    await touch(wrapper, 'pointermove', [0, 0], 1)
+    await touch(wrapper, 'pointermove', UP, 1)
+    expect(lastValue(wrapper)).toBe(DIRECTION.right)
+  })
+
   it('lets an older finger drive while the newest one is in the stop circle', async () => {
     const wrapper = mountPad()
     await touch(wrapper, 'pointerdown', UP, 1)
