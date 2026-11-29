@@ -38,13 +38,14 @@
       <path d="M12 19V5M5 12l7-7 7 7" />
     </svg>
     <div
-      class="pad-paw pointer-events-none absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-line text-line"
+      class="pad-paw pointer-events-none absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-line text-line"
       :class="isPaw ? 'rounded-[46%_46%_50%_50%/42%_42%_58%_58%] bg-line/30' : 'rounded-full bg-bg'"
+      :style="{ width: STOP_DIAMETER, height: STOP_DIAMETER }"
       aria-hidden="true"
     >
       <svg
         v-if="!isPaw"
-        class="size-10"
+        class="size-6"
         viewBox="0 0 64 64"
         fill="currentColor"
       >
@@ -90,7 +91,7 @@ import type { PadLayout } from '@/settings/appearance-settings'
 import { none, wrapOption } from '@cat-racer/shared'
 import { computed, shallowRef, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { padSector, resolveDirection } from '@/controller/direction'
+import { PAD_STOP_RADIUS, padSector, resolveDirection } from '@/controller/direction'
 
 interface Sector {
   direction: HeldDirection
@@ -107,6 +108,9 @@ const { layout = 'cross' } = defineProps<{
 }>()
 
 const isPaw = computed(() => layout === 'paw')
+
+// The centre is drawn exactly as large as the stop circle, so a finger on it drives nothing.
+const STOP_DIAMETER = `${PAD_STOP_RADIUS * 2}px`
 
 function bean(left: number, top: number, width: number, height: number): Record<string, string> {
   return { left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }

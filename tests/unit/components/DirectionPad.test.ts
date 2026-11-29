@@ -4,11 +4,14 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { DIRECTION } from '@/ble/mouse-protocol'
 import DirectionPad from '@/components/DirectionPad.vue'
+import { PAD_STOP_RADIUS } from '@/controller/direction'
 import { setLocale } from '@/i18n'
 
 // The pad is 300 × 300 at the origin in these tests, so its centre is (150, 150).
 const LAYOUTS = ['cross', 'paw'] as const
 const CENTRE = 150
+// The centre is drawn as large as the stop circle and stays within the 64 px bound.
+const STOP_DIAMETER = 2 * PAD_STOP_RADIUS
 const RECT = { left: 0, top: 0, width: 300, height: 300, right: 300, bottom: 300, x: 0, y: 0 }
 
 function mountPad(layout?: 'cross' | 'paw'): VueWrapper {
@@ -52,7 +55,17 @@ describe('directionPad', () => {
     expect(sectors.every(sector => sector.attributes('aria-hidden') === 'true')).toBe(true)
     const centre = wrapper.get('.pad-paw')
     expect(centre.attributes('aria-hidden')).toBe('true')
-    expect(centre.classes()).toContain('size-16')
+    expect(centre.attributes('style')).toContain(`width: ${STOP_DIAMETER}px`)
+    expect(centre.attributes('style')).toContain(`height: ${STOP_DIAMETER}px`)
+    expect(STOP_DIAMETER).toBeLessThanOrEqual(64)
+  })
+
+  it('drives nothing on the drawn centre and drives just past its edge', async () => {
+    const wrapper = mountPad()
+    await touch(wrapper, 'pointerdown', [0, -(STOP_DIAMETER / 2 - 1)])
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    await touch(wrapper, 'pointermove', [0, -(STOP_DIAMETER / 2 + 1)])
+    expect(lastValue(wrapper)).toBe(DIRECTION.forward)
   })
 
   it('is a square of up to 340 px', () => {
@@ -66,7 +79,7 @@ describe('directionPad', () => {
     expect(wrapper.findAll('.pad-sector').every(sector => sector.classes().includes('rounded-full'))).toBe(true)
     const centre = wrapper.get('.pad-paw')
     expect(centre.attributes('aria-hidden')).toBe('true')
-    expect(centre.classes()).toContain('size-16')
+    expect(centre.attributes('style')).toContain(`width: ${STOP_DIAMETER}px`)
     expect(centre.find('svg').exists()).toBe(false)
     expect(wrapper.classes()).toContain('max-w-[340px]')
   })
