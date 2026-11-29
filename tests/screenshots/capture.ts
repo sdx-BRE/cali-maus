@@ -1,4 +1,4 @@
-import type { PadLayout, PaletteId } from '../../src/settings/appearance-settings-types.ts'
+import type { AppearanceMode, PadLayout, PaletteId } from '../../src/settings/appearance-settings-types.ts'
 import { mkdir } from 'node:fs/promises'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
@@ -7,10 +7,15 @@ import { createServer } from 'vite'
 
 import { PALETTE_IDS } from '../../src/settings/appearance-settings-types.ts'
 
-interface Shot {
-  file: string
+interface Look {
+  name: string
   palette: PaletteId
   padLayout: PadLayout
+}
+
+interface Shot extends Look {
+  file: string
+  mode: AppearanceMode
 }
 
 interface FakeMouseIds {
@@ -41,11 +46,17 @@ const MOUSE_DEVICE_NAME = 'pets'
 const OUTPUT_DIR = fileURLToPath(new URL('../../docs/images/', import.meta.url))
 const ROOT_DIR = fileURLToPath(new URL('../../', import.meta.url))
 
-const shots: Shot[] = [
-  { file: 'pad-cross.png', palette: 'katzenminze', padLayout: 'cross' },
-  { file: 'pad-paw.png', palette: 'katzenminze', padLayout: 'paw' },
-  ...PALETTE_IDS.map((palette): Shot => ({ file: `palette-${palette}.png`, palette, padLayout: 'cross' })),
+const looks: Look[] = [
+  { name: 'pad-cross', palette: 'katzenminze', padLayout: 'cross' },
+  { name: 'pad-paw', palette: 'katzenminze', padLayout: 'paw' },
+  ...PALETTE_IDS.map((palette): Look => ({ name: `palette-${palette}`, palette, padLayout: 'cross' })),
 ]
+
+// Light shots keep the plain name, dark shots get a `-dark` suffix.
+const shots: Shot[] = looks.flatMap((look): Shot[] => [
+  { ...look, mode: 'light', file: `${look.name}.png` },
+  { ...look, mode: 'dark', file: `${look.name}-dark.png` },
+])
 
 // Runs in the page before any app script: a mouse that accepts every connect, write and notification.
 function installFakeMouse({ ids, name }: FakeMouseOptions): void {
@@ -102,11 +113,11 @@ async function capture(baseUrl: string): Promise<void> {
       try {
         await context.addInitScript(installFakeMouse, { ids: MOUSE_IDS, name: MOUSE_DEVICE_NAME })
         await context.addInitScript(
-          ({ palette, padLayout }) => {
+          ({ mode, palette, padLayout }) => {
             localStorage.setItem('cat-racer.locale', 'en')
-            localStorage.setItem('cat-racer.appearance', JSON.stringify({ mode: 'light', palette, padLayout }))
+            localStorage.setItem('cat-racer.appearance', JSON.stringify({ mode, palette, padLayout }))
           },
-          { palette: shot.palette, padLayout: shot.padLayout },
+          { mode: shot.mode, palette: shot.palette, padLayout: shot.padLayout },
         )
         const page = await context.newPage()
         await page.goto(baseUrl)
