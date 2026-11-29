@@ -1,7 +1,7 @@
 ---
 date: 2026-11-29
 ticket: none
-slice: open
+slice: done
 ---
 
 # Brand CaliMaus
@@ -53,15 +53,17 @@ Depends on slice `005-product-showcase.md` (all six tasks): its README, `Showcas
 
 ## Tasks
 ### Section A: brand-assets — the logo, favicon, app icons, manifest and header the reviewer can see
-- [ ] 1. `.`: icon script and `icons` script in `package.json` (files: `tests/brand/render-icons.ts`, `package.json`) — done when: `pnpm icons` exits 0 and writes the six files of Decisions, `file public/favicon.ico` reports 3 icons (16, 32, 48), checks `task` pass on the script (generated files not committed in this task)
-- [ ] 2. `.`: generate and commit the icon files and the social preview (files: `public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `docs/images/social-preview.png`) — done when: `pnpm icons` ran and the six files are committed; review point: the icons and the social preview
-- [ ] 3. `.`: manifest and the head of `index.html` (files: `public/manifest.webmanifest`, `index.html`) — done when: the manifest is valid JSON with the fields of Decisions, `pnpm build-only --base=/cali-maus/` writes `dist/index.html` with `/cali-maus/` before every icon and manifest link and title `CaliMaus`, checks `task` pass
-- [ ] 4. `.`: header shows the logo alone, key `header.logo` replaces `header.wordmark` in both locales (files: `src/components/AppHeader.vue`, `src/i18n/locales/de.json`, `src/i18n/locales/en.json`, `tests/unit/components/AppHeader.test.ts`) — done when: the header test finds the logo `img` with `alt` "CaliMaus" and no wordmark text, the locale test passes, checks `task` pass; review point: the header at 390 px and 1280 px in `pnpm dev`, light and dark
+MR .: https://github.com/sdx-BRE/cat-racer/pull/26
+- [x] 1. `.`: icon script and `icons` script in `package.json` (files: `tests/brand/render-icons.ts`, `package.json`) — done when: `pnpm icons` exits 0 and writes the six files of Decisions, `file public/favicon.ico` reports 3 icons (16, 32, 48), checks `task` pass on the script (generated files not committed in this task)
+- [x] 2. `.`: generate and commit the icon files and the social preview (files: `public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `docs/images/social-preview.png`) — done when: `pnpm icons` ran and the six files are committed; review point: the icons and the social preview
+- [x] 3. `.`: manifest and the head of `index.html` (files: `public/manifest.webmanifest`, `index.html`) — done when: the manifest is valid JSON with the fields of Decisions, `pnpm build-only --base=/cali-maus/` writes `dist/index.html` with `/cali-maus/` before every icon and manifest link and title `CaliMaus`, checks `task` pass
+- [x] 4. `.`: header shows the logo alone, key `header.logo` replaces `header.wordmark` in both locales (files: `src/components/AppHeader.vue`, `src/i18n/locales/de.json`, `src/i18n/locales/en.json`, `tests/unit/components/AppHeader.test.ts`) — done when: the header test finds the logo `img` with `alt` "CaliMaus" and no wordmark text, the locale test passes, checks `task` pass; review point: the header at 390 px and 1280 px in `pnpm dev`, light and dark
 
 ### Section B: rename — every visible "Cat Racer" and `cat-racer` URL becomes CaliMaus / `cali-maus`
-- [ ] 5. `.`: rename the app name in `connect.title`, `info.title`, `info.what`, `showcase.title` and `showcase.story` (files: `src/i18n/locales/de.json`, `src/i18n/locales/en.json`, `tests/unit/pages/ConnectView.test.ts`, `tests/unit/pages/InfoView.test.ts`) — done when: `grep -rn "Cat Racer" src` prints nothing, the locale, ConnectView and InfoView tests pass, checks `task` pass
-- [ ] 6. `.`: Info page section "Why CaliMaus?" with the name sentence, and `REPOSITORY_URL` → `https://github.com/sdx-BRE/cali-maus` (files: `src/pages/InfoView.vue`, `src/i18n/locales/de.json`, `src/i18n/locales/en.json`, `tests/unit/pages/InfoView.test.ts`) — done when: the InfoView test finds the section text and the new repository `href`, checks `task` pass; review point: the sentence in both languages
-- [ ] 7. `.`: `ShowcaseCard` `REPOSITORY_URL` → `https://github.com/sdx-BRE/cali-maus` (files: `src/components/ShowcaseCard.vue`, `tests/unit/components/ShowcaseCard.test.ts`) — done when: the card test checks the new `href`, `grep -rn "sdx-BRE/cat-racer" src tests` prints nothing, checks `task` pass
-- [ ] 8. `.`: re-run `pnpm screenshots` and commit the new screenshots (files: `docs/images/pad-cross.png`, `docs/images/pad-paw.png`, `docs/images/palette-*.png`) — done when: the six files are regenerated and committed; review point: the logo in the screenshots' header
-- [ ] 9. `.`: README to CaliMaus as in Decisions (files: `README.md`) — done when: `grep -n "Cat Racer\|sdx-bre.github.io/cat-racer\|sdx-BRE/cat-racer\|/cat-racer/" README.md` prints nothing, every image path in `README.md` exists; review point: the README on GitHub
-- [ ] 10. `.`: deploy base path `--base=/cali-maus/` (files: `.github/workflows/deploy-pages.yml`) — done when: the workflow line reads `pnpm build-only --base=/cali-maus/`, checks `section` pass
+MR .: https://github.com/sdx-BRE/cat-racer/pull/27
+- [x] 5. `.`: rename the app name in `connect.title`, `info.title`, `info.what`, `showcase.title` and `showcase.story` (files: `src/i18n/locales/de.json`, `src/i18n/locales/en.json`, `tests/unit/pages/ConnectView.test.ts`, `tests/unit/pages/InfoView.test.ts`) — done when: `grep -rn "Cat Racer" src` prints nothing, the locale, ConnectView and InfoView tests pass, checks `task` pass
+- [x] 6. `.`: Info page section "Why CaliMaus?" with the name sentence, and `REPOSITORY_URL` → `https://github.com/sdx-BRE/cali-maus` (files: `src/pages/InfoView.vue`, `src/i18n/locales/de.json`, `src/i18n/locales/en.json`, `tests/unit/pages/InfoView.test.ts`) — done when: the InfoView test finds the section text and the new repository `href`, checks `task` pass; review point: the sentence in both languages
+- [x] 7. `.`: `ShowcaseCard` `REPOSITORY_URL` → `https://github.com/sdx-BRE/cali-maus` (files: `src/components/ShowcaseCard.vue`, `tests/unit/components/ShowcaseCard.test.ts`) — done when: the card test checks the new `href`, `grep -rn "sdx-BRE/cat-racer" src tests` prints nothing, checks `task` pass
+- [x] 8. `.`: re-run `pnpm screenshots` and commit the new screenshots (files: `docs/images/pad-cross.png`, `docs/images/pad-paw.png`, `docs/images/palette-*.png`) — done when: the six files are regenerated and committed; review point: the logo in the screenshots' header
+- [x] 9. `.`: README to CaliMaus as in Decisions (files: `README.md`) — done when: `grep -n "Cat Racer\|sdx-bre.github.io/cat-racer\|sdx-BRE/cat-racer\|/cat-racer/" README.md` prints nothing, every image path in `README.md` exists; review point: the README on GitHub
+- [x] 10. `.`: deploy base path `--base=/cali-maus/` (files: `.github/workflows/deploy-pages.yml`) — done when: the workflow line reads `pnpm build-only --base=/cali-maus/`, checks `section` pass
