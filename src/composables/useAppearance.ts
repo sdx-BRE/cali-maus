@@ -1,6 +1,6 @@
 import type { Option, Result } from '@cat-racer/shared'
 import type { Ref } from 'vue'
-import type { AppearanceMode, AppearanceSettings, PaletteId } from '@/settings/appearance-settings'
+import type { AppearanceMode, AppearanceSettings, PadLayout, PaletteId } from '@/settings/appearance-settings'
 import type { SettingsStorage, SettingsStorageError } from '@/settings/controller-settings'
 import { none, some, wrapOption, wrapSafe } from '@cat-racer/shared'
 import { readonly, shallowRef } from 'vue'
@@ -14,6 +14,7 @@ export interface UseAppearance {
   // Applies the change at once; the answer says whether it was stored.
   setMode: (mode: AppearanceMode) => Result<void, SettingsStorageError>
   setPalette: (palette: PaletteId) => Result<void, SettingsStorageError>
+  setPadLayout: (padLayout: PadLayout) => Result<void, SettingsStorageError>
 }
 
 // The part of `MediaQueryList` the composable uses.
@@ -84,6 +85,7 @@ function buildAppearance(): UseAppearance {
     isDark: readonly(isDark),
     setMode: mode => persist({ ...settings.value, mode }),
     setPalette: palette => persist({ ...settings.value, palette }),
+    setPadLayout: padLayout => persist({ ...settings.value, padLayout }),
   }
 }
 

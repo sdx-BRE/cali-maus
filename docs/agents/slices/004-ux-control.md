@@ -1,7 +1,7 @@
 ---
 date: 2026-11-28
 ticket: none
-slice: open
+slice: done
 ---
 
 # UX control
@@ -17,7 +17,7 @@ Builds on slice `003-ui-ux.md` (done, merged into `main`).
 
 | Repo | Branch | Target | Umbrella MR |
 |---|---|---|---|
-| `.` | `feat/ux-control` | `main` | opened by slice-next |
+| `.` | `feat/ux-control` | `main` https://github.com/sdx-BRE/cat-racer/pull/18 |
 
 ## Flow
 1. **`BottomSheet`** (`src/components/BottomSheet.vue`, new): the one sheet component of the app, built on Reka `Drawer` (`DrawerRoot`, `DrawerPortal`, `DrawerOverlay`, `DrawerContent`, `DrawerHandle`, `DrawerTitle`, `DrawerClose`; present in `reka-ui` 2.12.0). It slides up from the bottom, has a grab handle, a title, a close button and a default slot, is opened and closed through `v-model:open`, and is dismissed by swiping down, the overlay or Escape. The settings and the debug panel both use it.
@@ -48,21 +48,24 @@ Out of scope: BLE protocol, drive loop, keyboard drive, routes, connect and conn
 
 ## Tasks
 ### Section A: pad-layout-setting — the stored pad layout choice and its texts
-- [ ] 1. `.`: glossary entries for Pad-Layout and Log-Ticker (files: `docs/agents/glossary.md`) — done when: both lines exist in the `**<word>**: <meaning>` format, naming code `padLayout` and `LogTicker`
-- [ ] 2. `.`: `padLayout` field in the appearance settings: `PAD_LAYOUTS`, `PadLayout`, `isPadLayout`, the field in `AppearanceSettings` and `isAppearanceSettings`, default and per-field fallback in the loader (files: `src/settings/appearance-settings-types.ts`, `src/settings/appearance-settings-guards.ts`, `src/settings/appearance-settings.ts`, `tests/unit/settings/appearance-settings-guards.test.ts`, `tests/unit/settings/appearance-settings.test.ts`) — done when: tests cover a valid stored `paw`, a missing field and an invalid value falling back to `cross` with the other fields kept, and they pass
-- [ ] 3. `.`: `setPadLayout` in `useAppearance` (files: `src/composables/useAppearance.ts`, `tests/unit/composables/useAppearance.test.ts`) — done when: a test sets `paw`, reads it back from `settings` and from storage, and passes
-- [ ] 4. `.`: the new i18n keys in English and German (files: `src/i18n/locales/en.json`, `src/i18n/locales/de.json`) — done when: `tests/unit/i18n/index.test.ts` passes (same keys in every locale)
+MR .: https://github.com/sdx-BRE/cat-racer/pull/19
+- [x] 1. `.`: glossary entries for Pad-Layout and Log-Ticker (files: `docs/agents/glossary.md`) — done when: both lines exist in the `**<word>**: <meaning>` format, naming code `padLayout` and `LogTicker`
+- [x] 2. `.`: `padLayout` field in the appearance settings: `PAD_LAYOUTS`, `PadLayout`, `isPadLayout`, the field in `AppearanceSettings` and `isAppearanceSettings`, default and per-field fallback in the loader (files: `src/settings/appearance-settings-types.ts`, `src/settings/appearance-settings-guards.ts`, `src/settings/appearance-settings.ts`, `tests/unit/settings/appearance-settings-guards.test.ts`, `tests/unit/settings/appearance-settings.test.ts`) — done when: tests cover a valid stored `paw`, a missing field and an invalid value falling back to `cross` with the other fields kept, and they pass
+- [x] 3. `.`: `setPadLayout` in `useAppearance` (files: `src/composables/useAppearance.ts`, `tests/unit/composables/useAppearance.test.ts`) — done when: a test sets `paw`, reads it back from `settings` and from storage, and passes
+- [x] 4. `.`: the new i18n keys in English and German (files: `src/i18n/locales/en.json`, `src/i18n/locales/de.json`) — done when: `tests/unit/i18n/index.test.ts` passes (same keys in every locale)
 
 ### Section B: bottom-sheet — settings in a bottom sheet with pad layout and debug
-- [ ] 5. `.`: `BottomSheet` component on Reka Drawer (files: `src/components/BottomSheet.vue`, `tests/unit/components/BottomSheet.test.ts`) — done when: tests for open/close through `v-model:open`, title rendering, slot content and the close button pass; review point (look and swipe on the phone)
-- [ ] 6. `.`: `SettingsDialog` content inside `BottomSheet` instead of Reka Dialog, palette and language unchanged (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: the existing palette and language tests pass against the sheet and `AppHeader` tests still pass
-- [ ] 7. `.`: pad layout tiles (Reka RadioGroup, cross and paw with a small inline SVG each) in the settings sheet calling `setPadLayout` (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: a test selects `paw` and sees `useAppearance().settings.value.padLayout === 'paw'`; review point
-- [ ] 8. `.`: debug switch in the settings sheet bound to `useMouse` settings (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: a test toggles `.debug-input` in the sheet and sees `useMouse().settings.value.debug` flip both ways
+MR .: https://github.com/sdx-BRE/cat-racer/pull/20
+- [x] 5. `.`: `BottomSheet` component on Reka Drawer (files: `src/components/BottomSheet.vue`, `tests/unit/components/BottomSheet.test.ts`) — done when: tests for open/close through `v-model:open`, title rendering, slot content and the close button pass; review point (look and swipe on the phone)
+- [x] 6. `.`: `SettingsDialog` content inside `BottomSheet` instead of Reka Dialog, palette and language unchanged (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: the existing palette and language tests pass against the sheet and `AppHeader` tests still pass
+- [x] 7. `.`: pad layout tiles (Reka RadioGroup, cross and paw with a small inline SVG each) in the settings sheet calling `setPadLayout` (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: a test selects `paw` and sees `useAppearance().settings.value.padLayout === 'paw'`; review point
+- [x] 8. `.`: debug switch in the settings sheet bound to `useMouse` settings (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`) — done when: a test toggles `.debug-input` in the sheet and sees `useMouse().settings.value.debug` flip both ways
 
 ### Section C: pad-at-the-bottom — compact pad, paw cluster, ticker and the new controller layout
-- [ ] 9. `.`: `DirectionPad` `layout` prop with the compact cross (fixed 88 px cells, 6 px gaps) and `data-layout` (files: `src/components/DirectionPad.vue`, `tests/unit/components/DirectionPad.test.ts`) — done when: existing pad behaviour tests pass and a test sees `data-layout="cross"` by default
-- [ ] 10. `.`: paw cluster layout of `DirectionPad` (files: `src/components/DirectionPad.vue`, `tests/unit/components/DirectionPad.test.ts`) — done when: with `layout="paw"` the four `.pad-button`s keep their directions and multi-touch behaviour in tests, the centre pad is `aria-hidden` and not a button; review point
-- [ ] 11. `.`: `LogTicker` component (files: `src/components/LogTicker.vue`, `tests/unit/components/LogTicker.test.ts`) — done when: tests show the newest entry, the empty text, and the `open` emit on click
-- [ ] 12. `.`: `DebugPanel` without its own card frame and title, for use inside the sheet (files: `src/components/DebugPanel.vue`, `tests/unit/components/DebugPanel.test.ts`) — done when: its log, clear and raw-send tests pass and no `h2` is rendered
-- [ ] 13. `.`: `main` in `App.vue` as a flex column so pages can fill the height (files: `src/App.vue`, `tests/unit/App.test.ts`) — done when: `App` tests pass and the other pages look unchanged in `pnpm dev`
-- [ ] 14. `.`: `ControllerView` phone layout with the pad at the bottom, `layout` from `useAppearance`, `LogTicker` and the debug sheet while debug is on, no debug switch container, desktop two columns kept (files: `src/pages/ControllerView.vue`, `tests/unit/pages/ControllerView.test.ts`) — done when: tests cover the pad getting the stored layout, the ticker present only with debug on, the ticker opening the sheet with `.debug-panel`, and no `.debug-input` on the page, and they pass; review point (iPhone 15 and SE in `pnpm dev`: pad bottom edge 16 px above the safe area)
+MR .: https://github.com/sdx-BRE/cat-racer/pull/21
+- [x] 9. `.`: `DirectionPad` `layout` prop with the compact cross (fixed 88 px cells, 6 px gaps) and `data-layout` (files: `src/components/DirectionPad.vue`, `tests/unit/components/DirectionPad.test.ts`) — done when: existing pad behaviour tests pass and a test sees `data-layout="cross"` by default
+- [x] 10. `.`: paw cluster layout of `DirectionPad` (files: `src/components/DirectionPad.vue`, `tests/unit/components/DirectionPad.test.ts`) — done when: with `layout="paw"` the four `.pad-button`s keep their directions and multi-touch behaviour in tests, the centre pad is `aria-hidden` and not a button; review point
+- [x] 11. `.`: `LogTicker` component (files: `src/components/LogTicker.vue`, `tests/unit/components/LogTicker.test.ts`) — done when: tests show the newest entry, the empty text, and the `open` emit on click
+- [x] 12. `.`: `DebugPanel` without its own card frame and title, for use inside the sheet (files: `src/components/DebugPanel.vue`, `tests/unit/components/DebugPanel.test.ts`) — done when: its log, clear and raw-send tests pass and no `h2` is rendered
+- [x] 13. `.`: `main` in `App.vue` as a flex column so pages can fill the height (files: `src/App.vue`, `tests/unit/App.test.ts`) — done when: `App` tests pass and the other pages look unchanged in `pnpm dev`
+- [x] 14. `.`: `ControllerView` phone layout with the pad at the bottom, `layout` from `useAppearance`, `LogTicker` and the debug sheet while debug is on, no debug switch container, desktop two columns kept (files: `src/pages/ControllerView.vue`, `tests/unit/pages/ControllerView.test.ts`) — done when: tests cover the pad getting the stored layout, the ticker present only with debug on, the ticker opening the sheet with `.debug-panel`, and no `.debug-input` on the page, and they pass; review point (iPhone 15 and SE in `pnpm dev`: pad bottom edge 16 px above the safe area)

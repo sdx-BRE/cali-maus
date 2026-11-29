@@ -6,6 +6,8 @@ import { DIRECTION } from '@/ble/mouse-protocol'
 import DirectionPad from '@/components/DirectionPad.vue'
 import { setLocale } from '@/i18n'
 
+const LAYOUTS = ['cross', 'paw'] as const
+
 function lastValue(wrapper: VueWrapper): unknown {
   const events = wrapper.emitted('update:modelValue') ?? []
   return events.at(-1)?.[0]
@@ -47,8 +49,14 @@ describe('directionPad', () => {
     expect(wrapper.findAll('button')).toHaveLength(4)
   })
 
-  it('holds a direction on pointerdown and releases on pointerup', async () => {
-    const wrapper = mount(DirectionPad)
+  it('sets data-layout to cross by default and to paw when passed', () => {
+    expect(mount(DirectionPad).get('.direction-pad').attributes('data-layout')).toBe('cross')
+    const paw = mount(DirectionPad, { props: { layout: 'paw' } })
+    expect(paw.get('.direction-pad').attributes('data-layout')).toBe('paw')
+  })
+
+  it.each(LAYOUTS)('holds a direction on pointerdown and releases on pointerup (%s)', async (layout) => {
+    const wrapper = mount(DirectionPad, { props: { layout } })
     await press(wrapper, 'forward')
     expect(lastValue(wrapper)).toBe(DIRECTION.forward)
     expect(wrapper.get('[data-direction="forward"]').classes()).toContain('held')
@@ -57,8 +65,8 @@ describe('directionPad', () => {
     expect(wrapper.get('[data-direction="forward"]').classes()).not.toContain('held')
   })
 
-  it('releases on pointercancel and lostpointercapture', async () => {
-    const wrapper = mount(DirectionPad)
+  it.each(LAYOUTS)('releases on pointercancel and lostpointercapture (%s)', async (layout) => {
+    const wrapper = mount(DirectionPad, { props: { layout } })
     await press(wrapper, 'left')
     await wrapper.get('[data-direction="left"]').trigger('pointercancel', { pointerId: 1 })
     expect(lastValue(wrapper)).toBe(DIRECTION.stop)
@@ -68,19 +76,28 @@ describe('directionPad', () => {
     expect(lastValue(wrapper)).toBe(DIRECTION.stop)
   })
 
-  it('ignores a release of an unknown pointer', async () => {
-    const wrapper = mount(DirectionPad)
+  it.each(LAYOUTS)('ignores a release of an unknown pointer (%s)', async (layout) => {
+    const wrapper = mount(DirectionPad, { props: { layout } })
     await press(wrapper, 'back')
     await wrapper.get('[data-direction="back"]').trigger('pointerup', { pointerId: 9 })
     expect(lastValue(wrapper)).toBe(DIRECTION.back)
   })
 
-  it('lets the newest of two held buttons drive', async () => {
-    const wrapper = mount(DirectionPad)
+  it.each(LAYOUTS)('lets the newest of two held buttons drive (%s)', async (layout) => {
+    const wrapper = mount(DirectionPad, { props: { layout } })
     await press(wrapper, 'forward', 1)
     await press(wrapper, 'right', 2)
     expect(lastValue(wrapper)).toBe(DIRECTION.right)
     await wrapper.get('[data-direction="right"]').trigger('pointerup', { pointerId: 2 })
     expect(lastValue(wrapper)).toBe(DIRECTION.forward)
+  })
+
+  it('draws the paw layout with a non-interactive centre pad and four keys that keep their directions', () => {
+    const wrapper = mount(DirectionPad, { props: { layout: 'paw' } })
+    const centre = wrapper.get('.pad-paw')
+    expect(centre.attributes('aria-hidden')).toBe('true')
+    expect(centre.element.tagName).not.toBe('BUTTON')
+    const directions = wrapper.findAll('button').map(button => button.attributes('data-direction'))
+    expect(directions).toEqual(['forward', 'left', 'right', 'back'])
   })
 })

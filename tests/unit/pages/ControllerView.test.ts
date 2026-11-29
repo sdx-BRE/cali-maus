@@ -1,11 +1,12 @@
 import type { MouseBluetooth, MouseCharacteristic, MouseGatt } from '@/ble/mouse-connection'
 import type { SettingsStorage } from '@/settings/controller-settings'
-import { some } from '@cat-racer/shared'
+import { none, some } from '@cat-racer/shared'
 import { flushPromises, mount } from '@vue/test-utils'
 import { SliderRoot } from 'reka-ui'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { DIRECTION } from '@/ble/mouse-protocol'
+import { resetAppearanceForTesting, useAppearance } from '@/composables/useAppearance'
 import { resetMouseForTesting, useMouse } from '@/composables/useMouse'
 import ControllerView from '@/pages/ControllerView.vue'
 
@@ -70,17 +71,20 @@ async function mountController() {
     ],
   })
   await router.push({ name: 'controller' })
-  const wrapper = mount(ControllerView, { global: { plugins: [router] } })
+  const wrapper = mount(ControllerView, { global: { plugins: [router] }, attachTo: document.body })
   return { wrapper, router, device }
 }
 
 describe('controllerView', () => {
   beforeEach(() => {
     resetMouseForTesting()
+    resetAppearanceForTesting(some({ storage: some(storage), systemScheme: none() }))
   })
 
   afterEach(() => {
+    document.body.innerHTML = ''
     resetMouseForTesting()
+    resetAppearanceForTesting()
   })
 
   it('shows the pad, the speed slider and the connection chip', async () => {
@@ -103,16 +107,50 @@ describe('controllerView', () => {
     expect(useMouse().settings.value.speed).toBe(20)
   })
 
-  it('shows and hides the debug panel with the debug switch', async () => {
+  it('gives the pad the stored layout', async () => {
     const { wrapper } = await mountController()
+    expect(wrapper.get('.direction-pad').attributes('data-layout')).toBe('cross')
+
+    useAppearance().setPadLayout('paw')
+    await flushPromises()
+    expect(wrapper.get('.direction-pad').attributes('data-layout')).toBe('paw')
+  })
+
+  it('has no debug switch and shows the ticker only with debug on', async () => {
+    const { wrapper } = await mountController()
+    expect(wrapper.find('.debug-input').exists()).toBe(false)
+    expect(wrapper.find('.log-ticker').exists()).toBe(false)
+
+    useMouse().updateSettings({ debug: true })
+    await flushPromises()
+    expect(wrapper.find('.log-ticker').exists()).toBe(true)
+    expect(wrapper.find('.debug-input').exists()).toBe(false)
+    expect(wrapper.find('.debug-panel').exists()).toBe(false)
+  })
+
+  it('keeps the pad as the last element of the page', async () => {
+    const { wrapper } = await mountController()
+    useMouse().updateSettings({ debug: true })
+    await flushPromises()
+
+    expect(wrapper.get('.bottom').element.lastElementChild).toBe(wrapper.get('.direction-pad').element)
+  })
+
+  it('opens the debug panel in a sheet from the ticker and closes it when debug goes off', async () => {
+    const { wrapper } = await mountController()
+    useMouse().updateSettings({ debug: true })
+    await flushPromises()
+    expect(document.querySelector('.debug-panel')).toBeNull()
+
+    await wrapper.get('.log-ticker').trigger('click')
+    await flushPromises()
+    expect(document.querySelector('.bottom-sheet .debug-panel')).not.toBeNull()
     expect(wrapper.find('.debug-panel').exists()).toBe(false)
 
-    await wrapper.get('.debug-input').trigger('click')
-    expect(useMouse().settings.value.debug).toBe(true)
-    expect(wrapper.find('.debug-panel').exists()).toBe(true)
-
-    await wrapper.get('.debug-input').trigger('click')
-    expect(wrapper.find('.debug-panel').exists()).toBe(false)
+    useMouse().updateSettings({ debug: false })
+    await flushPromises()
+    expect(wrapper.find('.log-ticker').exists()).toBe(false)
+    expect(document.querySelector('.debug-panel')).toBeNull()
   })
 
   it('shows the reconnect banner while reconnecting and "Abbrechen" disconnects and leaves', async () => {

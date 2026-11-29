@@ -3,7 +3,8 @@ import { none, some } from '@cat-racer/shared'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import SettingsDialog from '@/components/SettingsDialog.vue'
-import { resetAppearanceForTesting } from '@/composables/useAppearance'
+import { resetAppearanceForTesting, useAppearance } from '@/composables/useAppearance'
+import { resetMouseForTesting, useMouse } from '@/composables/useMouse'
 import { setLocale } from '@/i18n'
 import { APPEARANCE_SETTINGS_KEY } from '@/settings/appearance-settings'
 
@@ -24,13 +25,14 @@ function memoryStorage(): SettingsStorage & { data: Map<string, string> } {
 async function setup(open = true) {
   const storage = memoryStorage()
   resetAppearanceForTesting(some({ storage: some(storage), systemScheme: none() }))
+  resetMouseForTesting(some({ bluetooth: none(), storage: some(memoryStorage()) }))
   const wrapper = mount(SettingsDialog, { attachTo: document.body, props: { open } })
   await flushPromises()
   return { storage, wrapper }
 }
 
 function dialog(): HTMLElement | null {
-  return document.body.querySelector('[role="dialog"]')
+  return document.body.querySelector('.bottom-sheet-content')
 }
 
 describe('settingsDialog', () => {
@@ -41,10 +43,11 @@ describe('settingsDialog', () => {
 
   afterEach(() => {
     resetAppearanceForTesting()
+    resetMouseForTesting()
     document.body.innerHTML = ''
   })
 
-  it('renders nothing while closed and the titled dialog once open', async () => {
+  it('renders nothing while closed and the titled sheet once open', async () => {
     const { wrapper } = await setup(false)
     expect(dialog()).toBeNull()
 
@@ -55,20 +58,48 @@ describe('settingsDialog', () => {
 
   it('shows the four palettes with the default selected', async () => {
     await setup()
-    const tiles = [...document.body.querySelectorAll('[role="radio"]')]
+    const tiles = [...document.body.querySelectorAll('.palette-tile')]
     expect(tiles.map(tile => tile.textContent.trim())).toEqual(['Katzenminze', 'Wollknäuel', 'Siam', 'Tigerkatze'])
     expect(tiles.map(tile => tile.getAttribute('data-state'))).toEqual(['checked', 'unchecked', 'unchecked', 'unchecked'])
   })
 
   it('applies and saves the chosen palette', async () => {
     const { storage } = await setup()
-    const tiles = document.body.querySelectorAll<HTMLElement>('[role="radio"]')
+    const tiles = document.body.querySelectorAll<HTMLElement>('.palette-tile')
     tiles[2]!.click()
     await flushPromises()
 
     expect(document.documentElement.dataset.palette).toBe('siam')
     expect(JSON.parse(storage.data.get(APPEARANCE_SETTINGS_KEY) ?? '{}')).toMatchObject({ palette: 'siam' })
     expect(tiles[2]!.getAttribute('data-state')).toBe('checked')
+  })
+
+  it('applies and saves the chosen pad layout', async () => {
+    const { storage } = await setup()
+    const tiles = document.body.querySelectorAll<HTMLElement>('.pad-layout-tile')
+    expect(tiles).toHaveLength(2)
+    expect(tiles[0]!.getAttribute('data-state')).toBe('checked')
+    tiles[1]!.click()
+    await flushPromises()
+
+    expect(useAppearance().settings.value.padLayout).toBe('paw')
+    expect(JSON.parse(storage.data.get(APPEARANCE_SETTINGS_KEY) ?? '{}')).toMatchObject({ padLayout: 'paw' })
+    expect(tiles[1]!.getAttribute('data-state')).toBe('checked')
+  })
+
+  it('switches the debug mode on and off', async () => {
+    await setup()
+    const toggle = document.body.querySelector<HTMLElement>('.debug-input')!
+    expect(useMouse().settings.value.debug).toBe(false)
+
+    toggle.click()
+    await flushPromises()
+    expect(useMouse().settings.value.debug).toBe(true)
+    expect(toggle.getAttribute('data-state')).toBe('checked')
+
+    toggle.click()
+    await flushPromises()
+    expect(useMouse().settings.value.debug).toBe(false)
   })
 
   it('switches the texts to English when English is chosen', async () => {
