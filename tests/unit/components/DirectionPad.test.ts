@@ -100,4 +100,14 @@ describe('directionPad', () => {
     const directions = wrapper.findAll('button').map(button => button.attributes('data-direction'))
     expect(directions).toEqual(['forward', 'left', 'right', 'back'])
   })
+
+  it('draws the paw cluster only for the paw layout and the cross otherwise', () => {
+    const cross = mount(DirectionPad)
+    expect(cross.get('.direction-pad').classes()).toContain('w-[276px]')
+    expect(cross.get('.pad-paw').find('svg').exists()).toBe(true)
+
+    const paw = mount(DirectionPad, { props: { layout: 'paw' } })
+    expect(paw.get('.direction-pad').classes()).toContain('w-[292px]')
+    expect(paw.get('.pad-paw').find('svg').exists()).toBe(false)
+  })
 })
