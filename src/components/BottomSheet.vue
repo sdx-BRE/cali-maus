@@ -2,10 +2,7 @@
   <DrawerRoot v-model:open="open">
     <DrawerPortal>
       <DrawerOverlay class="bottom-sheet-overlay fixed inset-0 z-40 bg-black/50" />
-      <DrawerContent
-        class="bottom-sheet bottom-sheet-content fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-y-auto rounded-t-panel border border-b-0 border-line bg-surface px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-ink"
-        :aria-describedby="undefined"
-      >
+      <DrawerContent class="bottom-sheet bottom-sheet-content fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-y-auto rounded-t-panel border border-b-0 border-line bg-surface px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-ink">
         <DrawerHandle class="mx-auto mb-3 h-1.5 w-10 shrink-0 rounded-full bg-line" />
         <div class="mb-4 flex items-center justify-between gap-3">
           <DrawerTitle class="font-display text-xl">
@@ -28,6 +25,9 @@
             </svg>
           </DrawerClose>
         </div>
+        <DrawerDescription class="sr-only">
+          {{ description }}
+        </DrawerDescription>
         <slot />
       </DrawerContent>
     </DrawerPortal>
@@ -38,6 +38,7 @@
 import {
   DrawerClose,
   DrawerContent,
+  DrawerDescription,
   DrawerHandle,
   DrawerOverlay,
   DrawerPortal,
@@ -46,7 +47,7 @@ import {
 } from 'reka-ui'
 import { useI18n } from 'vue-i18n'
 
-defineProps<{ title: string }>()
+defineProps<{ title: string, description: string }>()
 
 const open = defineModel<boolean>('open', { default: false })
 

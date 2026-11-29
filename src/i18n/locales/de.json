@@ -44,6 +44,7 @@
   },
   "debug": {
     "title": "Debug",
+    "description": "Testframes senden und das Bluetooth-Protokoll ansehen.",
     "log": "Protokoll",
     "clear": "Leeren",
     "rawBytes": "Rohbytes (Hex)",
@@ -75,6 +76,7 @@
   },
   "settings": {
     "title": "Einstellungen",
+    "description": "Farben, Sprache und Steuerungsoptionen anpassen.",
     "palette": "Farben",
     "language": "Sprache",
     "padLayout": "Pad-Layout",

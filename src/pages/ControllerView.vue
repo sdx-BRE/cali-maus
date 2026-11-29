@@ -73,6 +73,7 @@
     <BottomSheet
       v-model:open="debugOpen"
       :title="t('debug.title')"
+      :description="t('debug.description')"
     >
       <DebugPanel />
     </BottomSheet>
@@ -81,6 +82,7 @@
 
 <script setup lang="ts">
 import type { DirectionSource } from '@/controller/direction'
+import { wrapOption } from '@cat-racer/shared'
 import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -127,9 +129,10 @@ useDriveLoop({ direction: () => direction.value })
 useWakeLock()
 
 function onSpeed(value: number[] | undefined): void {
-  const [speed] = value ?? []
-  if (speed !== undefined)
-    mouse.updateSettings({ speed })
+  // Reka emits `undefined` when the slider has no value.
+  const speed = wrapOption(value?.[0])
+  if (speed.exist)
+    mouse.updateSettings({ speed: speed.value })
 }
 
 async function onCancel(): Promise<void> {

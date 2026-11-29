@@ -253,10 +253,6 @@ function yesNo(flag: boolean): string {
   return flag ? t('debug.yes') : t('debug.no')
 }
 
-function inputOf(event: Event): HTMLInputElement {
-  return event.target as HTMLInputElement
-}
-
 // An empty text is not a number (Number('') would be 0).
 function parseNumber(text: string): number {
   return text.trim() === '' ? Number.NaN : Number(text)
@@ -277,11 +273,13 @@ function onSend(): void {
 }
 
 function onIntervalInput(event: Event): void {
-  intervalText.value = inputOf(event).value
+  if (event.target instanceof HTMLInputElement)
+    intervalText.value = event.target.value
 }
 
 function onExtraInput(event: Event): void {
-  extraText.value = inputOf(event).value
+  if (event.target instanceof HTMLInputElement)
+    extraText.value = event.target.value
 }
 
 function onInterval(): void {

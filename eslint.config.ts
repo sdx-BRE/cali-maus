@@ -46,6 +46,31 @@ const noThrow = [
   },
 ]
 
+// The wrappers of external APIs (packages/shared/src/result.ts) and the guards files are the only places that meet null and undefined.
+const resultWrappers = 'packages/shared/src/result.ts'
+
+const noNullish = [
+  {
+    selector: 'Literal[raw=\'null\']',
+    message: 'Our TypeScript never uses null as a value: answer an Option, or wrap the external API with wrapOption or wrapSafe.',
+  },
+  {
+    selector: 'Identifier[name=\'undefined\']',
+    message: 'Our TypeScript never uses undefined as a value: answer an Option, or wrap the external API with wrapOption or wrapSafe.',
+  },
+]
+
+const noAssertion = [
+  {
+    selector: 'TSAsExpression:not([typeAnnotation.typeName.name=\'const\'])',
+    message: 'Do not cast with as: narrow with a typeguard, instanceof or typeof, or read untyped input with safeParseJson or ensure.',
+  },
+  {
+    selector: 'TSTypeAssertion',
+    message: 'Do not cast with <T>value: narrow with a typeguard, instanceof or typeof, or read untyped input with safeParseJson or ensure.',
+  },
+]
+
 const noParent = {
   selector: 'Identifier[name=\'$parent\']',
   message: 'Do not use $parent; pass the value or emit an event.',
@@ -124,15 +149,21 @@ export default antfu(
   },
   {
     files: productionFiles,
-    ignores: ['packages/shared/src/types.ts', '**/tests/**', ...guardFiles],
+    ignores: ['packages/shared/src/types.ts', '**/tests/**', resultWrappers, ...guardFiles],
     rules: {
-      'no-restricted-syntax': ['error', promiseResult, inlineParamType, typePredicate, ...noThrow, noParent],
+      'no-restricted-syntax': ['error', promiseResult, inlineParamType, typePredicate, ...noThrow, ...noNullish, ...noAssertion, noParent],
+    },
+  },
+  {
+    files: [resultWrappers],
+    rules: {
+      'no-restricted-syntax': ['error', promiseResult, inlineParamType, typePredicate, ...noThrow, ...noAssertion, noParent],
     },
   },
   {
     files: productionGuardFiles,
     rules: {
-      'no-restricted-syntax': ['error', promiseResult, inlineParamType, ...guardOnly, ...noThrow],
+      'no-restricted-syntax': ['error', promiseResult, inlineParamType, ...guardOnly, ...noThrow, ...noAssertion],
     },
   },
 )

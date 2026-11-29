@@ -10,4 +10,4 @@ Only three places may use them:
 2. A Vue template attribute that Vue omits when it is `undefined` (`:href`, `:role`, `:aria-*`).
 3. An optional Vue component prop, `prop?: T` in `defineProps`, with no `Option` wrapper and no default that stands in for `undefined`.
 
-Test doubles in tests may throw. Before you report a change done, search the lines you changed for `throw`, `null` and `undefined`; each one must be one of the cases above.
+Test doubles in tests may throw. ESLint enforces `throw`, `null`, `undefined` and `as` casts in production code; tests are not linted for them. Before you report a change done, search the test lines you changed for `throw`, `null` and `undefined`; each one must be one of the cases above or a test double.

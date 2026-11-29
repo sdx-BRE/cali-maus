@@ -34,8 +34,8 @@ export const i18n = createI18n<[LocaleMessages], string, false>({
 })
 
 function codeOfFile(path: string): Option<string> {
-  const match = FILE_CODE.exec(path)
-  return match === null ? none() : wrapOption(match[1])
+  const match = wrapOption(FILE_CODE.exec(path))
+  return match.exist ? wrapOption(match.value[1]) : none()
 }
 
 // English first, the others sorted by code.
@@ -57,8 +57,8 @@ export function matchLocale(tag: string, available: readonly string[] = availabl
   const full = findLocale(tag, available)
   if (full.exist)
     return full
-  const primary = tag.split('-')[0]
-  return primary === undefined ? none() : findLocale(primary, available)
+  const primary = wrapOption(tag.split('-')[0])
+  return primary.exist ? findLocale(primary.value, available) : none()
 }
 
 // The first browser language that has a locale, else English.
@@ -79,9 +79,8 @@ function readStoredLocale(storage: Option<SettingsStorage>): Option<string> {
     return none()
   const backend = storage.value
   const stored = wrapSafe(() => backend.getItem(LOCALE_STORAGE_KEY))
-  if (!stored.ok || stored.value === null)
-    return none()
-  return findLocale(stored.value, availableLocales())
+  const code = stored.ok ? wrapOption(stored.value) : none()
+  return code.exist ? findLocale(code.value, availableLocales()) : none()
 }
 
 function storeLocale(code: string, storage: Option<SettingsStorage>): void {
