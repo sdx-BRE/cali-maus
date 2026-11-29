@@ -1,9 +1,5 @@
 <template>
-  <section class="debug-panel flex flex-col gap-6 rounded-panel border border-line bg-surface p-5">
-    <h2 class="text-2xl text-ink">
-      {{ t('debug.title') }}
-    </h2>
-
+  <section class="debug-panel flex flex-col gap-6">
     <div class="flex flex-col gap-3">
       <div class="log-header flex items-center justify-between gap-4">
         <h3 class="text-xl text-ink">
