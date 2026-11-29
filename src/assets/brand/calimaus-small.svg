@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <path id="head" d="M9 30 L11.5 4.5 L26.5 16.5 Q32 15 37.5 16.5 L52.5 4.5 L55 30 C57 47 46 57 32 57 C18 57 7 47 9 30 Z"/>
+    <clipPath id="hc"><use href="#head"/></clipPath>
+  </defs>
+  <use href="#head" fill="none" stroke="#fffaf3" stroke-width="6" stroke-linejoin="round"/>
+  <use href="#head" fill="#1d1816"/>
+  <g clip-path="url(#hc)">
+    <path d="M33 14 Q40 19 38.5 28 Q37.5 34 42 41 Q40 46 34 45 Q33 37 31 31 Q29 22 33 14 Z" fill="#e08a2e"/>
+  </g>
+  <circle cx="21.5" cy="33" r="6.5" fill="#d6e07a"/>
+  <circle cx="42.5" cy="33" r="6.5" fill="#d6e07a"/>
+  <ellipse cx="21.5" cy="33" rx="2.8" ry="4.8" fill="#141110"/>
+  <ellipse cx="42.5" cy="33" rx="2.8" ry="4.8" fill="#141110"/>
+  <path d="M28 43 H36 L32 47.5 Z" fill="#ec95a4" stroke="#ec95a4" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="31" cy="51" rx="4.5" ry="2.6" fill="#fffaf3"/>
+</svg>

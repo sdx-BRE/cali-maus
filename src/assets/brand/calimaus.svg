@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <path id="head" d="M10 30 L12.5 5.5 L26.5 16.5 Q32 15 37.5 16.5 L51.5 5.5 L54 30 C56 46 46 55 32 55 C18 55 8 46 10 30 Z"/>
+    <clipPath id="hc"><use href="#head"/></clipPath>
+  </defs>
+  <!-- white bib below the black chin -->
+  <path d="M17 49 Q32 59 47 49 Q50 56 46 60.5 Q32 62.5 18 60.5 Q14 56 17 49 Z" fill="#f3ede4" stroke="#fffaf3" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M17 49 Q32 59 47 49 Q50 56 46 60.5 Q32 62.5 18 60.5 Q14 56 17 49 Z" fill="#f3ede4" stroke="#cfc6b8" stroke-width="1" stroke-linejoin="round"/>
+  <!-- cream rim, so the dark head stays visible on dark backgrounds -->
+  <use href="#head" fill="none" stroke="#fffaf3" stroke-width="4.5" stroke-linejoin="round"/>
+  <use href="#head" fill="#1d1816"/>
+  <g clip-path="url(#hc)">
+    <!-- inner ears -->
+    <path d="M14.5 10 L23.5 17.5 L15 24 Z" fill="#c9783a"/>
+    <path d="M49.5 10 L40.5 17.5 L49 24 Z" fill="#a55f2e"/>
+    <!-- tortie blaze: forehead to nose, her left side -->
+    <path d="M33 15 Q38.5 19 37.5 27 Q36.5 33 41 39.5 Q39.5 44.5 34.5 44 Q33.5 37 31.5 31 Q29.5 22 33 15 Z" fill="#d9822b"/>
+    <path d="M42 26.5 Q46.5 23.5 50 27 Q45.5 27 42.5 29.5 Z" fill="#d9822b"/>
+  </g>
+  <!-- yellow-green eyes -->
+  <circle cx="22" cy="33" r="5.6" fill="#cfd97a"/>
+  <circle cx="42" cy="33" r="5.6" fill="#cfd97a"/>
+  <ellipse cx="22" cy="33" rx="2.6" ry="4.3" fill="#141110"/>
+  <ellipse cx="42" cy="33" rx="2.6" ry="4.3" fill="#141110"/>
+  <circle cx="23.6" cy="31" r="1.2" fill="#fffaf3"/>
+  <circle cx="43.6" cy="31" r="1.2" fill="#fffaf3"/>
+  <!-- black nose with pink tip -->
+  <path d="M28.5 42.5 H35.5 L32 46.5 Z" fill="#141110" stroke="#141110" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M28.8 42.8 H32.4 L31.2 45 Z" fill="#ec95a4" stroke="#ec95a4" stroke-width="1" stroke-linejoin="round"/>
+  <!-- the little white stripe under the chin -->
+  <ellipse cx="31" cy="49.6" rx="3.4" ry="1.9" fill="#fffaf3"/>
+</svg>

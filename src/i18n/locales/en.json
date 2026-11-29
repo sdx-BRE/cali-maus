@@ -1,6 +1,6 @@
 {
   "connect": {
-    "title": "Cat Racer",
+    "title": "CaliMaus",
     "subtitle": "Steer the toy mouse for your cat.",
     "step1": "Switch the mouse on.",
     "step2": "Tap “Connect”.",
@@ -64,7 +64,7 @@
     "notSaved": "Settings not saved ({kind})"
   },
   "header": {
-    "wordmark": "Cat Racer",
+    "logo": "CaliMaus",
     "settings": "Settings",
     "info": "Info"
   },
@@ -98,10 +98,12 @@
     "tigerkatze": "Tabby"
   },
   "info": {
-    "title": "About Cat Racer",
+    "title": "About CaliMaus",
     "back": "Back",
     "whatTitle": "What is this?",
-    "what": "Cat Racer steers a Bluetooth toy mouse from your phone or computer, so your cat has something to chase.",
+    "what": "CaliMaus steers a Bluetooth toy mouse from your phone or computer, so your cat has something to chase.",
+    "nameTitle": "Why CaliMaus?",
+    "name": "Named after Cali, our calico cat. We often call her “CaliMaus” (German for Cali mouse), and a mouse is what she loves to chase most.",
     "browsersTitle": "Which browsers work?",
     "browsers": "The app needs Web Bluetooth: Chrome or Edge on the computer and Android, the Bluefy app on iPhone. Safari and Firefox cannot do it.",
     "languageTitle": "Add a language",
@@ -114,9 +116,9 @@
     "repository": "Repository on GitHub"
   },
   "showcase": {
-    "title": "Why Cat Racer exists",
+    "title": "Why CaliMaus exists",
     "imageAlt": "A cat watching the grey toy mouse",
-    "story": "Many buyers cannot use the toy mouse because its companion app is missing or does not work for them. That is why Cat Racer exists: free, open source and in the browser, with no install on Android or desktop. On the iPhone you need the free app Bluefy, because Safari has no Web Bluetooth.",
+    "story": "Many buyers cannot use the toy mouse because its companion app is missing or does not work for them. That is why CaliMaus exists: free, open source and in the browser, with no install on Android or desktop. On the iPhone you need the free app Bluefy, because Safari has no Web Bluetooth.",
     "productLink": "See the mouse at Fressnapf",
     "repositoryLink": "Source code on GitHub"
   }

@@ -32,6 +32,14 @@
         {{ t('info.what') }}
       </p>
     </section>
+    <section class="name flex flex-col gap-2">
+      <h2 class="text-xl text-ink">
+        {{ t('info.nameTitle') }}
+      </h2>
+      <p class="m-0 text-ink">
+        {{ t('info.name') }}
+      </p>
+    </section>
     <section class="browsers flex flex-col gap-2">
       <h2 class="text-xl text-ink">
         {{ t('info.browsersTitle') }}
@@ -75,7 +83,7 @@
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
-const REPOSITORY_URL = 'https://github.com/sdx-BRE/cat-racer'
+const REPOSITORY_URL = 'https://github.com/sdx-BRE/cali-maus'
 const steps = [1, 2, 3, 4]
 
 const { t } = useI18n()

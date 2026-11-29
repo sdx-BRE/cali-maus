@@ -1,8 +1,10 @@
 <template>
   <header class="app-header flex items-center justify-between gap-2 border-b border-line bg-bg px-4 py-2">
-    <span class="wordmark font-display text-xl font-semibold text-ink">
-      {{ t('header.wordmark') }}
-    </span>
+    <img
+      :src="logoUrl"
+      :alt="t('header.logo')"
+      class="logo h-9 w-auto"
+    >
     <div class="flex items-center gap-1">
       <ModeToggle />
       <button
@@ -68,6 +70,7 @@
 import { shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import logoUrl from '@/assets/brand/calimaus.svg'
 import ModeToggle from '@/components/ModeToggle.vue'
 import SettingsDialog from '@/components/SettingsDialog.vue'
 
