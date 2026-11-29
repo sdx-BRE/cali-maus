@@ -37,7 +37,7 @@ Builds on slice `004-ux-control.md` (done, merged into `main`).
 - Hero image `alt` text comes from i18n (`showcase.imageAlt`), describing a cat watching the grey toy mouse.
 - The card is shown in every connect-page state, the unsupported-browser hint included.
 - Playwright: new devDependency `playwright` pinned exactly to `1.63.0` (approved by the user). That is the version preinstalled in the cloud container, whose Chromium build matches. Elsewhere `pnpm exec playwright install chromium` once.
-- Screenshot set, phone viewport 390×844, `deviceScaleFactor: 2`, locale `en` (`localStorage` `cat-racer.locale`), light mode, `localStorage` `cat-racer.appearance` = `{ mode, palette, padLayout }`:
+- Screenshot set, phone viewport 390×844, `deviceScaleFactor: 2`, locale `en` (`localStorage` `cat-racer.locale`), each shot in light and dark mode (the dark file gets a `-dark` suffix, for example `pad-paw-dark.png`; added after the slice on the user's request), `localStorage` `cat-racer.appearance` = `{ mode, palette, padLayout }`:
   - `docs/images/pad-cross.png` and `docs/images/pad-paw.png`, both in palette `katzenminze`;
   - `docs/images/palette-<id>.png` for each id of `PALETTE_IDS` (imported from `src/settings/appearance-settings-types.ts`, so a new palette is shot automatically), pad layout `cross`.
   The look of the set is a review point.
