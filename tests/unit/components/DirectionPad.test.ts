@@ -7,6 +7,7 @@ import DirectionPad from '@/components/DirectionPad.vue'
 import { setLocale } from '@/i18n'
 
 // The pad is 300 × 300 at the origin in these tests, so its centre is (150, 150).
+const LAYOUTS = ['cross', 'paw'] as const
 const CENTRE = 150
 const RECT = { left: 0, top: 0, width: 300, height: 300, right: 300, bottom: 300, x: 0, y: 0 }
 
@@ -58,17 +59,29 @@ describe('directionPad', () => {
     expect(mountPad().classes()).toEqual(expect.arrayContaining(['aspect-square', 'w-full', 'max-w-[340px]', 'touch-none', 'select-none']))
   })
 
+  it('draws the paw look on the same surface with four beans and a small hidden centre', () => {
+    const wrapper = mountPad('paw')
+    expect(wrapper.attributes('data-layout')).toBe('paw')
+    expect(wrapper.findAll('.pad-sector').map(sector => sector.attributes('data-direction'))).toEqual(['forward', 'left', 'right', 'back'])
+    expect(wrapper.findAll('.pad-sector').every(sector => sector.classes().includes('rounded-full'))).toBe(true)
+    const centre = wrapper.get('.pad-paw')
+    expect(centre.attributes('aria-hidden')).toBe('true')
+    expect(centre.classes()).toContain('size-16')
+    expect(centre.find('svg').exists()).toBe(false)
+    expect(wrapper.classes()).toContain('max-w-[340px]')
+  })
+
   it('sets data-layout to cross by default', () => {
     expect(mountPad().attributes('data-layout')).toBe('cross')
   })
 
-  it.each([
-    ['forward', UP, DIRECTION.forward],
-    ['left', LEFT, DIRECTION.left],
-    ['right', RIGHT, DIRECTION.right],
-    ['back', DOWN, DIRECTION.back],
-  ] as const)('drives %s from a finger on that side and lights its sector', async (direction, offset, bit) => {
-    const wrapper = mountPad()
+  it.each(LAYOUTS.flatMap(layout => [
+    [layout, 'forward', UP, DIRECTION.forward],
+    [layout, 'left', LEFT, DIRECTION.left],
+    [layout, 'right', RIGHT, DIRECTION.right],
+    [layout, 'back', DOWN, DIRECTION.back],
+  ] as const))('(%s) drives %s from a finger on that side and lights its sector', async (layout, direction, offset, bit) => {
+    const wrapper = mountPad(layout)
     await touch(wrapper, 'pointerdown', offset)
     expect(lastValue(wrapper)).toBe(bit)
     expect(wrapper.get(`[data-direction="${direction}"]`).classes()).toContain('held')
@@ -84,8 +97,8 @@ describe('directionPad', () => {
     expect(lastValue(wrapper)).toBe(DIRECTION.back)
   })
 
-  it('keeps driving when the finger slides far past the edge of the pad', async () => {
-    const wrapper = mountPad()
+  it.each(LAYOUTS)('keeps driving when the finger slides far past the edge of the pad (%s)', async (layout) => {
+    const wrapper = mountPad(layout)
     await touch(wrapper, 'pointerdown', UP)
     await touch(wrapper, 'pointermove', [900, 40])
     expect(lastValue(wrapper)).toBe(DIRECTION.right)
@@ -126,8 +139,8 @@ describe('directionPad', () => {
     expect(lastValue(wrapper)).toBe(DIRECTION.back)
   })
 
-  it('lets the newest of two fingers drive and falls back when it lifts', async () => {
-    const wrapper = mountPad()
+  it.each(LAYOUTS)('lets the newest of two fingers drive and falls back when it lifts (%s)', async (layout) => {
+    const wrapper = mountPad(layout)
     await touch(wrapper, 'pointerdown', UP, 1)
     await touch(wrapper, 'pointerdown', RIGHT, 2)
     expect(lastValue(wrapper)).toBe(DIRECTION.right)

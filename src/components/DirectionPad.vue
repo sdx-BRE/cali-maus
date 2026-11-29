@@ -13,16 +13,16 @@
     @contextmenu.prevent
   >
     <div
-      v-for="sector in SECTORS"
+      v-for="sector in sectors"
       :key="sector.direction"
-      class="pad-sector absolute inset-0 transition-colors duration-100 motion-reduce:transition-none"
-      :class="isHeld(sector.direction) ? 'held bg-accent text-accent-ink' : 'bg-surface text-ink'"
+      class="pad-sector absolute transition-colors duration-100 motion-reduce:transition-none"
+      :class="[isPaw ? 'rounded-full border border-b-[6px] border-line' : 'inset-0', isHeld(sector.direction) ? 'held bg-accent text-accent-ink' : 'bg-surface text-ink']"
       :data-direction="sector.direction"
-      :style="{ clipPath: sector.clip }"
+      :style="sector.style"
       aria-hidden="true"
     />
     <svg
-      v-for="sector in SECTORS"
+      v-for="sector in sectors"
       :key="`arrow-${sector.direction}`"
       class="pointer-events-none absolute size-9 -translate-x-1/2 -translate-y-1/2"
       :class="isHeld(sector.direction) ? 'text-accent-ink' : 'text-ink'"
@@ -38,10 +38,12 @@
       <path d="M12 19V5M5 12l7-7 7 7" />
     </svg>
     <div
-      class="pad-paw pointer-events-none absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-bg text-line"
+      class="pad-paw pointer-events-none absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-line text-line"
+      :class="isPaw ? 'rounded-[46%_46%_50%_50%/42%_42%_58%_58%] bg-line/30' : 'rounded-full bg-bg'"
       aria-hidden="true"
     >
       <svg
+        v-if="!isPaw"
         class="size-10"
         viewBox="0 0 64 64"
         fill="currentColor"
@@ -86,15 +88,15 @@ import type { Option } from '@cat-racer/shared'
 import type { HeldDirection } from '@/controller/direction'
 import type { PadLayout } from '@/settings/appearance-settings'
 import { none, wrapOption } from '@cat-racer/shared'
-import { shallowRef, useTemplateRef } from 'vue'
+import { computed, shallowRef, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { padSector, resolveDirection } from '@/controller/direction'
 
 interface Sector {
   direction: HeldDirection
   angle: number
-  // clip-path of the quadrant wedge, in percent of the square.
-  clip: string
+  // Placement of the sector inside the square: a clip-path wedge (cross) or a bean box (paw).
+  style: Record<string, string>
   // arrow position (left, top) in percent of the square.
   arrow: readonly [number, number]
 }
@@ -104,13 +106,27 @@ const { layout = 'cross' } = defineProps<{
   layout?: PadLayout
 }>()
 
-// Cross: four wedges meeting in the centre.
-const SECTORS: readonly Sector[] = [
-  { direction: 'forward', angle: 0, clip: 'polygon(1% 0, 99% 0, 50% 48%)', arrow: [50, 18] },
-  { direction: 'left', angle: 270, clip: 'polygon(0 1%, 48% 50%, 0 99%)', arrow: [18, 50] },
-  { direction: 'right', angle: 90, clip: 'polygon(100% 1%, 100% 99%, 52% 50%)', arrow: [82, 50] },
-  { direction: 'back', angle: 180, clip: 'polygon(1% 100%, 50% 52%, 99% 100%)', arrow: [50, 82] },
-]
+const isPaw = computed(() => layout === 'paw')
+
+function bean(left: number, top: number, width: number, height: number): Record<string, string> {
+  return { left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }
+}
+
+// Cross: four wedges meeting in the centre. Paw: four toe beans around a small main bean.
+// Both only draw the look; the sector of a finger comes from its angle (`padSector`).
+const sectors = computed<readonly Sector[]>(() => isPaw.value
+  ? [
+      { direction: 'forward', angle: 0, style: bean(31, 2, 38, 30), arrow: [50, 17] },
+      { direction: 'left', angle: 270, style: bean(2, 33, 30, 34), arrow: [17, 50] },
+      { direction: 'right', angle: 90, style: bean(68, 33, 30, 34), arrow: [83, 50] },
+      { direction: 'back', angle: 180, style: bean(31, 68, 38, 30), arrow: [50, 83] },
+    ]
+  : [
+      { direction: 'forward', angle: 0, style: { clipPath: 'polygon(1% 0, 99% 0, 50% 48%)' }, arrow: [50, 18] },
+      { direction: 'left', angle: 270, style: { clipPath: 'polygon(0 1%, 48% 50%, 0 99%)' }, arrow: [18, 50] },
+      { direction: 'right', angle: 90, style: { clipPath: 'polygon(100% 1%, 100% 99%, 52% 50%)' }, arrow: [82, 50] },
+      { direction: 'back', angle: 180, style: { clipPath: 'polygon(1% 100%, 50% 52%, 99% 100%)' }, arrow: [50, 82] },
+    ])
 
 const { t } = useI18n()
 
