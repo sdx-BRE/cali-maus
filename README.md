@@ -98,3 +98,5 @@ One-time setup: in the repository settings on GitHub, open **Settings → Pages*
 ## Repository
 
 <https://github.com/sdx-BRE/cali-maus>
+
+Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).

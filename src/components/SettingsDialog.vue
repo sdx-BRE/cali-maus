@@ -133,6 +133,40 @@
     </section>
 
     <section class="mb-5">
+      <div class="mb-2 flex items-baseline justify-between gap-4">
+        <h2
+          id="settings-speed"
+          class="text-base"
+        >
+          {{ t('settings.speed') }}
+        </h2>
+        <output
+          class="speed-value font-display text-2xl font-semibold text-accent tabular-nums"
+          aria-labelledby="settings-speed"
+        >
+          {{ mouse.settings.value.speed }}
+        </output>
+      </div>
+      <SliderRoot
+        class="speed-input relative flex h-11 w-full touch-none items-center select-none"
+        data-reka-swipe-ignore
+        :model-value="[mouse.settings.value.speed]"
+        :min="SPEED_MIN"
+        :max="SPEED_MAX"
+        :step="1"
+        @update:model-value="onSpeed"
+      >
+        <SliderTrack class="relative h-3 grow rounded-full bg-line">
+          <SliderRange class="absolute h-full rounded-full bg-accent" />
+        </SliderTrack>
+        <SliderThumb
+          class="block size-7 cursor-grab rounded-full border-4 border-accent bg-surface outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-110 active:cursor-grabbing motion-safe:transition-transform"
+          :aria-label="t('settings.speed')"
+        />
+      </SliderRoot>
+    </section>
+
+    <section class="mb-5">
       <div class="debug-switch flex min-h-11 items-center justify-between gap-4">
         <label
           id="settings-debug"
@@ -220,6 +254,7 @@
 
 <script setup lang="ts">
 import type { AcceptableValue } from 'reka-ui'
+import { wrapOption } from '@cat-racer/shared'
 import {
   RadioGroupItem,
   RadioGroupRoot,
@@ -232,10 +267,15 @@ import {
   SelectTrigger,
   SelectValue,
   SelectViewport,
+  SliderRange,
+  SliderRoot,
+  SliderThumb,
+  SliderTrack,
   SwitchRoot,
   SwitchThumb,
 } from 'reka-ui'
 import { useI18n } from 'vue-i18n'
+import { SPEED_MAX, SPEED_MIN } from '@/ble/mouse-protocol'
 import BottomSheet from '@/components/BottomSheet.vue'
 import { useAppearance } from '@/composables/useAppearance'
 import { useMouse } from '@/composables/useMouse'
@@ -264,6 +304,13 @@ function onPadLayout(value: AcceptableValue | undefined): void {
 
 function onDebug(value: boolean): void {
   mouse.updateSettings({ debug: value })
+}
+
+function onSpeed(value: number[] | undefined): void {
+  // Reka emits `undefined` when the slider has no value.
+  const speed = wrapOption(value?.[0])
+  if (speed.exist)
+    mouse.updateSettings({ speed: speed.value })
 }
 
 async function onLanguage(value: AcceptableValue | AcceptableValue[] | undefined): Promise<void> {

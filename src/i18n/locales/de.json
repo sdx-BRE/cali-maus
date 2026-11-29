@@ -25,8 +25,13 @@
   "controller": {
     "title": "Steuerung",
     "lostConnection": "Verbindung abgerissen – wir holen die Maus zurück …",
-    "cancel": "Abbrechen",
-    "speed": "Geschwindigkeit"
+    "cancel": "Abbrechen"
+  },
+  "footer": {
+    "label": "Fußzeile",
+    "info": "Info",
+    "github": "GitHub",
+    "contribute": "Mitmachen erwünscht"
   },
   "pad": {
     "label": "Richtungspad"
@@ -76,6 +81,7 @@
     "palette": "Farben",
     "language": "Sprache",
     "padLayout": "Pad-Layout",
+    "speed": "Geschwindigkeit",
     "debug": "Debug-Modus",
     "close": "Schließen"
   },
