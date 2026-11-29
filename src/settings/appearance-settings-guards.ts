@@ -10,7 +10,7 @@ export const isPaletteId: Guard<PaletteId> = (value): value is PaletteId =>
   typeof value === 'string' && new Set<string>(PALETTE_IDS).has(value)
 
 export const isPadLayout: Guard<PadLayout> = (value): value is PadLayout =>
-  typeof value === 'string' && (PAD_LAYOUTS as readonly string[]).includes(value)
+  typeof value === 'string' && new Set<string>(PAD_LAYOUTS).has(value)
 
 // Per-field guards stay exported so a loader can keep every valid field of a partial object.
 export const isAppearanceSettings: Guard<AppearanceSettings> = (value): value is AppearanceSettings =>
