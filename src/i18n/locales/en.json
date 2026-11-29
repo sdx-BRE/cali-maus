@@ -27,6 +27,12 @@
     "lostConnection": "Connection lost – reconnecting …",
     "cancel": "Cancel"
   },
+  "footer": {
+    "label": "Footer",
+    "info": "Info",
+    "github": "GitHub",
+    "contribute": "Contributions welcome"
+  },
   "pad": {
     "label": "Direction pad"
   },

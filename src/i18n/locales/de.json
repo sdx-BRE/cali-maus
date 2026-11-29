@@ -27,6 +27,12 @@
     "lostConnection": "Verbindung verloren – verbinde neu …",
     "cancel": "Abbrechen"
   },
+  "footer": {
+    "label": "Fußzeile",
+    "info": "Info",
+    "github": "GitHub",
+    "contribute": "Mitmachen erwünscht"
+  },
   "pad": {
     "label": "Richtungspad"
   },
