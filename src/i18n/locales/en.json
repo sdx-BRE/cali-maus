@@ -1,7 +1,7 @@
 {
   "connect": {
     "title": "CaliMaus",
-    "subtitle": "Steer the toy mouse for your cat.",
+    "subtitle": "Steer the MORE FOR Mouse Racer for your cat.",
     "step1": "Switch the mouse on.",
     "step2": "Tap “Connect”.",
     "step3": "Pick “pets” in the list.",
@@ -29,11 +29,7 @@
     "speed": "Speed"
   },
   "pad": {
-    "label": "Direction pad",
-    "forward": "Forward",
-    "left": "Left",
-    "right": "Right",
-    "back": "Back"
+    "label": "Direction pad"
   },
   "connection": {
     "title": "Connection",
@@ -118,7 +114,7 @@
   "showcase": {
     "title": "Why CaliMaus exists",
     "imageAlt": "A cat watching the grey toy mouse",
-    "story": "Many buyers cannot use the toy mouse because its companion app is missing or does not work for them. That is why CaliMaus exists: free, open source and in the browser, with no install on Android or desktop. On the iPhone you need the free app Bluefy, because Safari has no Web Bluetooth.",
+    "story": "Many buyers cannot use the MORE FOR Mouse Racer from Fressnapf because its companion app is missing or does not work for them. That is why CaliMaus exists: free, open source and in the browser, with no install on Android or desktop. On the iPhone you need the free app Bluefy, because Safari has no Web Bluetooth.",
     "productLink": "See the mouse at Fressnapf",
     "repositoryLink": "Source code on GitHub"
   }

@@ -13,6 +13,7 @@ describe('showcaseCard', () => {
     const wrapper = mount(ShowcaseCard)
     expect(wrapper.find('h2').text()).toBe('Why CaliMaus exists')
     expect(wrapper.find('.story').text()).toContain('Bluefy')
+    expect(wrapper.find('.story').text()).toContain('MORE FOR Mouse Racer')
     expect(wrapper.find('img').attributes('alt')).toBe('A cat watching the grey toy mouse')
   })
 

@@ -1,3 +1,5 @@
+import type { Option } from '@cat-racer/shared'
+import { none, some } from '@cat-racer/shared'
 import { DIRECTION } from '../ble/mouse-protocol'
 
 const HELD_BITS = {
@@ -8,6 +10,19 @@ const HELD_BITS = {
 } as const
 
 export type HeldDirection = keyof typeof HELD_BITS
+
+// Radius (CSS px) of the stop circle in the pad centre: a finger inside it drives nothing.
+export const PAD_STOP_RADIUS = 16
+
+// The Pad-Sektor of a finger offset from the pad centre (screen coordinates, dy < 0 is up).
+// The larger axis decides; on an exact diagonal the vertical direction wins.
+export function padSector(dx: number, dy: number): Option<HeldDirection> {
+  if (Math.hypot(dx, dy) < PAD_STOP_RADIUS)
+    return none()
+  if (Math.abs(dy) >= Math.abs(dx))
+    return some(dy < 0 ? 'forward' : 'back')
+  return some(dx < 0 ? 'left' : 'right')
+}
 
 // Held directions, oldest press first, without duplicates.
 export function pressDirection(held: readonly HeldDirection[], direction: HeldDirection): readonly HeldDirection[] {

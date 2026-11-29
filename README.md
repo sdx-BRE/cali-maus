@@ -12,7 +12,7 @@ Live app: <https://sdx-bre.github.io/cali-maus/>
 
 ## The mouse
 
-CaliMaus is built for the **more for – App-gesteuerter Mouse Racer**, sold by Fressnapf ([product page](https://www.fressnapf.de/p/more-app-gesteuerter-mouse-racer-1298037/)). It shows up as `pets` in the Bluetooth chooser. Nothing is claimed about other mice.
+CaliMaus is built for the **MORE FOR – App-gesteuerter Mouse Racer**, sold by Fressnapf ([product page](https://www.fressnapf.de/p/more-app-gesteuerter-mouse-racer-1298037/)). It shows up as `pets` in the Bluetooth chooser. Nothing is claimed about other mice.
 
 ## Why it exists
 

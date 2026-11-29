@@ -1,3 +1,4 @@
+import type { VueWrapper } from '@vue/test-utils'
 import type { MouseBluetooth, MouseCharacteristic, MouseGatt } from '@/ble/mouse-connection'
 import type { SettingsStorage } from '@/settings/controller-settings'
 import { none, some } from '@cat-racer/shared'
@@ -14,6 +15,11 @@ const storage: SettingsStorage = {
   getItem: () => null,
   setItem: () => {},
   removeItem: () => {},
+}
+
+// jsdom lays out nothing, so the pad centre is (0, 0): a finger 100 px above it drives forward.
+async function pressPad(wrapper: VueWrapper, pointerId: number): Promise<void> {
+  await wrapper.get('.direction-pad').trigger('pointerdown', { pointerId, clientX: 0, clientY: -100 })
 }
 
 function workingDevice() {
@@ -180,16 +186,16 @@ describe('controllerView', () => {
   it('never combines pad and key held together, the newest source wins', async () => {
     const { wrapper, device } = await mountController()
 
-    await wrapper.get('[data-direction="forward"]').trigger('pointerdown', { pointerId: 1 })
+    await pressPad(wrapper, 1)
     globalThis.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }))
     await flushPromises()
     expect(device.writes.some(frame => frame[1] === (DIRECTION.forward | DIRECTION.left))).toBe(false)
     expect(device.writes.at(-1)?.[1]).toBe(DIRECTION.left)
 
     globalThis.dispatchEvent(new KeyboardEvent('keyup', { key: 'a' }))
-    await wrapper.get('[data-direction="forward"]').trigger('pointerup', { pointerId: 1 })
+    await wrapper.get('.direction-pad').trigger('pointerup', { pointerId: 1 })
     globalThis.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }))
-    await wrapper.get('[data-direction="forward"]').trigger('pointerdown', { pointerId: 2 })
+    await pressPad(wrapper, 2)
     await flushPromises()
     expect(device.writes.at(-1)?.[1]).toBe(DIRECTION.forward)
   })
