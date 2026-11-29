@@ -2,6 +2,7 @@ import { none } from '@cat-racer/shared'
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
+import logoUrl from '@/assets/brand/calimaus-small.svg'
 import AppFooter from '@/components/AppFooter.vue'
 import { setLocale } from '@/i18n'
 
@@ -27,7 +28,9 @@ describe('appFooter', () => {
   it('is a labelled footer with a decorative logo', async () => {
     const wrapper = await setup()
     expect(wrapper.get('footer.app-footer').attributes('aria-label')).toBe('Fußzeile')
-    expect(wrapper.get('img.footer-logo').attributes('alt')).toBe('')
+    const logo = wrapper.get('img.footer-logo')
+    expect(logo.attributes('alt')).toBe('')
+    expect(logo.attributes('src')).toBe(logoUrl)
   })
 
   it('links to the info page', async () => {
