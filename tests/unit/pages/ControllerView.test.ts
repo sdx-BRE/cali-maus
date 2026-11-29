@@ -88,6 +88,7 @@ describe('controllerView', () => {
 
   afterEach(() => {
     document.body.innerHTML = ''
+    document.documentElement.style.touchAction = ''
     resetMouseForTesting()
     resetAppearanceForTesting()
   })
@@ -188,5 +189,13 @@ describe('controllerView', () => {
     await pressPad(wrapper, 2)
     await flushPromises()
     expect(device.writes.at(-1)?.[1]).toBe(DIRECTION.forward)
+  })
+
+  it('blocks page zoom only while the controller is shown', async () => {
+    const { wrapper } = await mountController()
+    expect(document.documentElement.style.touchAction).toBe('pan-x pan-y')
+
+    wrapper.unmount()
+    expect(document.documentElement.style.touchAction).toBe('')
   })
 })

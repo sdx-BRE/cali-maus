@@ -61,6 +61,7 @@ import { useAppearance } from '@/composables/useAppearance'
 import { useDriveLoop } from '@/composables/useDriveLoop'
 import { useKeyboardDrive } from '@/composables/useKeyboardDrive'
 import { useMouse } from '@/composables/useMouse'
+import { useNoZoom } from '@/composables/useNoZoom'
 import { useWakeLock } from '@/composables/useWakeLock'
 import { combineSources } from '@/controller/direction'
 
@@ -91,6 +92,7 @@ const direction = computed(() => combineSources(padDirection.value, keyboard.dir
 
 useDriveLoop({ direction: () => direction.value })
 useWakeLock()
+useNoZoom()
 
 async function onCancel(): Promise<void> {
   mouse.disconnect()
