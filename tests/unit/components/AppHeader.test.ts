@@ -31,9 +31,12 @@ describe('appHeader', () => {
     document.body.innerHTML = ''
   })
 
-  it('shows the wordmark, the mode toggle, the settings button and the info link', async () => {
+  it('shows the logo, the mode toggle, the settings button and the info link', async () => {
     const { wrapper } = await setup()
-    expect(wrapper.find('.wordmark').text()).toBe('Cat Racer')
+    const logo = wrapper.find('img.logo')
+    expect(logo.attributes('alt')).toBe('CaliMaus')
+    expect(wrapper.find('.wordmark').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('Cat Racer')
     expect(wrapper.findAll('.mode-option')).toHaveLength(3)
     expect(wrapper.find('.settings-button').attributes('aria-label')).toBe('Einstellungen')
     const info = wrapper.find('a.info-link')
