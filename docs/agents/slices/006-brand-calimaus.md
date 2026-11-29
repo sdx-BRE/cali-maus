@@ -17,7 +17,7 @@ Depends on slice `005-product-showcase.md` (all six tasks): its README, `Showcas
 
 | Repo | Branch | Target | Umbrella MR |
 |---|---|---|---|
-| `.` | `feat/brand-calimaus` | `main` | opened by slice-next |
+| `.` | `feat/brand-calimaus` | `main` | https://github.com/sdx-BRE/cat-racer/pull/25 |
 
 ## Flow
 1. **Logo sources** (committed with the plan, approved by the user): `src/assets/brand/calimaus.svg`, Cali's head (black fur, orange tortie blaze, yellow-green eyes, black nose with pink tip, white stripe under the mouth, white bib, cream rim so she stays visible on dark backgrounds), and `src/assets/brand/calimaus-small.svg`, the same head simplified for 16 px. Fixed colours: the same files serve every palette and mode.
