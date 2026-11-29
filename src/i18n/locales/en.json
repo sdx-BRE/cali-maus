@@ -120,7 +120,7 @@
   "showcase": {
     "title": "Why CaliMaus exists",
     "imageAlt": "A cat watching the grey toy mouse",
-    "story": "The MORE FOR Mouse Racer from Fressnapf is a lovely toy, but many people can't get its app, or it simply doesn't work. So the mouse sits around and the cat is left staring. CaliMaus fixes that: free, open source and right in the browser. Nothing to install on Android or desktop; on iPhone you only need the free Bluefy app, because Safari has no Web Bluetooth.",
+    "story": "We picked up the MORE FOR Mouse Racer at Fressnapf. To steer it, we were told to download the app. Except the app wasn't there, apparently because of a 2025 Apple guideline it was never updated for. Then we found a hobby developer's web page: plain HTML, stuttering all the time, but the mouse moved. That proved it could be done. So we looked at which commands the mouse understands and built it properly: colour themes, different controls, made for phones and tested. Free, open source and right in the browser. On iPhone you only need the free Bluefy app, because Safari has no Web Bluetooth.",
     "productLink": "See the mouse at Fressnapf",
     "repositoryLink": "Source code on GitHub"
   }

@@ -120,7 +120,7 @@
   "showcase": {
     "title": "Warum es CaliMaus gibt",
     "imageAlt": "Eine Katze schaut auf die graue Spielzeugmaus",
-    "story": "Der MORE FOR Mouse Racer von Fressnapf ist ein feines Spielzeug, nur fehlt vielen die passende App, oder sie läuft schlicht nicht. Dann liegt die Maus herum, und die Katze guckt in die Röhre. CaliMaus ändert das: kostenlos, Open Source und direkt im Browser. Auf Android und am Computer installierst du nichts, auf dem iPhone brauchst du nur die kostenlose App Bluefy, weil Safari kein Web Bluetooth kann.",
+    "story": "Wir haben uns bei Fressnapf den MORE FOR Mouse Racer geholt. Zum Steuern hieß es: App runterladen. Nur gab es die App nicht. Wohl wegen einer Apple-Richtlinie von 2025, an die sie nie angepasst wurde. Gefunden haben wir dann die Webseite eines Hobby-Entwicklers: schlichtes HTML, ständig am Stocken, aber die Maus fuhr. Damit war klar, dass es geht. Also haben wir uns angeschaut, welche Befehle die Maus versteht, und es richtig gebaut: mit Farbthemen, verschiedenen Steuerungen, fürs Handy gemacht und getestet. Kostenlos, Open Source und direkt im Browser. Auf dem iPhone brauchst du nur die kostenlose App Bluefy, weil Safari kein Web Bluetooth kann.",
     "productLink": "Die Maus bei Fressnapf ansehen",
     "repositoryLink": "Quellcode auf GitHub"
   }
