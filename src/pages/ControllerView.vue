@@ -1,5 +1,5 @@
 <template>
-  <section class="controller flex min-h-full flex-1 flex-col gap-6 pb-4 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_1fr_auto] lg:items-start lg:gap-x-12">
+  <section class="controller -mb-2 flex min-h-full flex-1 flex-col gap-6 lg:mb-0 lg:pb-4 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_1fr_auto] lg:items-start lg:gap-x-12">
     <div class="top-area flex flex-col gap-6 lg:col-span-2">
       <div
         v-if="mouse.state.value === 'reconnecting'"

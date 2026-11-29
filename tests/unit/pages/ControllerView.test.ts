@@ -136,6 +136,15 @@ describe('controllerView', () => {
     expect(wrapper.get('.bottom').element.lastElementChild).toBe(wrapper.get('.direction-pad').element)
   })
 
+  it('pulls the page 8 px into the 24 px bottom padding of main, so the pad ends 16 px above the safe area', async () => {
+    const { wrapper } = await mountController()
+    const classes = wrapper.get('.controller').classes()
+
+    expect(classes).toContain('-mb-2')
+    expect(classes).toEqual(expect.arrayContaining(['lg:mb-0', 'lg:pb-4']))
+    expect(classes.some(name => /^p[by]-/.test(name))).toBe(false)
+  })
+
   it('opens the debug panel in a sheet from the ticker and closes it when debug goes off', async () => {
     const { wrapper } = await mountController()
     useMouse().updateSettings({ debug: true })
