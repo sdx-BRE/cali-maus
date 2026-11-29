@@ -1,7 +1,7 @@
 ---
 date: 2026-11-29
 ticket: none
-slice: open
+slice: done
 ---
 
 # Product showcase
