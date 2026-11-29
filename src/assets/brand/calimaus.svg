@@ -4,8 +4,8 @@
     <clipPath id="hc"><use href="#head"/></clipPath>
   </defs>
   <!-- white bib below the black chin -->
-  <path d="M17 49 Q32 59 47 49 Q50 57 46 62.5 Q32 65 18 62.5 Q14 57 17 49 Z" fill="#f3ede4" stroke="#fffaf3" stroke-width="4.5" stroke-linejoin="round"/>
-  <path d="M17 49 Q32 59 47 49 Q50 57 46 62.5 Q32 65 18 62.5 Q14 57 17 49 Z" fill="#f3ede4" stroke="#cfc6b8" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M17 49 Q32 59 47 49 Q50 56 46 60.5 Q32 62.5 18 60.5 Q14 56 17 49 Z" fill="#f3ede4" stroke="#fffaf3" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M17 49 Q32 59 47 49 Q50 56 46 60.5 Q32 62.5 18 60.5 Q14 56 17 49 Z" fill="#f3ede4" stroke="#cfc6b8" stroke-width="1" stroke-linejoin="round"/>
   <!-- cream rim, so the dark head stays visible on dark backgrounds -->
   <use href="#head" fill="none" stroke="#fffaf3" stroke-width="4.5" stroke-linejoin="round"/>
   <use href="#head" fill="#1d1816"/>
