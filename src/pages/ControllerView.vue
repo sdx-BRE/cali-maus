@@ -73,6 +73,7 @@
     <BottomSheet
       v-model:open="debugOpen"
       :title="t('debug.title')"
+      :description="t('debug.description')"
     >
       <DebugPanel />
     </BottomSheet>

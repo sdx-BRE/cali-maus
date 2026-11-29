@@ -44,6 +44,7 @@
   },
   "debug": {
     "title": "Debug",
+    "description": "Send test frames and inspect the Bluetooth log.",
     "log": "Log",
     "clear": "Clear",
     "rawBytes": "Raw bytes (hex)",
@@ -75,6 +76,7 @@
   },
   "settings": {
     "title": "Settings",
+    "description": "Adjust colours, language and controller options.",
     "palette": "Colours",
     "language": "Language",
     "padLayout": "Pad layout",

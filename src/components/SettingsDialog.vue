@@ -2,6 +2,7 @@
   <BottomSheet
     v-model:open="open"
     :title="t('settings.title')"
+    :description="t('settings.description')"
   >
     <section class="mb-5">
       <h2

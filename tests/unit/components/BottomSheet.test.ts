@@ -7,7 +7,7 @@ import { setLocale } from '@/i18n'
 async function setup(open = true) {
   const wrapper = mount(BottomSheet, {
     attachTo: document.body,
-    props: { open, title: 'Sheet title' },
+    props: { open, title: 'Sheet title', description: 'Sheet description' },
     slots: { default: '<p class="sheet-body">Hello sheet</p>' },
   })
   await flushPromises()
