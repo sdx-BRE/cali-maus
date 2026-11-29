@@ -1,6 +1,6 @@
 {
   "connect": {
-    "title": "Cat Racer",
+    "title": "CaliMaus",
     "subtitle": "Steuere die Spielzeugmaus für deine Katze.",
     "step1": "Schalte die Maus ein.",
     "step2": "Tippe auf „Verbinden“.",
@@ -98,10 +98,10 @@
     "tigerkatze": "Tigerkatze"
   },
   "info": {
-    "title": "Über Cat Racer",
+    "title": "Über CaliMaus",
     "back": "Zurück",
     "whatTitle": "Was ist das?",
-    "what": "Cat Racer steuert eine Bluetooth-Spielzeugmaus von deinem Handy oder Computer aus, damit deine Katze etwas zum Jagen hat.",
+    "what": "CaliMaus steuert eine Bluetooth-Spielzeugmaus von deinem Handy oder Computer aus, damit deine Katze etwas zum Jagen hat.",
     "browsersTitle": "Welche Browser funktionieren?",
     "browsers": "Die App braucht Web Bluetooth: Chrome oder Edge am Computer und auf Android, die App Bluefy auf dem iPhone. Safari und Firefox können das nicht.",
     "languageTitle": "Sprache hinzufügen",
@@ -114,9 +114,9 @@
     "repository": "Repository auf GitHub"
   },
   "showcase": {
-    "title": "Warum es Cat Racer gibt",
+    "title": "Warum es CaliMaus gibt",
     "imageAlt": "Eine Katze schaut auf die graue Spielzeugmaus",
-    "story": "Viele Käuferinnen und Käufer können die Spielzeugmaus nicht nutzen, weil die zugehörige App fehlt oder bei ihnen nicht funktioniert. Deshalb gibt es Cat Racer: kostenlos, Open Source und im Browser, ohne Installation auf Android und am Computer. Auf dem iPhone brauchst du die kostenlose App Bluefy, weil Safari kein Web Bluetooth kann.",
+    "story": "Viele Käuferinnen und Käufer können die Spielzeugmaus nicht nutzen, weil die zugehörige App fehlt oder bei ihnen nicht funktioniert. Deshalb gibt es CaliMaus: kostenlos, Open Source und im Browser, ohne Installation auf Android und am Computer. Auf dem iPhone brauchst du die kostenlose App Bluefy, weil Safari kein Web Bluetooth kann.",
     "productLink": "Die Maus bei Fressnapf ansehen",
     "repositoryLink": "Quellcode auf GitHub"
   }

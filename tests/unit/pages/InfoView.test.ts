@@ -29,7 +29,7 @@ describe('infoView', () => {
   it('shows what the app is, the browsers and four language steps', async () => {
     const { wrapper } = await mountInfo(false)
     const text = wrapper.text()
-    expect(text).toContain('Über Cat Racer')
+    expect(text).toContain('Über CaliMaus')
     expect(text).toContain('Web Bluetooth')
     expect(wrapper.findAll('.step')).toHaveLength(4)
   })

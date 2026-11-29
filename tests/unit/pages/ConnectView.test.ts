@@ -53,7 +53,7 @@ describe('connectView', () => {
     use(fakeBluetooth(async () => workingDevice()))
     const wrapper = mount(ConnectView)
 
-    expect(wrapper.get('h1').text()).toBe('Cat Racer')
+    expect(wrapper.get('h1').text()).toBe('CaliMaus')
     expect(wrapper.get('.subtitle').text()).toBe('Steuere die Spielzeugmaus für deine Katze.')
     expect(wrapper.findAll('.step').map(step => step.find('span:last-child').text())).toEqual([
       'Schalte die Maus ein.',
