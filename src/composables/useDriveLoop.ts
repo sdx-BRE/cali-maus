@@ -28,12 +28,12 @@ export function useDriveLoop(input: DriveLoopInput): void {
 
   function sendDrive(): void {
     const { speed, extraByte } = mouse.settings.value
-    mouse.sendDrive(buildDriveFrame({ direction: input.direction(), speed, extraByte }))
+    mouse.sendDrive(buildDriveFrame({ direction: input.direction(), speed: some(speed), extraByte: some(extraByte) }))
   }
 
   function sendStop(): void {
     const { speed, extraByte } = mouse.settings.value
-    mouse.sendDrive(buildStopFrame(speed, extraByte))
+    mouse.sendDrive(buildStopFrame(some(speed), some(extraByte)))
   }
 
   function reconcile(): void {

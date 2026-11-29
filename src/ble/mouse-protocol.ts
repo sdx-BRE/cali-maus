@@ -1,3 +1,6 @@
+import type { Option } from '@cat-racer/shared'
+import { unwrapOr } from '@cat-racer/shared'
+
 export const FRAME_START = 0x5A
 export const FRAME_END = 0xA5
 
@@ -26,12 +29,13 @@ export const UNLOCK_PAYLOAD: readonly number[] = [0x5F, 0x06, 0xDB, 0xB9, 0x2E, 
 
 export interface DriveCommand {
   direction: number
-  speed?: number
-  extraByte?: number
+  speed: Option<number>
+  extraByte: Option<number>
 }
 
-function clampInteger(value: number | undefined, min: number, max: number, fallback: number): number {
-  if (typeof value !== 'number' || !Number.isFinite(value))
+function clampInteger(option: Option<number>, min: number, max: number, fallback: number): number {
+  const value = unwrapOr(option, fallback)
+  if (!Number.isFinite(value))
     return fallback
   return Math.min(max, Math.max(min, Math.round(value)))
 }
@@ -56,7 +60,7 @@ export function buildDriveFrame(command: DriveCommand): Uint8Array {
   ])
 }
 
-export function buildStopFrame(speed?: number, extraByte?: number): Uint8Array {
+export function buildStopFrame(speed: Option<number>, extraByte: Option<number>): Uint8Array {
   return buildDriveFrame({ direction: DIRECTION.stop, speed, extraByte })
 }
 
