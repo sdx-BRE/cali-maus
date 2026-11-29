@@ -1,19 +1,19 @@
 {
   "connect": {
     "title": "CaliMaus",
-    "subtitle": "Steuere den MORE FOR Mouse Racer für deine Katze.",
+    "subtitle": "Die Maus fährt, deine Katze jagt, und du hast die Fernbedienung.",
     "step1": "Schalte die Maus ein.",
     "step2": "Tippe auf „Verbinden“.",
-    "step3": "Wähle „pets“ in der Liste.",
+    "step3": "Such „pets“ in der Liste und tippe darauf.",
     "button": "Verbinden",
     "connecting": "Verbinde …",
-    "unsupported": "Dieser Browser kann kein Web Bluetooth – bitte Chrome oder Edge nutzen, auf dem iPhone die App Bluefy"
+    "unsupported": "Hier klappt es leider nicht: Dieser Browser kennt kein Web Bluetooth. Nimm Chrome oder Edge, auf dem iPhone die kostenlose App Bluefy."
   },
   "connectError": {
-    "busy": "Es läuft schon ein Verbindungsversuch. Warte kurz.",
-    "noDevice": "Keine Maus gefunden. Ist sie an und in der Nähe? Tippe dann nochmal auf „Verbinden“.",
-    "cancelled": "Keine Maus ausgewählt. Tippe nochmal auf „Verbinden“ und wähle „pets“.",
-    "failed": "Verbinden hat nicht geklappt. Schalte die Maus aus und wieder ein und versuch es nochmal.",
+    "busy": "Nur Geduld, die Verbindung läuft schon.",
+    "noDevice": "Keine Maus in Sicht. Ist sie eingeschaltet und liegt in der Nähe? Dann tipp nochmal auf „Verbinden“.",
+    "cancelled": "Du hast keine Maus ausgewählt. Tipp nochmal auf „Verbinden“ und wähl „pets“ aus der Liste.",
+    "failed": "Das hat leider nicht geklappt. Schalte die Maus kurz aus und wieder ein, dann versuch es nochmal.",
     "details": "Details: {step}: {message}"
   },
   "chip": {
@@ -24,14 +24,14 @@
   },
   "controller": {
     "title": "Steuerung",
-    "lostConnection": "Verbindung verloren – verbinde neu …",
+    "lostConnection": "Verbindung abgerissen – wir holen die Maus zurück …",
     "cancel": "Abbrechen"
   },
   "footer": {
     "label": "Fußzeile",
     "info": "Info",
     "github": "GitHub",
-    "contribute": "Mitmachen erwünscht"
+    "contribute": "Mach mit!"
   },
   "pad": {
     "label": "Richtungspad"
@@ -45,12 +45,12 @@
   },
   "debug": {
     "title": "Debug",
-    "description": "Testframes senden und das Bluetooth-Protokoll ansehen.",
+    "description": "Für Neugierige: eigene Befehle an die Maus schicken und mitlesen, was per Bluetooth hin und her geht.",
     "log": "Protokoll",
     "clear": "Leeren",
     "rawBytes": "Rohbytes (Hex)",
     "send": "Senden",
-    "invalidHex": "Ungültige Hex-Eingabe: erlaubt sind Byte-Paare wie \"5a 01 0c\" oder \"5A010C\"",
+    "invalidHex": "Das ist kein gültiges Hex. Schreib Byte-Paare wie \"5a 01 0c\" oder \"5A010C\".",
     "parameters": "Parameter",
     "interval": "Intervall (ms)",
     "extraByte": "Zusatzbyte",
@@ -62,7 +62,7 @@
     "no": "nein",
     "unknownProperties": "unbekannt (nicht verbunden)",
     "reset": "Zurücksetzen",
-    "notSaved": "Einstellungen nicht gespeichert ({kind})"
+    "notSaved": "Deine Einstellungen konnten nicht gespeichert werden ({kind})"
   },
   "header": {
     "logo": "CaliMaus",
@@ -77,7 +77,7 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "description": "Farben, Sprache und Steuerungsoptionen anpassen.",
+    "description": "Farben, Sprache, Steuerung und Tempo: Stell alles so ein, wie es dir und deiner Katze passt.",
     "palette": "Farben",
     "language": "Sprache",
     "padLayout": "Pad-Layout",
@@ -90,7 +90,7 @@
     "paw": "Pfote"
   },
   "ticker": {
-    "empty": "Noch keine Bytes",
+    "empty": "Noch kein Funkverkehr",
     "open": "Debug-Log öffnen"
   },
   "palette": {
@@ -103,25 +103,25 @@
     "title": "Über CaliMaus",
     "back": "Zurück",
     "whatTitle": "Was ist das?",
-    "what": "CaliMaus steuert eine Bluetooth-Spielzeugmaus von deinem Handy oder Computer aus, damit deine Katze etwas zum Jagen hat.",
+    "what": "CaliMaus ist die Fernbedienung für den MORE FOR Mouse Racer, nur eben im Browser. Du lenkst die Maus vom Handy oder Computer aus quer durchs Zimmer, um die Ecke, unters Sofa. Den Rest erledigt deine Katze.",
     "nameTitle": "Warum CaliMaus?",
-    "name": "Benannt nach Cali, unserer Glückskatze. „CaliMaus“ nennen wir sie oft, und eine Maus jagt sie am liebsten.",
+    "name": "Wegen Cali, unserer dreifarbigen Glückskatze. Nichts jagt sie lieber als Mäuse, und so ist aus Cali irgendwann ganz von selbst CaliMaus geworden. Für eine App, die eine Maus fahren lässt, gab es also nur einen Namen.",
     "browsersTitle": "Welche Browser funktionieren?",
-    "browsers": "Die App braucht Web Bluetooth: Chrome oder Edge am Computer und auf Android, die App Bluefy auf dem iPhone. Safari und Firefox können das nicht.",
-    "languageTitle": "Sprache hinzufügen",
-    "languageIntro": "Eine neue Sprache ist eine einzelne Datei. Vier Schritte:",
-    "languageStep1": "Forke das Repository.",
-    "languageStep2": "Kopiere src/i18n/locales/en.json im selben Ordner in eine neue Datei, benannt mit einem BCP-47-Code, zum Beispiel fr.json.",
-    "languageStep3": "Übersetze die Werte und behalte die Schlüssel.",
-    "languageStep4": "Öffne einen Pull Request.",
-    "languageNote": "Ein Test schlägt fehl, wenn ein Schlüssel fehlt oder übrig ist.",
-    "repository": "Repository auf GitHub"
+    "browsers": "Die Maus funkt per Bluetooth, also muss dein Browser Web Bluetooth können. Chrome und Edge schaffen das am Computer und auf Android, auf dem iPhone springt die kostenlose App Bluefy ein. Safari und Firefox müssen leider draußen bleiben.",
+    "languageTitle": "Deine Sprache fehlt?",
+    "languageIntro": "Dann bring sie mit. Es ist nur eine einzige Datei:",
+    "languageStep1": "Forke das Repository auf GitHub.",
+    "languageStep2": "Kopiere src/i18n/locales/en.json in eine neue Datei im selben Ordner und benenne sie nach dem Sprachcode (BCP 47), zum Beispiel fr.json.",
+    "languageStep3": "Übersetze die Texte. Die Schlüssel bleiben, wie sie sind.",
+    "languageStep4": "Schick uns einen Pull Request. Wir freuen uns drauf!",
+    "languageNote": "Keine Sorge: Fehlt ein Schlüssel oder ist einer zu viel, sagt dir ein Test Bescheid.",
+    "repository": "Zum Projekt auf GitHub"
   },
   "showcase": {
     "title": "Warum es CaliMaus gibt",
     "imageAlt": "Eine Katze schaut auf die graue Spielzeugmaus",
-    "story": "Viele Käuferinnen und Käufer können den MORE FOR Mouse Racer von Fressnapf nicht nutzen, weil die zugehörige App fehlt oder bei ihnen nicht funktioniert. Deshalb gibt es CaliMaus: kostenlos, Open Source und im Browser, ohne Installation auf Android und am Computer. Auf dem iPhone brauchst du die kostenlose App Bluefy, weil Safari kein Web Bluetooth kann.",
+    "story": "Wir haben uns bei Fressnapf den MORE FOR Mouse Racer geholt. Zum Steuern hieß es: App runterladen. Nur gab es die App nicht. Wohl wegen einer Apple-Richtlinie von 2025, an die sie nie angepasst wurde. Gefunden haben wir dann die Webseite eines Hobby-Entwicklers: schlichtes HTML, ständig am Stocken, aber die Maus fuhr. Damit war klar, dass es geht. Also haben wir uns angeschaut, welche Befehle die Maus versteht, und es richtig gebaut: mit Farbthemen, verschiedenen Steuerungen, fürs Handy gemacht und getestet. Kostenlos, Open Source und direkt im Browser. Auf dem iPhone brauchst du nur die kostenlose App Bluefy, weil Safari kein Web Bluetooth kann.",
     "productLink": "Die Maus bei Fressnapf ansehen",
-    "repositoryLink": "Quellcode auf GitHub"
+    "repositoryLink": "Zum Quellcode auf GitHub"
   }
 }

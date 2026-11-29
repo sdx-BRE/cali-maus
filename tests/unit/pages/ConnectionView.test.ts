@@ -104,7 +104,7 @@ describe('connectionView', () => {
     await wrapper.get('.reconnect-button').trigger('click')
     await flushPromises()
 
-    expect(wrapper.get('.error').text()).toBe('Verbinden hat nicht geklappt. Schalte die Maus aus und wieder ein und versuch es nochmal.')
+    expect(wrapper.get('.error').text()).toBe('Das hat leider nicht geklappt. Schalte die Maus kurz aus und wieder ein, dann versuch es nochmal.')
     expect(wrapper.get('.details').text()).toContain('boom')
     expect(router.currentRoute.value.name).toBe('connection')
   })
