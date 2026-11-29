@@ -16,20 +16,31 @@ Many buyers cannot use the toy mouse because its companion app is missing or doe
 
 ## Screenshots
 
-Two pad layouts, `cross` and `paw`:
+Two pad layouts, `cross` and `paw`, in light and dark mode:
 
 <p>
-  <img src="docs/images/pad-cross.png" alt="Controller with the cross pad" width="240">
-  <img src="docs/images/pad-paw.png" alt="Controller with the paw pad" width="240">
+  <img src="docs/images/pad-cross.png" alt="Controller with the cross pad, light mode" width="180">
+  <img src="docs/images/pad-cross-dark.png" alt="Controller with the cross pad, dark mode" width="180">
+  <img src="docs/images/pad-paw.png" alt="Controller with the paw pad, light mode" width="180">
+  <img src="docs/images/pad-paw-dark.png" alt="Controller with the paw pad, dark mode" width="180">
 </p>
 
-The four palettes:
+The four palettes in light mode:
 
 <p>
-  <img src="docs/images/palette-katzenminze.png" alt="Palette Catnip" width="150">
-  <img src="docs/images/palette-wollknaeuel.png" alt="Palette Yarn" width="150">
-  <img src="docs/images/palette-siam.png" alt="Palette Siamese" width="150">
-  <img src="docs/images/palette-tigerkatze.png" alt="Palette Tabby" width="150">
+  <img src="docs/images/palette-katzenminze.png" alt="Palette Catnip, light mode" width="150">
+  <img src="docs/images/palette-wollknaeuel.png" alt="Palette Yarn, light mode" width="150">
+  <img src="docs/images/palette-siam.png" alt="Palette Siamese, light mode" width="150">
+  <img src="docs/images/palette-tigerkatze.png" alt="Palette Tabby, light mode" width="150">
+</p>
+
+And in dark mode:
+
+<p>
+  <img src="docs/images/palette-katzenminze-dark.png" alt="Palette Catnip, dark mode" width="150">
+  <img src="docs/images/palette-wollknaeuel-dark.png" alt="Palette Yarn, dark mode" width="150">
+  <img src="docs/images/palette-siam-dark.png" alt="Palette Siamese, dark mode" width="150">
+  <img src="docs/images/palette-tigerkatze-dark.png" alt="Palette Tabby, dark mode" width="150">
 </p>
 
 ## How to use
