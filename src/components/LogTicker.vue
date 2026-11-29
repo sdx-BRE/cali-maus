@@ -10,6 +10,7 @@
 </template>
 
 <script setup lang="ts">
+import { wrapOption } from '@cat-racer/shared'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { formatLogTime } from '@/ble/byte-log'
@@ -25,9 +26,9 @@ const mouse = useMouse()
 
 // The log is oldest first, so the newest entry is the last one.
 const line = computed(() => {
-  const entry = mouse.logEntries.value.at(-1)
-  return entry === undefined
-    ? t('ticker.empty')
-    : `${formatLogTime(entry.time)} ${entry.kind} ${formatHex(entry.bytes)}`
+  const entry = wrapOption(mouse.logEntries.value.at(-1))
+  return entry.exist
+    ? `${formatLogTime(entry.value.time)} ${entry.value.kind} ${formatHex(entry.value.bytes)}`
+    : t('ticker.empty')
 })
 </script>
