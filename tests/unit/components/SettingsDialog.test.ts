@@ -1,6 +1,7 @@
 import type { SettingsStorage } from '@/settings/controller-settings'
 import { none, some } from '@cat-racer/shared'
 import { flushPromises, mount } from '@vue/test-utils'
+import { SliderRoot } from 'reka-ui'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import SettingsDialog from '@/components/SettingsDialog.vue'
 import { resetAppearanceForTesting, useAppearance } from '@/composables/useAppearance'
@@ -85,6 +86,32 @@ describe('settingsDialog', () => {
     expect(useAppearance().settings.value.padLayout).toBe('paw')
     expect(JSON.parse(storage.data.get(APPEARANCE_SETTINGS_KEY) ?? '{}')).toMatchObject({ padLayout: 'paw' })
     expect(tiles[1]!.getAttribute('data-state')).toBe('checked')
+  })
+
+  it('shows the stored speed and stores the speed from the slider', async () => {
+    const { wrapper } = await setup()
+    const output = document.body.querySelector('.speed-value')!
+    expect(output.textContent?.trim()).toBe(String(useMouse().settings.value.speed))
+
+    wrapper.getComponent(SliderRoot).vm.$emit('update:modelValue', [20])
+    await flushPromises()
+    expect(useMouse().settings.value.speed).toBe(20)
+    expect(output.textContent?.trim()).toBe('20')
+
+    wrapper.getComponent(SliderRoot).vm.$emit('update:modelValue', undefined)
+    await flushPromises()
+    expect(useMouse().settings.value.speed).toBe(20)
+  })
+
+  it('puts the speed between the pad layout and the debug switch and keeps swipes off the slider', async () => {
+    await setup()
+    const layout = document.body.querySelector('.pad-layout-group')!
+    const speed = document.body.querySelector('.speed-input')!
+    const debug = document.body.querySelector('.debug-switch')!
+
+    expect(layout.compareDocumentPosition(speed) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(speed.compareDocumentPosition(debug) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(speed.hasAttribute('data-reka-swipe-ignore')).toBe(true)
   })
 
   it('switches the debug mode on and off', async () => {

@@ -76,6 +76,7 @@
     "palette": "Colours",
     "language": "Language",
     "padLayout": "Pad layout",
+    "speed": "Speed",
     "debug": "Debug mode",
     "close": "Close"
   },
