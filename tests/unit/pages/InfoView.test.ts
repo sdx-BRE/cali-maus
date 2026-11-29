@@ -31,13 +31,15 @@ describe('infoView', () => {
     const text = wrapper.text()
     expect(text).toContain('Über CaliMaus')
     expect(text).toContain('Web Bluetooth')
+    expect(text).toContain('Warum CaliMaus?')
+    expect(text).toContain('Benannt nach Cali, unserer Glückskatze.')
     expect(wrapper.findAll('.step')).toHaveLength(4)
   })
 
   it('links to the repository', async () => {
     const { wrapper } = await mountInfo(false)
     const link = wrapper.get('.repository-link')
-    expect(link.attributes('href')).toBe('https://github.com/sdx-BRE/cat-racer')
+    expect(link.attributes('href')).toBe('https://github.com/sdx-BRE/cali-maus')
     expect(link.attributes('rel')).toContain('noopener')
   })
 

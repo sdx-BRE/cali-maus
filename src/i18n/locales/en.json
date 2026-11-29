@@ -102,6 +102,8 @@
     "back": "Back",
     "whatTitle": "What is this?",
     "what": "CaliMaus steers a Bluetooth toy mouse from your phone or computer, so your cat has something to chase.",
+    "nameTitle": "Why CaliMaus?",
+    "name": "Named after Cali, our calico cat. We often call her “CaliMaus” (German for Cali mouse), and a mouse is what she loves to chase most.",
     "browsersTitle": "Which browsers work?",
     "browsers": "The app needs Web Bluetooth: Chrome or Edge on the computer and Android, the Bluefy app on iPhone. Safari and Firefox cannot do it.",
     "languageTitle": "Add a language",
