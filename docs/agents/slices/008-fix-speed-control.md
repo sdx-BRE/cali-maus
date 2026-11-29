@@ -17,7 +17,7 @@ Builds on slice `007-ux-ui-refinements.md` (done, merged into `main`).
 
 | Repo | Branch | Target | Umbrella MR |
 |---|---|---|---|
-| `.` | `fix/fix-speed-control` | `main` | opened by slice-next |
+| `.` | `fix/fix-speed-control` | `main` | https://github.com/sdx-BRE/cali-maus/pull/30 |
 
 ## Flow
 1. **Settings sheet** (`SettingsDialog`, `src/components/SettingsDialog.vue`): the gear button in `AppHeader` (`src/components/AppHeader.vue`) opens it on every page, inside `BottomSheet` (a Reka `Drawer` that the user can swipe down to close). Its sections are, in this order: palette, pad layout, **speed (new)**, debug switch, language. The speed section shows the label "Geschwindigkeit", the current value and the Reka slider (0–32, step 1). A change writes `mouse.updateSettings({ speed })`, the same way the debug switch writes `debug`.
@@ -49,6 +49,7 @@ Out of scope: BLE protocol, drive loop, settings storage shape, pad, keyboard dr
 
 ## Tasks
 ### Section A: speed-in-settings — the speed slider moves from the controller page into the settings sheet
+MR .: https://github.com/sdx-BRE/cali-maus/pull/31
 - [x] 1. `.`: speed section in the settings sheet between pad layout and debug, key `settings.speed` (de, en) (files: `src/components/SettingsDialog.vue`, `tests/unit/components/SettingsDialog.test.ts`, `src/i18n/locales/de.json`, `src/i18n/locales/en.json`) — done when: `SettingsDialog.test.ts` tests that the open sheet shows `.speed-value` with the stored speed, that `update:modelValue` `[20]` from the slider stores speed 20 and `undefined` changes nothing, that the speed section comes after the pad layout section and before `.debug-switch` in document order, and that `.speed-input` has `data-reka-swipe-ignore`; the tests and the i18n parity test pass
 - [x] 2. `.`: controller page without the speed panel, key `controller.speed` removed (de, en) (files: `src/pages/ControllerView.vue`, `tests/unit/pages/ControllerView.test.ts`, `src/i18n/locales/de.json`, `src/i18n/locales/en.json`) — done when: `ControllerView.test.ts` expects the pad and the connection chip and no `.speed-input`/`.speed-value`, the test „stores the speed from the slider“ is removed, and all `ControllerView` and i18n parity tests pass
 - [x] 3. `.`: debugging doc names the new place of speed and debug switch (files: `docs/mouse-debugging.md`) — done when: lines 22 and 26 name the settings sheet, and no line says the speed slider or a debug checkbox is on the controller page
