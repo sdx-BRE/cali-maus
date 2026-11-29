@@ -3,6 +3,7 @@ import { none, some } from '@cat-racer/shared'
 import { flushPromises, mount } from '@vue/test-utils'
 import { SliderRoot } from 'reka-ui'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { SPEED_MAX, SPEED_MIN } from '@/ble/mouse-protocol'
 import SettingsDialog from '@/components/SettingsDialog.vue'
 import { resetAppearanceForTesting, useAppearance } from '@/composables/useAppearance'
 import { resetMouseForTesting, useMouse } from '@/composables/useMouse'
@@ -112,6 +113,15 @@ describe('settingsDialog', () => {
     expect(layout.compareDocumentPosition(speed) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(speed.compareDocumentPosition(debug) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(speed.hasAttribute('data-reka-swipe-ignore')).toBe(true)
+  })
+
+  it('labels the speed and limits the slider to the protocol range', async () => {
+    const { wrapper } = await setup()
+    const heading = document.body.querySelector('#settings-speed')!
+    expect(heading.textContent?.trim()).toBe('Geschwindigkeit')
+    expect(document.body.querySelector('.speed-value')!.getAttribute('aria-labelledby')).toBe('settings-speed')
+    expect(document.body.querySelector('.speed-input [role="slider"]')!.getAttribute('aria-label')).toBe('Geschwindigkeit')
+    expect(wrapper.getComponent(SliderRoot).props()).toMatchObject({ min: SPEED_MIN, max: SPEED_MAX, step: 1 })
   })
 
   it('switches the debug mode on and off', async () => {
