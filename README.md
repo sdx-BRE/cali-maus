@@ -1,18 +1,22 @@
-# Cat Racer
+<img src="src/assets/brand/calimaus.svg" alt="CaliMaus logo" width="96">
+
+# CaliMaus
 
 ![A cat watching the grey toy mouse](src/assets/hero-cat-and-mouse.webp)
 
-Cat Racer drives a Bluetooth toy mouse from your phone or computer, so your cat has something to chase. It is free, open source and runs in the browser: no install on Android or desktop.
+CaliMaus drives a Bluetooth toy mouse from your phone or computer, so your cat has something to chase. It is free, open source and runs in the browser: no install on Android or desktop.
 
-Live app: <https://sdx-bre.github.io/cat-racer/>
+Named after Cali, our calico cat. We often call her “CaliMaus” (German for Cali mouse), and a mouse is what she loves to chase most.
+
+Live app: <https://sdx-bre.github.io/cali-maus/>
 
 ## The mouse
 
-Cat Racer is built for the **more for – App-gesteuerter Mouse Racer**, sold by Fressnapf ([product page](https://www.fressnapf.de/p/more-app-gesteuerter-mouse-racer-1298037/)). It shows up as `pets` in the Bluetooth chooser. Nothing is claimed about other mice.
+CaliMaus is built for the **more for – App-gesteuerter Mouse Racer**, sold by Fressnapf ([product page](https://www.fressnapf.de/p/more-app-gesteuerter-mouse-racer-1298037/)). It shows up as `pets` in the Bluetooth chooser. Nothing is claimed about other mice.
 
 ## Why it exists
 
-Many buyers cannot use the toy mouse because its companion app is missing or does not work for them (see the reviews on the product page). So Cat Racer was built: free, open source and in the browser, with no install on Android or desktop. On the iPhone you need the free app Bluefy, because Safari has no Web Bluetooth.
+Many buyers cannot use the toy mouse because its companion app is missing or does not work for them (see the reviews on the product page). So CaliMaus was built: free, open source and in the browser, with no install on Android or desktop. On the iPhone you need the free app Bluefy, because Safari has no Web Bluetooth.
 
 ## Screenshots
 
@@ -43,6 +47,10 @@ And in dark mode:
   <img src="docs/images/palette-tigerkatze-dark.png" alt="Palette Tabby, dark mode" width="150">
 </p>
 
+## Social preview
+
+The GitHub social preview image is `docs/images/social-preview.png`. Upload it under GitHub **Settings → Social preview**. `pnpm icons` regenerates it together with the favicon and the app icons from `src/assets/brand/calimaus.svg`.
+
 ## How to use
 
 The app needs Web Bluetooth:
@@ -52,11 +60,11 @@ The app needs Web Bluetooth:
 
 Steps:
 
-1. Open <https://sdx-bre.github.io/cat-racer/> (on the iPhone, in Bluefy and with Bluetooth allowed).
+1. Open <https://sdx-bre.github.io/cali-maus/> (on the iPhone, in Bluefy and with Bluetooth allowed).
 2. Tap **Connect** and pick `pets` in the Bluetooth chooser.
 3. Drive with the pad. On a computer the arrow keys or `W`, `A`, `S`, `D` work too.
 
-A reload loses the Bluetooth connection, so reloading any page (for example `/cat-racer/controller`) lands on the connect page; connect again there.
+A reload loses the Bluetooth connection, so reloading any page (for example `/cali-maus/controller`) lands on the connect page; connect again there.
 
 ## Languages and palettes
 
@@ -83,10 +91,10 @@ To test the mouse and use the debug mode, see [docs/mouse-debugging.md](docs/mou
 
 ## Deployment
 
-The app is published on GitHub Pages at <https://sdx-bre.github.io/cat-racer/>.
+The app is published on GitHub Pages at <https://sdx-bre.github.io/cali-maus/>.
 
 One-time setup: in the repository settings on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**. After that, the workflow `.github/workflows/deploy-pages.yml` deploys on every push to `main` and on **Actions → Deploy to GitHub Pages → Run workflow**. It runs `pnpm check:js` first; a red check deploys nothing and the last published version stays online.
 
 ## Repository
 
-<https://github.com/sdx-BRE/cat-racer>
+<https://github.com/sdx-BRE/cali-maus>

@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "build-only": "vite build",
     "screenshots": "node tests/screenshots/capture.ts",
+    "icons": "node tests/brand/render-icons.ts",
     "type-check": "vue-tsc --build && pnpm --filter @cat-racer/shared typecheck",
     "lint": "eslint src tests packages vite.config.ts vitest.config.ts eslint.config.ts",
     "lint:types": "ESLINT_TYPE_AWARE=1 eslint src tests packages vite.config.ts vitest.config.ts eslint.config.ts",
