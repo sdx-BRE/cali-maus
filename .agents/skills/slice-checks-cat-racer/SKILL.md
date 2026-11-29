@@ -23,7 +23,7 @@ The quick checks for the paths one task changed (`<files>`: the changed `.ts`, `
 - `ESLINT_TYPE_AWARE=1 pnpm exec eslint --max-warnings=0 <files>`
 - `pnpm type-check`
 
-When the repo has a unit test script (`test`, `test:unit`), also run it filtered to the specs of the changed files. Today it has none.
+When the repo has a unit test script (`test`, `test:unit`), also run it filtered to the specs of the changed files. Today that is `pnpm exec vitest run <spec files>` (the `test` script, filtered).
 
 ## section
 
