@@ -1,62 +1,81 @@
 # Cat Racer
 
-Cat Racer steuert eine Bluetooth-Spielzeugmaus von deinem Handy oder Computer aus, damit deine Katze etwas zum Jagen hat. Die App läuft im Browser und braucht Web Bluetooth: Chrome oder Edge am Computer und auf Android, die App Bluefy auf dem iPhone. Die Info-Seite in der App (`/info`) erklärt das ebenfalls.
+![A cat watching the grey toy mouse](src/assets/hero-cat-and-mouse.webp)
 
-## Design
+Cat Racer drives a Bluetooth toy mouse from your phone or computer, so your cat has something to chase. It is free, open source and runs in the browser: no install on Android or desktop.
 
-- **Modus**: Hell, Dunkel oder Automatisch (folgt der Einstellung des Systems). Umschalten mit dem Schalter in der Kopfzeile (Sonne, Mond, Auto). Die Wahl bleibt gespeichert.
-- **Palette**: vier Farbthemen in den Einstellungen (Einstellungen-Button in der Kopfzeile):
-  - Katzenminze (Standard, Catnip)
-  - Wollknäuel (Yarn)
-  - Siam (Siamese)
-  - Tigerkatze (Tabby)
-- Modus und Palette stehen zusammen in `localStorage` unter `cat-racer.appearance`. Eine fehlende oder kaputte Angabe fällt auf den Standard zurück.
-- Die Farben sind nur CSS-Variablen in `src/assets/main.css`. Jede Palette hat eine helle und eine dunkle Variante.
+Live app: <https://sdx-bre.github.io/cat-racer/>
 
-## Sprachen
+## The mouse
 
-Die App gibt es auf Deutsch und Englisch. Beim ersten Start wird die erste passende Sprache aus `navigator.languages` gewählt, sonst Englisch. Die Wahl in den Einstellungen wird unter `cat-racer.locale` gespeichert.
+Cat Racer is built for the **more for – App-gesteuerter Mouse Racer**, sold by Fressnapf ([product page](https://www.fressnapf.de/p/more-app-gesteuerter-mouse-racer-1298037/)). It shows up as `pets` in the Bluetooth chooser. Nothing is claimed about other mice.
 
-Eine neue Sprache ist eine einzige Datei: `src/i18n/locales/<code>.json`, eine Kopie von `en.json` mit übersetzten Werten und unveränderten Schlüsseln. Der Test schlägt fehl, wenn ein Schlüssel fehlt oder übrig ist. Die Schritte stehen auch auf der Info-Seite der App (`/info`, Abschnitt „Sprache hinzufügen“).
+## Why it exists
 
-## Project Setup
+Many buyers cannot use the toy mouse because its companion app is missing or does not work for them (see the reviews on the product page). So Cat Racer was built: free, open source and in the browser, with no install on Android or desktop. On the iPhone you need the free app Bluefy, because Safari has no Web Bluetooth.
+
+## Screenshots
+
+Two pad layouts, `cross` and `paw`:
+
+<p>
+  <img src="docs/images/pad-cross.png" alt="Controller with the cross pad" width="240">
+  <img src="docs/images/pad-paw.png" alt="Controller with the paw pad" width="240">
+</p>
+
+The four palettes:
+
+<p>
+  <img src="docs/images/palette-katzenminze.png" alt="Palette Catnip" width="150">
+  <img src="docs/images/palette-wollknaeuel.png" alt="Palette Yarn" width="150">
+  <img src="docs/images/palette-siam.png" alt="Palette Siamese" width="150">
+  <img src="docs/images/palette-tigerkatze.png" alt="Palette Tabby" width="150">
+</p>
+
+## How to use
+
+The app needs Web Bluetooth:
+
+- Desktop and Android: Chrome or Edge.
+- iPhone: Safari has no Web Bluetooth, so use the free app Bluefy (search for "Bluefy" in the App Store).
+
+Steps:
+
+1. Open <https://sdx-bre.github.io/cat-racer/> (on the iPhone, in Bluefy and with Bluetooth allowed).
+2. Tap **Connect** and pick `pets` in the Bluetooth chooser.
+3. Drive with the pad. On a computer the arrow keys or `W`, `A`, `S`, `D` work too.
+
+A reload loses the Bluetooth connection, so reloading any page (for example `/cat-racer/controller`) lands on the connect page; connect again there.
+
+## Languages and palettes
+
+- Languages: German and English. On the first start the first matching language from `navigator.languages` is used, otherwise English. The choice is stored in `localStorage` under `cat-racer.locale`.
+- A new language is one file: `src/i18n/locales/<code>.json`, a copy of `en.json` with translated values and unchanged keys. The test fails when a key is missing or left over.
+- Mode: light, dark or automatic (follows the system).
+- Palettes: four colour themes in the settings: Catnip (default), Yarn, Siamese and Tabby. Mode and palette are stored under `cat-racer.appearance`.
+
+## Development
 
 ```sh
 pnpm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
-
-```sh
-pnpm build
-```
-
-### Lint with [ESLint](https://eslint.org/)
+Checks:
 
 ```sh
 pnpm lint
+pnpm type-check
 ```
 
-See [docs/mouse-debugging.md](docs/mouse-debugging.md) for testing the mouse and debug mode.
+To test the mouse and use the debug mode, see [docs/mouse-debugging.md](docs/mouse-debugging.md).
 
-## iPhone
+## Deployment
 
-The app is published on GitHub Pages: `https://sdx-bre.github.io/cat-racer/`. Safari on iOS has no Web Bluetooth, so use the free app Bluefy, which provides it.
+The app is published on GitHub Pages at <https://sdx-bre.github.io/cat-racer/>.
 
-### One-time setup
+One-time setup: in the repository settings on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**. After that, the workflow `.github/workflows/deploy-pages.yml` deploys on every push to `main` and on **Actions → Deploy to GitHub Pages → Run workflow**. It runs `pnpm check:js` first; a red check deploys nothing and the last published version stays online.
 
-In the repo settings on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**. After that, the workflow `.github/workflows/deploy-pages.yml` deploys on every push to `main` and on **Actions → Deploy to GitHub Pages → Run workflow**. It runs `pnpm check:js` first; a red check deploys nothing and the last published version stays online.
+## Repository
 
-### Use
-
-1. Install Bluefy from the App Store and allow Bluetooth.
-2. Open `https://sdx-bre.github.io/cat-racer/` in Bluefy.
-3. Tap **"Verbinden"** and pick `pets`. Drive with the pad as on the MacBook.
-
-A reload loses the Bluetooth connection, so a reload of any page (for example `/cat-racer/controller`) lands on the connect page; connect again there.
+<https://github.com/sdx-BRE/cat-racer>
