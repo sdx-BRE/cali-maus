@@ -37,9 +37,9 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import heroImage from '@/assets/hero-cat-and-mouse.webp'
+import { REPOSITORY_URL } from '@/repository'
 
 const PRODUCT_URL = 'https://www.fressnapf.de/p/more-app-gesteuerter-mouse-racer-1298037/'
-const REPOSITORY_URL = 'https://github.com/sdx-BRE/cali-maus'
 
 const { t } = useI18n()
 </script>

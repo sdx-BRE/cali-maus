@@ -4,12 +4,14 @@
     <main class="app-main mx-auto w-full max-w-[28rem] flex flex-col flex-1 px-4 py-6 lg:max-w-5xl">
       <RouterView />
     </main>
+    <AppFooter v-if="route.name !== 'controller'" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
+import AppFooter from '@/components/AppFooter.vue'
 import AppHeader from '@/components/AppHeader.vue'
 import { useMouse } from '@/composables/useMouse'
 import { guardTarget } from '@/router'

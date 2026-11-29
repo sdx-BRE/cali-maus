@@ -19,11 +19,11 @@ Manual test of the Bluetooth mouse driver in Chrome. Debug mode shows every fram
 - The "Richtungspad" (group) has four buttons: "Vorwärts" ↑, "Links" ←, "Rechts" →, "Rückwärts" ↓. Hold a button to drive; release to stop.
 - Keyboard: `ArrowUp`/`w` forward, `ArrowDown`/`s` back, `ArrowLeft`/`a` left, `ArrowRight`/`d` right. Keys are ignored while focus is in a text input.
 - One direction at a time: of several held buttons or keys, the one pressed most recently drives; when it is released, the next newest held one takes over. Pad and keyboard held together: the source pressed most recently wins.
-- "Geschwindigkeit" is the speed slider (0 to 32, default 12).
+- "Geschwindigkeit" is the speed slider (0 to 32, default 12). It sits in the settings sheet (gear button in the header).
 
 ## Debug mode
 
-Switch on the checkbox "Debug" on the controller page. The panel shows:
+Switch on "Debug-Modus" in the settings sheet (gear button in the header). The panel shows:
 
 - "Protokoll": the log with time, `TX` (written), `RX` (notification from `0xAE02`), `info` and `error`, the hex bytes, and the write duration in `ms` for TX. "Leeren" clears it. The log keeps the last 200 entries.
 - "Rohbytes (Hex)" with "Senden": sends any hex bytes unchanged, for example `5a 01 0c 00 0d a5`. Raw frames are queued in order and never dropped.

@@ -66,6 +66,28 @@ describe('app', () => {
     expect(wrapper.find('.app-main').exists()).toBe(true)
   })
 
+  it('shows the footer below the main area except on the controller page', async () => {
+    const { router, wrapper } = await mountApp()
+    const followsMain = (): boolean => wrapper.get('.app-main').element.nextElementSibling === wrapper.find('.app-footer').element
+
+    expect(router.currentRoute.value.name).toBe('connect')
+    expect(followsMain()).toBe(true)
+
+    await useMouse().connect()
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('controller'))
+    expect(wrapper.find('.app-footer').exists()).toBe(false)
+
+    await router.push('/connection')
+    await flushPromises()
+    expect(router.currentRoute.value.name).toBe('connection')
+    expect(followsMain()).toBe(true)
+
+    await router.push('/info')
+    await flushPromises()
+    expect(router.currentRoute.value.name).toBe('info')
+    expect(followsMain()).toBe(true)
+  })
+
   it('lays the main area out as a flex column so a page can fill the height', async () => {
     const { wrapper } = await mountApp()
 
