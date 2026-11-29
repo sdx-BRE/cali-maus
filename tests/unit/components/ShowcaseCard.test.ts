@@ -18,7 +18,7 @@ describe('showcaseCard', () => {
 
   it.each([
     ['.product-link', 'https://www.fressnapf.de/p/more-app-gesteuerter-mouse-racer-1298037/'],
-    ['.repository-link', 'https://github.com/sdx-BRE/cat-racer'],
+    ['.repository-link', 'https://github.com/sdx-BRE/cali-maus'],
   ])('opens %s in a new tab', (selector, href) => {
     const link = mount(ShowcaseCard).find(selector)
     expect(link.attributes('href')).toBe(href)
