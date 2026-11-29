@@ -3,6 +3,7 @@ import type { SettingsStorage } from '@/settings/controller-settings'
 import { none, some } from '@cat-racer/shared'
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it } from 'vitest'
+import ShowcaseCard from '@/components/ShowcaseCard.vue'
 import { resetMouseForTesting, useMouse } from '@/composables/useMouse'
 import ConnectView from '@/pages/ConnectView.vue'
 
@@ -62,6 +63,7 @@ describe('connectView', () => {
     expect(wrapper.get('button').text()).toBe('Verbinden')
     expect(wrapper.find('.hint').exists()).toBe(false)
     expect(wrapper.find('.error').exists()).toBe(false)
+    expect(wrapper.findComponent(ShowcaseCard).exists()).toBe(true)
   })
 
   it('shows the hint and no button without Web Bluetooth', () => {
@@ -70,6 +72,7 @@ describe('connectView', () => {
 
     expect(wrapper.get('.hint').text()).toBe('Dieser Browser kann kein Web Bluetooth – bitte Chrome oder Edge nutzen, auf dem iPhone die App Bluefy')
     expect(wrapper.find('button').exists()).toBe(false)
+    expect(wrapper.findComponent(ShowcaseCard).exists()).toBe(true)
   })
 
   it('shows the connecting state while the connection is being made', async () => {

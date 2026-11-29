@@ -112,5 +112,12 @@
     "languageStep4": "Öffne einen Pull Request.",
     "languageNote": "Ein Test schlägt fehl, wenn ein Schlüssel fehlt oder übrig ist.",
     "repository": "Repository auf GitHub"
+  },
+  "showcase": {
+    "title": "Warum es Cat Racer gibt",
+    "imageAlt": "Eine Katze schaut auf die graue Spielzeugmaus",
+    "story": "Viele Käuferinnen und Käufer können die Spielzeugmaus nicht nutzen, weil die zugehörige App fehlt oder bei ihnen nicht funktioniert. Deshalb gibt es Cat Racer: kostenlos, Open Source und im Browser, ohne Installation auf Android und am Computer. Auf dem iPhone brauchst du die kostenlose App Bluefy, weil Safari kein Web Bluetooth kann.",
+    "productLink": "Die Maus bei Fressnapf ansehen",
+    "repositoryLink": "Quellcode auf GitHub"
   }
 }
